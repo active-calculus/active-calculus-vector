@@ -1,0 +1,27 @@
+<setup>
+
+  <function name="f" variable="x">x*cos(pi*x)</function>
+  <derivative name="df" variable="x" symbolic="false">$f</derivative>
+<math name="zv">1</math>
+  
+</setup>
+
+
+<slider name="zoomval" from="1" to="6" step="0.1" initialValue="0" width="400px" bindValueTo="$zv" showTicks="false" showValue="false"><label>Zoom Level</label></slider>
+<slider name="a" from="-2" to="2" step="0.1" initialValue="0.7" width="400px" ><label>Highlighted <m>x</m>-value</label></slider>
+<setup>
+  <math name="dfa">$$df($a)</math>
+  <math name="fa">$$f($a)</math>
+  <math name="lbd" simplify>$a-2^(-$zv+1)</math>
+  <math name="ubd" simplify>$a+2^(-$zv+1)</math>
+  <math name="ylbd" simplify>$fa-2^(-$zv)*$dfa</math>
+  <math name="yubd" simplify>$fa+2^(-$zv)*$dfa</math>
+  <point styleNumber="2" name="PT"> ($a,$fa)</point>
+  <pointList name="pts"> ($a-(1/2), $dfa*(-1/2)+$fa) ($a+(1/2), $dfa*(1/2)+$fa)</pointList>
+</setup>
+
+<graph xMin="$lbd" xMax="$ubd" yMin="$ylbd" yMax="$yubd" grid>
+  $f
+  $PT
+  <line through="$pts" styleNumber="2"></line>
+</graph>
