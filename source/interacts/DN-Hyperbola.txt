@@ -1,0 +1,49 @@
+<setup>
+  <styleDefinition styleNumber="3" lineColor="green" textColor="green" markerColor="green" fillColor="green" />
+  
+  <number name="a">2</number>
+  <number name="c">3</number>
+  <number name="d">1</number>
+  <number name="b">sqrt($c^2-$a^2)</number>
+  <number name="os">0.25</number>
+  
+
+  <function name="r" variable="t" styleNumber="5" lineWidth="3" symbolic="false">($a*sec(t),$b*tan(t))</function>
+
+  <point name="seg1left">($c+.2,1.7)</point>
+  <point name="seg1right">($c+.2+$segment1.length,1.7)</point>
+  <point name="seg2right">($c+.2+$segment1.length,2)</point>
+  <point name="seg2left">($c+.2+$segment1.length-$segment2.length,2)</point>
+
+
+</setup>
+
+<slider name="tval" from="-1.25" to="1.25" step="0.05" initialValue=".6" showValue="false" showTicks="false">
+  <label><m>t</m> Value
+    </label></slider>
+
+
+<graph xMin="-10" xMax="16" yMin="-10" yMax="11" identicalAxisScales displayXAxisTicks="false" displayYAxisTicks="false" yLabelAlignment="right" fixAxes>
+  <shortDescription>a curve and a changing number of line segments approximating the curve, along with the total length of the segments</shortDescription>
+  <xLabel><m>x</m></xLabel>
+  <yLabel><m>y</m></yLabel>
+
+  <curve variable="t" parMin="0" parMax="2pi" styleNumber="5" lineWidth="3" fixed>$r</curve>
+  
+  
+  <point name="P" styleNumber="5" showCoordsWhenDragging="false">$$r($tval)</point>
+
+  <point name="focus1" styleNumber="3" fixed>(-$c,0)</point>
+  <point name="focus2" styleNumber="3" fixed>($c,0)</point>
+
+  <lineSegment name="segment1" styleNumber="1" endpoints="$focus1 $P" draggable="false"/>
+  <lineSegment name="segment2" styleNumber="2" lineWidth="4" endpoints="$focus2 $P" draggable="false"/>
+
+  <function styleNumber="6" lineStyle="dashed">-$b/$a x</function>
+  <function styleNumber="6" lineStyle="dashed">$b/$a x</function>
+
+  <lineSegment name="segment1a" styleNumber="1" endpoints="$seg1left $seg1right" draggable="false"/>
+  <lineSegment name="segment2a" styleNumber="2" lineWidth="4" endpoints="$seg2left $seg2right" draggable="false"/>
+  <lineSegment name="segmenttotal" styleNumber="3" endpoints="($seg1left.x,2.2) ($seg2left.x,2.2)" draggable="false"/>
+  
+</graph>
