@@ -468,8 +468,9 @@
         <sageplot variant="3d" label="interactive-gradspheres">
           from sage.plot.plot3d.plot3d import axes
           var('x,y,z,t,s')
+          scale=5;
           def makesphereplot(k):
-            R=sqrt(k);scale=5;
+            R=sqrt(k);
             param(s,t)=(R*sin(s)*cos(t),R*sin(s)*sin(t),R*cos(s))
             grad(s,t)=(2*R*sin(s)*cos(t),2*R*sin(s)*sin(t),2*R*cos(s))
             plot3=axes(scale,1,color="black",aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
@@ -479,7 +480,7 @@
             #c2 and o2 are for constant t value traces
             #c3 and o3 are for constant s value traces
             c1="lightblue"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
-            plot3+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,plot_points=200)
+            plot3+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,plot_points=31)
             for i in range(n+1):
               sv=a1+i/n*(a2-a1)
               plot3+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c3,opacity=o3)
@@ -493,9 +494,9 @@
                 tv=j*2*pi/m;
                 plot3+=arrow(param(sv,tv),param(sv,tv)+grad(sv,tv)/2,color="red",opacity=0.5,width=2)
             return plot3
-          frames1=[makesphereplot(k/4) for k in range(2,20)]
+          frames1=[makesphereplot(k/4) for k in range(2,30)]
           plot123=animate(frames1).interactive(delay=30,auto_play=False)
-          plot123   
+          plot123
         </sageplot>
       </image>
     </figure>
@@ -573,8 +574,8 @@
                   #c2 and o2 are for constant t value traces
                   #c3 and o3 are for constant s value traces
                   c1="lightblue"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
-                  plot3+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,plot_points=200)
-                  plot3+=parametric_plot3d(param2,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,plot_points=200)
+                  plot3+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,plot_points=31)
+                  plot3+=parametric_plot3d(param2,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,plot_points=31)
                   for i in range(n+1):
                     sv=a1+i/n*(a2-a1)
                     plot3+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c3,opacity=o3)
@@ -592,7 +593,7 @@
                   #c2 and o2 are for constant t value traces
                   #c3 and o3 are for constant s value traces
                   c1="lightblue"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
-                  plot3+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,plot_points=200)
+                  plot3+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,plot_points=31)
                   for i in range(n+1):
                     sv=a1+i/n*(a2-a1)
                     plot3+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c3,opacity=o3)
@@ -600,7 +601,7 @@
                     tv=b1+i/m*(b2-b1)
                     plot3+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
                 #plot3+=parametric_plot3d(param(s,t),(s,0,pi),(t,0,2*pi),color="blue",mesh=True,opacity=0.4,plot_points=21)
-                n=3;m=3;
+                n=4;m=6;
                 for i in range(n+1):
                   sv=-d+i*2*d/n;
                   for j in range(m+1):
@@ -610,8 +611,8 @@
                       tv=j*2*pi/m+pi/m
                       plot3+=arrow(param2(sv,tv),param2(sv,tv)+grad2(sv,tv)/4,color="red",opacity=0.5,width=3)
                 return plot3
-              frames1=[makehyp(k) for k in range(-6,7)]
-              plot123=animate(frames1).interactive(delay=30,auto_play=False)
+              frames1=[makehyp(k/2) for k in range(-10,11)]
+              plot123=animate(frames1).interactive(delay=20,auto_play=False)
               plot123
             </sageplot>
           </image>
