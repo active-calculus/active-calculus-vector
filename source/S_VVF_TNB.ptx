@@ -50,15 +50,27 @@
       In <xref ref="S-VVF-Plotting"/>, we saw how a vector-valued function of one variable will graphically correspond to a curve in space. While the application of derivatives, integrals, and limits apply to these functions componentwise, we will need to apply our calculus and vector tools <em>together</em> to measure  important properties of these curves. Conceptually, you should think about the parameterization of the curve in space as a description on how to travel through those points in space. Remember that parameterizations are not unique: there is more than one way to walk the same path!
     </p>
     <figure xml:id="rc-plot1">
-      <caption> A plot of a racetrack</caption>
-      <image width="60%">
+      <caption> A 2D plot of a racetrack</caption>
+      <image width="50%">
         <description><p>A plot of the a race track with a long straightaway, followed by a gentle curve, then several back and forth turns and another gentle turn. </p></description>
-        <sageplot variant="3d" label="interactive-rc-plot1">
+        <sageplot>
+          var('t')
+          scale=175;tval=1.25
+          r2(t)=(scale*(3 + 2*sin(t))*cos(t)+700, scale*(3 - ((t - 2)*sin(4*t)))*sin(t)+900);pos=r2(tval);
+          plot5=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=2,gridlines=True)
+          plot5+=point(pos,color="black",size=40)
+          plot5
+        </sageplot>
+        <!-- <sageplot variant="3d" label="interactive-rc-plot1">
           var('t')
           r2(t)=((3 + 2*sin(t))*cos(t), (3 - ((t - 2)*sin(4*t)))*sin(t), 1/40*t^2 *sin(3*t))
-          plot6=parametric_plot(150*r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=2,viewpoint=[[-0.0881,-0.4429,-0.8922],159.87],camera_position=[406.6483,840.0159,786.1739])
-          plot6
-        </sageplot>
+          tval=1.25
+          rescale=1/3
+          pos=r2(tval)
+          plot5=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=3)
+          plot5+=sphere(pos,color="black",size=0.15,viewpoint=[[-0.0028,-0.3535,-0.9354],179.16],frame=False)
+          plot5
+        </sageplot> -->
       </image>
     </figure>
     <p>
@@ -262,7 +274,7 @@
     </p>
     <figure xml:id="rc-plot2">
       <caption> A plot of a racetrack with <m>\vT(2)</m> plotted in red</caption>
-      <image width="60%">
+      <image width="50%">
         <description><p>A three dimensional plot of the path of a racetrack with the a red arrow starting at near then start of a gentle curve and pointing in a direction that is tangent to the curve at that point.  </p></description>
         <sageplot variant="3d" label="interactive-rc-plot2">
           var('t')
@@ -270,7 +282,7 @@
           tval=2
           rescale=1/3
           pos=r2(tval)
-          plot9=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=1,frame=False,)
+          plot9=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=3,frame=False,)
           plot9+=point(pos,color="black",size=40)
           v2(t)=diff(r2,t)
           a2(t)=diff(v2,t)
@@ -282,7 +294,7 @@
           aNN=at-aTT
           N=(1/aN)*aNN
           offset=0.25
-          plot9+=arrow(pos,pos+1.5*T,color="red",width=2)
+          plot9+=arrow(pos,pos+1.5*T,color="red",width=3)
           plot9+=text3d("T",pos+1.15*T-0.25*N,color="red",fontsize=20,viewpoint=[[-0.0719,-0.5055,-0.8598],166.05],camera_position=[2.2814,6.9111,4.4164])
           plot9
         </sageplot>
@@ -635,9 +647,9 @@
     </p>
     <figure xml:id="helix-plot4">
       <caption> A plot of the helix with the TNB frame plotted</caption>
-      <interactive label="interactive-helix-plot4" platform="sage" width="93%" aspect="1:1.11">
-        <description><p> An interactive three dimensional plot of a helical path of radius one and change of height of 3 with a slider above the plot that changes where the highlighted point on the path appears. At the highlighted point, there is a red arrow pointing in the tangent direction and is labeled <m>\vT</m>. At the highlighted point, there is a blue arrow pointing toward the inside of the turn and is labeled <m>/vN</m>. At the highlighted point, a green arrow is drawn perpendicular to the red and blue arrows. The green arrow is labeled <m>\vB</m>.</p></description>
-        <slate surface="sage">
+      <image width="60%">
+        <description><p>An interactive three dimensional plot of a helical path of radius one and change of height of 3 with a slider above the plot that changes where the highlighted point on the path appears. At the highlighted point, there is a red arrow pointing in the tangent direction and is labeled <m>\vT</m>. At the highlighted point, there is a blue arrow pointing toward the inside of the turn and is labeled <m>/vN</m>. At the highlighted point, a green arrow is drawn perpendicular to the red and blue arrows. The green arrow is labeled <m>\vB</m>. </p></description>
+        <sageplot variant="3d" label="interactive-helix-plot4">
           var('t')
           r2(t)=(cos(t),sin(t),t/pi)
           rescale=1/3
@@ -667,8 +679,8 @@
           frames1=[TNBhelix(tval*pi/30) for tval in range(0,60)]
           plot123=animate(frames1).interactive(delay=20,auto_play=False,animation_controls=True)
           plot123
-        </slate>
-      </interactive>
+        </sageplot>
+      </image>
     </figure>
     <p>
       Note that as you change the <m>t</m>-value and move around the helix, the unit tangent points in the direction of travel, the unit normal points in the direction the object is turning (always to the left while going up the helix), and the binormal vector is the axis of rotation for the <m>\vT</m> and <m>\vN</m> vectors. If you curl the fingers on your right hand from the direction of <m>\vT</m> toward the direction of <m>\vN</m>, notice that your thumb will point in the direction of <m>\vB</m>. This sets up the TNB frame as a right-handed coordinate system that changes relative to the motion of the object. 

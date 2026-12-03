@@ -1,0 +1,33 @@
+<setup>
+  
+<piecewiseFunction name="upper" symbolic="false">
+    <function name="upper1" domain="[0,2]" styleNumber="3" lineWidth="3">x</function>
+    <function name="upper2" domain="(2,4]" styleNumber="4" lineWidth="3">x/2+1</function>
+  </piecewiseFunction>
+  <piecewiseFunction name="lower" symbolic="false">
+    <function name="lower1" domain="[0,2]" styleNumber="1" lineWidth="3">x/2</function>
+    <function name="lower2" domain="(2,4]" styleNumber="2" lineWidth="3">x-1</function>
+  </piecewiseFunction>
+
+  <boolean name="secondhalf">$k > 2</boolean>
+
+  <styleDefinition styleNumber="1" textColor="#1f5dff" textColorDarkMode="#648FFF" />
+
+</setup>
+
+<slider name="k" from="0" to="4" step=".01" initialValue="1"><label><m>k</m></label></slider>
+<graph xMin="-.4" xMax="4.6" yMin="-.3" yMax="3.5" showNavigation="false" identicalAxisScales>
+  <shortDescription>region bounded by 4 different functions and a movable line segment showing the endpoints affected by the boundary functions</shortDescription>
+  <polygon vertices="(0,0) (2,2) (4,3) (2,1)" filled fillOpacity=".3" styleNumber="6" fixed></polygon>
+  $upper1
+  $upper2
+  $lower1
+  $lower2
+  <point name="upperP" styleNumber="5" markerSize="2" showCoordsWhenDragging="false">($k,$$upper($k))</point>
+  <point name="lowerP" styleNumber="5" markerSize="2" showCoordsWhenDragging="false">($k,$$lower($k))</point>
+  <lineSegment endpoints="$upperP $lowerP" styleNumber="5" lineWidth="2" lineStyle="dashed" showCoordsWhenDragging="false"></lineSegment>
+  <label anchor="($upperP.x-.2,$upperP.y+.2)" hide="$secondhalf" styleNumber="$upper1.styleNumber" maskLabel><m>(k,k)</m></label>
+  <label anchor="($upperP.x-.2,$upperP.y+.2)" hide="!$secondhalf" styleNumber="$upper2.styleNumber" maskLabel><m>(k,\frac{k}{2}+1)</m></label>
+  <label anchor="($lowerP.x+.2,$lowerP.y-.2)" hide="$secondhalf" styleNumber="1" maskLabel><m>(k,\frac{k}{2})</m></label>
+  <label anchor="($lowerP.x+.25,$lowerP.y-.2)" hide="!$secondhalf" styleNumber="$lower2.styleNumber" maskLabel><m>(k,k-1)</m></label>
+</graph>

@@ -1,0 +1,30 @@
+<setup>
+  <function name="f" styleNumber="5" lineWidth="3">x^2</function>
+  <function name="k">2/(1+4x^2)^(3/2)</function>
+  <function name="n">-1/(2*x)</function>
+  <number name="R">1/$$k($a)</number>
+  <lineSegment name="segment1" slope="$$n($a)" length="$R" />
+  <point name="circlecenter">
+    <math simplify>
+      <conditionalContent>
+        <case condition="$a < 0">
+          <vector>$segment1.endpoints[2]</vector>
+          +
+          <vector>($a,$$f($a))</vector>
+        </case>
+        <else>
+          -<vector>$segment1.endpoints[2]</vector>
+          +
+          <vector>($a,$$f($a))</vector>
+        </else>
+      </conditionalContent>
+    </math>
+  </point>
+</setup>
+<slider name="a" from="-2" to="2" step=".01" initialValue=".6"><label><m>x</m></label></slider>
+<graph size="medium" yMax="5.5" yMin="-.5" xMin="-3" xMax="3" fixAxes>
+  <shortDescription>graph of parabola and its oscillating circle at a movable point</shortDescription>
+  $f
+  <circle radius="$R" center="$circlecenter" styleNumber="1" draggable="false" />
+  <point styleNumber="1">($a,$$f($a))</point>
+</graph>

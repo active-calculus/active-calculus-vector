@@ -52,18 +52,15 @@
     </p>
     <figure xml:id="LLline">
       <caption>A plot with the ability to zoom in on a point of <m>y=f(x)</m>, where <m>f</m> is a nonlinear, differentiable function</caption>
-      <interactive label="interactive-LLline1" platform="sage" width="100%" aspect="1:1">
-        <description><p>An interactive plot with two sliders. The first slider changes how closely the graph is shown around a featured point. The second slider changed the location on the curve of the featured point. The graph shows a curve with a point shown, unlabeled. As the first slider is moved to the right, the graph is shown in a smaller neighborhood of the shown point.</p></description>
-        <slate surface="sage">
-          @interact
-          def LLline(zoom=slider(0,8,1,default=0,label="Zoom"),val=slider(0,2,0.05,default=0.75,label="Location")):
-            var('x')
-            f(x)=x*cos(pi*x)
-            fv=f(val)
-            plot1=plot(f(x),(x,-4,4),color="black",gridlines=True)
-            plot1+=point((val,fv),color="black",size=25,xmin=val-2^(-zoom+1),xmax=val+2^(-zoom+1),ymin=fv-2^(-zoom+1),ymax=fv+2^(-zoom+1))
-            show(plot1)
+      <interactive label="interactive-LLline1" platform="doenetml"> 
+        <slate surface="doenetml">
+          <xi:include parse="text" href="./interacts/DN-LL.txt"/>
         </slate>
+        <description>
+          <p>
+            An interactive plot with two sliders. The first slider changes how closely the graph is shown around a featured point. The second slider changed the location on the curve of the featured point. The graph shows a curve with a point shown, unlabeled. As the first slider is moved to the right, the graph is shown in a smaller neighborhood of the shown point.
+          </p>
+        </description>
       </interactive>
     </figure>
     <p>
@@ -305,7 +302,7 @@
     </p>
     <figure xml:id="Lineplot2">
       <caption>The line through <m>(0,1)</m> with slope <m>m</m></caption>
-      <image width="55%" xml:id="img-Lineplot2">
+      <image width="50%" xml:id="img-Lineplot2">
         <description><p>Two-dimensional axes showing a line passing through the point <m>(0,1)</m>. The vector <m>\vecv=\langle 1,m\rangle</m> is depicted on top of the line with its initial point at the point <m>(0,1)</m> and its terminal point on the line.</p></description>
         <sageplot>
           plot3=line([(-2,-2),(4,7)],color="black",gridlines=True,aspect_ratio=1,xmin=-2,xmax=4,ymin=-1,ymax=5,axes_labels=["$x$","$y$"])
@@ -326,28 +323,31 @@
     <p>
       The vector <m>\vecv</m> in <xref ref="D_LineInSpace"/> is called a <term>direction vector</term><idx><h>line</h><h>direction vector</h></idx> for the line. As we saw in <xref ref="PA_9_5">Preview Activity</xref>, any vector parallel to <m>\vecv</m> will have the form <m>t \vecv</m> for some scalar <m>t</m>. As a result, any vector emanating from the point <m>P</m> in a direction parallel to the vector <m>\vecv</m> will be of the form
       <md number="yes" xml:id="eq_9_5_lines_1">
-        \vv{OP} + \vecv t
+        \overrightarrow{OP} + \vecv t
       </md>
       for some scalar <m>t</m>. (Here we use <m>O</m> to denote the origin.)
     </p>
     <p>
-      <xref ref="Lineplot31">Figure</xref> shows the plot of a line in two-space. The vector <m>\vv{OP}</m> is illustrated in blue and points from the origin to our starting point <m>P</m>. The direction vector <m>t \vecv</m> as in Equation <xref ref="eq_9_5_lines_1"/> is shown in red with its initial point at point <m>P</m>. The line is traced out by the terminal points of the green vector <m>\vv{OP}+t\vecv</m>. In other words, the tips (terminal points) of the green vectors trace out the line as <m>t</m> changes. You can use the slider to change the value of <m>t</m> for this example line. You should pay attention to how <m> \vv{OP} + \vecv t</m> changes as you vary <m>t</m>. Be sure to see what happens with <m>t=0</m> as well as for some negative values of <m>t</m>.
+      <xref ref="Lineplot31">Figure</xref> shows the plot of a line in two-space. The vector <m>\overrightarrow{OP}</m> is illustrated in blue and points from the origin to our starting point <m>P</m>. The direction vector <m>t \vecv</m> as in Equation <xref ref="eq_9_5_lines_1"/> is shown in red with its initial point at point <m>P</m>. The line is traced out by the terminal points of the green vector <m>\overrightarrow{OP}+t\vecv</m>. In other words, the tips (terminal points) of the green vectors trace out the line as <m>t</m> changes. You can see how changing the value of <m>t</m> for this example line changes the point on the line being described.. You should pay attention to how <m> \overrightarrow{OP} + \vecv t</m> changes as <m>t</m> varies. Be sure to note that what location corresponds to <m>t=0</m> as well as for negative values of <m>t</m>.
     </p>
     <figure xml:id="Lineplot31">
       <caption>A line in 2-space with vector definition</caption>
-        <image width="50%" source="./vecline.gif" component="online">
-          <description>
-            <p>
-              An animation with two-dimensional axes showing a line with positive slope and three vectors shown in different colors. The first vector is shown in blue from the origin to the point <m>(1,1.5)</m>. The second vector is shown along the line in red and its length is changing for different values of <m>t</m>. The red vector is labeled <m>t\vv</m> and starts at the point on the line given by <m>(1,1.5)</m>. The last vector is shown in green and goes from the origin to the end of the red vector. The green vector is labeled <m>\overrightarrow{OP} + t \vv</m>.
-            </p>
-          </description>
-        </image>
+      <description>
+        <p>
+          An interactive plot with two-dimensional axes showing a line with positive slope and three vectors shown in different colors. The first vector is shown in blue from the origin to the point <m>(1,1.5)</m>. The second vector is shown along the line in red and its length is changing for different values of <m>t</m>. The red vector is labeled <m>t\vecv</m> and starts at the point on the line given by <m>(1,1.5)</m>. The last vector is shown in green and goes from the origin to the end of the red vector. The green vector is labeled <m>\overrightarrow{OP} + t \vecv</m>.
+        </p>
+      </description>
+      <interactive label="interactive-line2danim" platform="doenetml">
+        <slate surface="doenetml">
+          <xi:include parse="text" href="./interacts/DN-2DLine.txt" />
+        </slate>
+      </interactive>
     </figure>
 
     <!-- <figure xml:id="Lineplot3">
       <caption>A line in 2-space with vector definition</caption>
       <interactive label="interactive-Lineplot3" platform="sage" width="100%" aspect="1:1">
-        <description><p>An interactive plot with two-dimensional axes showing a line with positive slope and three vectors shown in different colors. The first vector is shown in blue from the origin to the point <m>(1,1.5)</m>. The second vector is shown along the line in red and its length is changed by a slider at the top of the figure. The red vector is labeled <m>t\vecv</m> and starts at the point on the line given by <m>(1,1.5)</m>. The last vector is shown in green and goes from the origin to the end of the red vector. The green vector is labeled <m>\vv{OP} + t \vecv</m>.</p></description>
+        <description><p>An interactive plot with two-dimensional axes showing a line with positive slope and three vectors shown in different colors. The first vector is shown in blue from the origin to the point <m>(1,1.5)</m>. The second vector is shown along the line in red and its length is changed by a slider at the top of the figure. The red vector is labeled <m>t\vecv</m> and starts at the point on the line given by <m>(1,1.5)</m>. The last vector is shown in green and goes from the origin to the end of the red vector. The green vector is labeled <m>\overrightarrow{OP} + t \vecv</m>.</p></description>
       <slate surface="sage">
           @interact
           def vecline(t=slider(-3,3,0.1,default=1,label="t=")):
@@ -381,7 +381,7 @@
         <md number="yes" xml:id="eq_9_5_line_vect">
           \vr(t) = \vr_0 + t\vecv,
         </md>
-        where <m>\vr_0</m> is the position vector <m>\vv{OP}</m> from the origin to the point <m>P</m>.
+        where <m>\vr_0</m> is the position vector <m>\overrightarrow{OP}</m> from the origin to the point <m>P</m>.
       </p>
     </assemblage>
     <example>
@@ -408,16 +408,16 @@
             To look at a line that is less familiar, we now consider the line <m>\mathcal{L}_1</m> in <m>\R^3</m> passing through <m>(1,2,1)</m> and in the direction <m>\langle 1,1,-\frac{1}{2} \rangle </m>. The corresponding vector form is <m>\vr(t)= \langle 1,2,1 \rangle + \langle 1,1,-\frac{1}{2} \rangle t</m>. <xref ref="Lineplot3d"/> shows a plot of this line with a slider that you can use to change the value for <m>t</m> and examine how the different aspects of this vector form look. Notice that when <m>t=1</m>, we have <m>\vr(1) = \langle 2,3,1/2\rangle</m>, so the point <m>P=(2,3,1/2)</m> lies on <m>\mathcal{L}_1</m>.
           </p>
           <figure xml:id="Lineplot3d">
-            <caption>A line in 2-space with vector definition</caption>
-            <interactive label="interactive-Lineplot3d" platform="sage" width="100%" aspect="1:1">
-              <description><p>An interactive plot with three-dimensional axes showing a line and three vectors shown in different colors. The first vector is shown in blue from the origin to a point labeled <m>P</m>. The second vector is shown along the line in red and its length is changed by a slider at the top of the figure. The red vector is starts at the point on the line given by <m>P</m> and ends at the point on the line labeled <m>Q</m>. The last vector is shown in green and goes from the origin to the end of the red vector, labeled as point <m>Q</m>. The length of the red vector is shown as a label in red as <m>t=1</m>.</p></description>
-              <slate surface="sage">
+            <caption>A line in 3-space with vector definition</caption>
+            <image width="60%">
+              <description><p>An interactive plot with three-dimensional axes showing a line and three vectors shown in different colors. The first vector is shown in blue from the origin to a point labeled <m>P</m>. The second vector is shown along the line in red and its length is changed by a slider at the top of the figure. The red vector is starts at the point on the line given by <m>P</m> and ends at the point on the line labeled <m>Q</m>. The last vector is shown in green and goes from the origin to the end of the red vector, labeled as point <m>Q</m>. The length of the red vector is shown as a label in red as <m>t=1</m>. </p></description>
+              <sageplot variant="3d" label="interactive-Lineplot3d">
                 from sage.plot.plot3d.plot3d import axes
                 var('t,s')
                 x(t)=1+t
                 y(t)=2+t
                 z(t)=1-t/2
-                def vecline(tval=slider(-2,2,0.1,default=1,label="$t=$")):
+                def vecline(tval):
                   xt=x(tval)
                   yt=y(tval)
                   zt=z(tval)
@@ -433,8 +433,8 @@
                 frames1=[vecline(tval/10) for tval in range(-20,20)]
                 plot123 = animate(frames1).interactive(delay=20,auto_play=False)
                 plot123
-              </slate>
-            </interactive>
+              </sageplot>
+            </image>
             </figure>
         </statement>
       </task>

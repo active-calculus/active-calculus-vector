@@ -44,7 +44,7 @@
 </p>
   <figure xml:id="arclength1">
     <caption>A curve <m>C</m> from the point <m>P</m> to the point <m>Q</m> </caption>
-    <image width="80%"> <!--source="/line_int_defn3"-->
+    <image width="60%"> <!--source="/line_int_defn3"-->
       <description><p>An oriented curve from a point <m>P</m> to a point <m>Q</m>. The curve moves up and left from the point <m>P</m>, then turns up and to the right before moving down and right to the point <m>Q</m>.</p></description>
       <sageplot label="line-arclength1">
         tpoints=[4,0.5]
@@ -195,9 +195,14 @@
   </p>
   <figure xml:id="arclengthinteract">
     <caption>An animation of a curve in space with increasing number of line segments approximating arc length</caption>
-    <image source="./arclengthapprox.gif" component="online">
     <description><p>An animated  two dimensional plot with an oriented curve from a point <m>P</m> to a point <m>Q</m>. The curve moves up and left from the point <m>P</m>, then turns up and to the right before moving down and right to the point <m>Q</m>. The slider above the plot changes the number of line segments drawn between intermediate points on the oriented curve. Line segments are drawn in blue between intermediate points on the curve. The length of the blue line segments is displayed as an approximation to the true arc length of the oriented curve. </p></description>
-    </image>
+    <interactive label="interactive-arclength1" platform="doenetml" >
+      <slate surface="doenetml">
+        <xi:include parse="text" href="./interacts/DN-Arclength.txt"/>
+      </slate>
+    </interactive>
+
+
   
     <!-- <interactive label="interactive-arclength1" platform="sage" width="110%" aspect="1:0.75">
       <description><p>An interactive two dimensional plot with an oriented curve from a point <m>P</m> to a point <m>Q</m>. The curve moves up and left from the point <m>P</m>, then turns up and to the right before moving down and right to the point <m>Q</m>. The slider above the plot changes the number of line segments drawn between intermediate points on the oriented curve. Line segments are drawn in blue between intermediate points on the curve. The length of the blue line segments is displayed as an approximation to the true arc length of the oriented curve. </p></description>
@@ -527,32 +532,31 @@
     In <xref ref="driver_road_act"/>, we will look at several measurements as we consider different drivers completing one lap around the track seen in <xref ref="racetrack_plot"/>.
   </p>
   <figure xml:id="racetrack_plot">
-    <!-- TODO These plots are really not awesome. -->
-    <caption>A plot of a racetrack with scale in meters</caption>
-    <image width="60%">
+    <caption>A 2D plot of a racetrack with scale in meters</caption>
+    <image width="50%">
       <description><p>A plot of the a race track with a long straightaway, followed by a gentle curve, then several back and forth turns and another gentle turn.</p></description>
-      <sageplot variant="3d" label="racetrack-interact">
+      <sageplot>
         var('t')
-        r2(t)=((3 + 2*sin(t))*cos(t), (3 - ((t - 2)*sin(4*t)))*sin(t), 1/30*t^2 *sin(3*t))
-        tval=2.5
-        rescale=1/3
-        pos=r2(tval)
-        plot5=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=2,axes=False)
-        plot5+=sphere(pos,color="black",size=0.15,viewpoint=[[-0.0028,-0.3535,-0.9354],179.16])
+        scale=175;tval=1.25;
+        r2(t)=(scale*(3 + 2*sin(t))*cos(t)+700, scale*(3 - ((t - 2)*sin(4*t)))*sin(t)+900);pos=r2(tval);
+        plot5=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=2,gridlines=True)
+        plot5+=point(pos,color="black",size=40)
         plot5
       </sageplot>
+      <!-- <sageplot variant="3d" label="racetrack-interact">
+        var('t')
+        r2(t)=((3 + 2*sin(t))*cos(t), (3 - ((t - 2)*sin(4*t)))*sin(t), 1/40*t^2 *sin(3*t))
+        tval=1.25
+        rescale=1/3
+        pos=r2(tval)
+        plot5=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=3)
+        plot5+=sphere(pos,color="black",size=0.15,viewpoint=[[-0.0028,-0.3535,-0.9354],179.16],frame=False)
+        plot5
+      </sageplot> -->
     </image>
-    <!-- <sidebyside>
-      <image width="45%" source="racetrack1.png">
-        <description><p>A plot of the a race track with a long straightaway, followed by a gentle curve, then several back and forth turns and another gentle turn.</p></description>
-      </image>
-      <image width="45%" source="racetrack2.png">
-        <description><p>A plot of the a race track with a long straightaway, followed by a gentle curve, then several back and forth turns and another gentle turn from the side which shows how the racetrack changes elevation along the circuit.</p></description>
-  </image>
-    </sidebyside> -->
   </figure>
   <p>
-    All of the drivers are going the same way around the track, all start at the same location at <m>t=0</m>, all complete one lap of the track, and all of the cars have perfect grip of the road (the race cars are never sliding). The picture of the racetrack above is given so you have an example to help you think about the tasks in this problem, not because any particular feature of the track needs to be considered for the following activity.
+    All of the drivers are going the same way around the track, all start at the same location at <m>t=0</m> (shown by the point highlighted), all complete one lap of the track, and all of the cars have perfect grip of the road (the race cars are never sliding). The picture of the racetrack above is given so you have an example to help you think about the tasks in this problem, not because any particular feature of the track needs to be considered for the following activity.
   </p>
    
   <activity workspace="1.5in" xml:id="driver_road_act">
