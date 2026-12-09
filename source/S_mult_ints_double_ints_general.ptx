@@ -1257,31 +1257,31 @@
             <sageplot variant="3d" label="interactive-dblintproj">
               var('s,t,x,y,z')
               def projdblint(a):
-                  xscale=2.5;yscale=2.5;zscale=10
-                  plot1=arrow((0,0,0),(xscale,0,0),color="black",opacity=0.5,width=1)+text3d("x",(xscale+0.5,0,0),fontsize=30)+text3d("y",(0,yscale+0.5,0),fontsize=30)+text3d("z",(0,0,zscale+0.5),fontsize=30)
-                  plot1+=arrow((0,0,0),(0,yscale,0),color="black",opacity=0.5,width=1)+arrow((0,0,0),(0,0,zscale),color="black",opacity=0.5,width=1)
-                  f(x,y)=x^2*y
-                  param(s,t)=(s,t*3/2*s,f(s,t*3/2*s))
-                  #set up grid      n is number of steps in s    m is number of steps in t  
-                  #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-                  n=7;m=7;a1=0;a2=2;b1=0;b2=1;
-                  #c1 is surface color     o1 is surface opacity
-                  #c2 and o2 are for constant t value traces
-                  #c3 and o3 are for constant s value traces
-                  c1="lightblue"; c2="black"; c3="black"; o1=0.5; o2=0.6; o3=0.6;
-                  plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,frame=False)
-                  for i in range(n+1):
-                      sv=a1+i/n*(a2-a1)
-                      plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-                  for i in range(m+1):
-                      tv=b1+i/m*(b2-b1)
-                      plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-                  plot1+=parametric_plot3d(param(s,t=0),(s,a1,a2),color="black",thickness=3)
-                  plot1+=polygon([(0,0,0),(2,0,0),(2,3,0)],color="pink",opacity=0.8,edgecolor="black")
-                  plot1+=parametric_plot3d((2,t,s*f(2,t)),(s,0,1),(t,0,3),color="pink",opacity=0.4)
-                  plot1+=parametric_plot3d((2/3*t,t,s*f(2/3*t,t)),(s,0,1),(t,0,3),color="pink",opacity=0.4)
-                  plot1+=parametric_plot3d((a,t,s*f(a,t)),(s,0,1),(t,0,1.5*a),color="blue",opacity=0.9,aspect_ratio=(1,1,0.3),viewpoint=[[-0.9624,0.1915,0.1925],91.89],camera_position=[-2.24,-6.9836,2.7426])
-                  return plot1
+                xscale=2.5;yscale=2.5;zscale=10
+                plot1=arrow((0,0,0),(xscale,0,0),color="black",opacity=0.5,width=1)+text3d("x",(xscale+0.5,0,0),fontsize=30)+text3d("y",(0,yscale+0.5,0),fontsize=30)+text3d("z",(0,0,zscale+0.5),fontsize=30)
+                plot1+=arrow((0,0,0),(0,yscale,0),color="black",opacity=0.5,width=1)+arrow((0,0,0),(0,0,zscale),color="black",opacity=0.5,width=1)
+                f(x,y)=x^2*y
+                param(s,t)=(s,t*3/2*s,f(s,t*3/2*s))
+                #set up grid      n is number of steps in s    m is number of steps in t  
+                #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+                n=7;m=7;a1=0;a2=2;b1=0;b2=1;
+                #c1 is surface color     o1 is surface opacity
+                #c2 and o2 are for constant t value traces
+                #c3 and o3 are for constant s value traces
+                c1="lightblue"; c2="black"; c3="black"; o1=0.5; o2=0.6; o3=0.6;
+                plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,frame=False)
+                for i in range(n+1):
+                  sv=a1+i/n*(a2-a1)
+                  plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+                for i in range(m+1):
+                  tv=b1+i/m*(b2-b1)
+                  plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                plot1+=parametric_plot3d(param(s,t=0),(s,a1,a2),color="black",thickness=3)
+                plot1+=polygon([(0,0,0),(2,0,0),(2,3,0)],color="pink",opacity=0.8,edgecolor="black")
+                plot1+=parametric_plot3d((2,t,s*f(2,t)),(s,0,1),(t,0,3),color="pink",opacity=0.4)
+                plot1+=parametric_plot3d((2/3*t,t,s*f(2/3*t,t)),(s,0,1),(t,0,3),color="pink",opacity=0.4)
+                plot1+=parametric_plot3d((a,t,s*f(a,t)),(s,0,1),(t,0,1.5*a),color="blue",opacity=0.9,aspect_ratio=(1,1,0.3),viewpoint=[[-0.9624,0.1915,0.1925],91.89],camera_position=[-2.24,-6.9836,2.7426])
+                return plot1
               frames=[projdblint(a/10) for a in range(1,20)]
               plot123=animate(frames).interactive(auto_play=False,delay=20)
               plot123 
@@ -1435,52 +1435,50 @@
             <sageplot variant="3d" label="interactive-dblintproj2">
               var('s,t,x,y,z')
               def projdblint2(a):
-                  xscale=2.5;yscale=2.5;zscale=10
-                  plot2=arrow((0,0,0),(xscale,0,0),color="black",opacity=0.5,width=1)+text3d("x",(xscale+0.5,0,0),fontsize=30)+text3d("y",(0,yscale+0.5,0),fontsize=30)+text3d("z",(0,0,zscale+0.5),fontsize=30)
-                  plot2+=arrow((0,0,0),(0,yscale,0),color="black",opacity=0.5,width=1)+arrow((0,0,0),(0,0,zscale),color="black",opacity=0.5,width=1)
-                  f(x,y)=x^2*y
-                  param(s,t)=(s,t*3/2*s,f(s,t*3/2*s))
-                  #set up grid      n is number of steps in s    m is number of steps in t  
-                  #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-                  n=7;m=7;a1=0;a2=2;b1=0;b2=1;
-                  #c1 is surface color     o1 is surface opacity
-                  #c2 and o2 are for constant t value traces
-                  #c3 and o3 are for constant s value traces
-                  c1="lightblue"; c2="black"; c3="black"; o1=0.5; o2=0.6; o3=0.6;
-                  plot2+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,frame=False)
-                  for i in range(n+1):
-                      sv=a1+i/n*(a2-a1)
-                      plot2+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-                  for i in range(m+1):
-                      tv=b1+i/m*(b2-b1)
-                      plot2+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-                  plot2+=parametric_plot3d(param(s,t=0),(s,a1,a2),color="black",thickness=3)
-                  plot2+=polygon([(0,0,0),(2,0,0),(2,3,0)],color="pink",opacity=0.8,edgecolor="black")
-                  plot2+=parametric_plot3d((2,t,s*f(2,t)),(s,0,1),(t,0,3),color="pink",opacity=0.4)
-                  plot2+=parametric_plot3d((2/3*t,t,s*f(2/3*t,t)),(s,0,1),(t,0,3),color="pink",opacity=0.4)
-                  plot2+=parametric_plot3d((t,a,s*f(t,a)),(s,0,1),(t,2/3*a,2),color="blue",opacity=0.9,aspect_ratio=(1,1,0.3),viewpoint=[[-0.9313,0.2548,0.2602],92.87],camera_position=[-3.1671,-6.8964,2.9945])
-                  h(x)=9/8*x^4;g(y)=8/3*y-8/81*y^4; d=4;
-                  
-                  #plot1+=parametric_plot3d((s,d,t),(s,0,xscale),(t,0,zscale),opacity=0.1,color="gray",mesh=True,plot_points=6)
-                  n=7;m=7;a1=0;a2=3.5;b1=0;b2=zscale;
-                  param2(s,t)=(d,s,t);
-                  #c1 is surface color     o1 is surface opacity
-                  #c2 and o2 are for constant t value traces
-                  #c3 and o3 are for constant s value traces
-                  c1="gray"; c2="black"; c3="black"; o1=0.1; o2=0.5; o3=0.5;
-                  plot2+=parametric_plot3d(param2(s,t),(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,frame=False)
-                  for i in range(n+1):
-                      sv=a1+i/n*(a2-a1)
-                      plot2+=parametric_plot3d(param2(sv,t),(t,b1,b2),color=c2,opacity=o2)
-                  for i in range(m+1):
-                      tv=b1+i/m*(b2-b1)
-                      plot2+=parametric_plot3d(param2(s,tv),(s,a1,a2),color=c3,opacity=o3)
-                      
-                  plot2+=parametric_plot3d((d,s,g(s)),(s,0,3),color="red",thickness=2,opacity=0.9)
-                  plot2+=parametric_plot3d((d,s,g(s)*t),(s,0,3),(t,0,1),color="orange",opacity=0.7)
-                  plot2+=point((d,a,g(a)),color="blue",size=40,zorder=5)
-                  plot2+=line([(d,a,g(a)),(d,a,0)],color="blue",thickness=2)
-                  return plot2
+                xscale=2.5;yscale=2.5;zscale=10
+                plot2=arrow((0,0,0),(xscale,0,0),color="black",opacity=0.5,width=1)+text3d("x",(xscale+0.5,0,0),fontsize=30)+text3d("y",(0,yscale+0.5,0),fontsize=30)+text3d("z",(0,0,zscale+0.5),fontsize=30)
+                plot2+=arrow((0,0,0),(0,yscale,0),color="black",opacity=0.5,width=1)+arrow((0,0,0),(0,0,zscale),color="black",opacity=0.5,width=1)
+                f(x,y)=x^2*y
+                param(s,t)=(s,t*3/2*s,f(s,t*3/2*s))
+                #set up grid      n is number of steps in s    m is number of steps in t  
+                #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+                n=7;m=7;a1=0;a2=2;b1=0;b2=1;
+                #c1 is surface color     o1 is surface opacity
+                #c2 and o2 are for constant t value traces
+                #c3 and o3 are for constant s value traces
+                c1="lightblue"; c2="black"; c3="black"; o1=0.5; o2=0.6; o3=0.6;
+                plot2+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,frame=False)
+                for i in range(n+1):
+                  sv=a1+i/n*(a2-a1)
+                  plot2+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+                for i in range(m+1):
+                  tv=b1+i/m*(b2-b1)
+                  plot2+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                plot2+=parametric_plot3d(param(s,t=0),(s,a1,a2),color="black",thickness=3)
+                plot2+=polygon([(0,0,0),(2,0,0),(2,3,0)],color="pink",opacity=0.8,edgecolor="black")
+                plot2+=parametric_plot3d((2,t,s*f(2,t)),(s,0,1),(t,0,3),color="pink",opacity=0.4)
+                plot2+=parametric_plot3d((2/3*t,t,s*f(2/3*t,t)),(s,0,1),(t,0,3),color="pink",opacity=0.4)
+                plot2+=parametric_plot3d((t,a,s*f(t,a)),(s,0,1),(t,2/3*a,2),color="blue",opacity=0.9,aspect_ratio=(1,1,0.3),viewpoint=[[-0.9313,0.2548,0.2602],92.87],camera_position=[-3.1671,-6.8964,2.9945])
+                h(x)=9/8*x^4;g(y)=8/3*y-8/81*y^4; d=4;
+                #plot1+=parametric_plot3d((s,d,t),(s,0,xscale),(t,0,zscale),opacity=0.1,color="gray",mesh=True,plot_points=6)
+                n=7;m=7;a1=0;a2=3.5;b1=0;b2=zscale;
+                param2(s,t)=(d,s,t);
+                #c1 is surface color     o1 is surface opacity
+                #c2 and o2 are for constant t value traces
+                #c3 and o3 are for constant s value traces
+                c1="gray"; c2="black"; c3="black"; o1=0.1; o2=0.5; o3=0.5;
+                plot2+=parametric_plot3d(param2(s,t),(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,frame=False)
+                for i in range(n+1):
+                  sv=a1+i/n*(a2-a1)
+                  plot2+=parametric_plot3d(param2(sv,t),(t,b1,b2),color=c2,opacity=o2)
+                for i in range(m+1):
+                  tv=b1+i/m*(b2-b1)
+                  plot2+=parametric_plot3d(param2(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                plot2+=parametric_plot3d((d,s,g(s)),(s,0,3),color="red",thickness=2,opacity=0.9)
+                plot2+=parametric_plot3d((d,s,g(s)*t),(s,0,3),(t,0,1),color="orange",opacity=0.7)
+                plot2+=point((d,a,g(a)),color="blue",size=40,zorder=5)
+                plot2+=line([(d,a,g(a)),(d,a,0)],color="blue",thickness=2)
+                return plot2
               frames=[projdblint2(a/10) for a in range(1,30)]
               plot123=animate(frames).interactive(auto_play=False,delay=30)
               plot123           
@@ -1498,7 +1496,7 @@
       <task>
         <statement>
           <p>
-            As with our previous consideration of this double integral, we conclude this example by examining what the function obtained by evaluating the <em>inner</em> integral in the iterated integrals tells us geometrically. In <xref ref="task-mult_ints-general-y_slice" text="type-local"/>, the inner integral evaluated to <m>\frac{8}{3}y-\frac{8}{81}y^4</m>. The relevant <m>y</m>-values satisfy <m>0\leq y\leq 3</m>. In <xref ref="fig-mult_ints-general-cross_area_y"/>, we show a plot of this function on the interval <m>[0,3]</m> along with a slider. Moving the slider corresponds to changing the location of the cross section in <xref ref="dblintproj2"/>. In <xref ref="fig-mult_ints-general-cross_area_y"/>, it helps illustrate the value of the inner integral at that value of <m>y</m>. The value of this function for a particular value of <m>y</m> is the <em>area</em> of the cross section of the solid at that <m>y</m>-position. Therefore, just as you visually observed by moving the slider in <xref ref="dblintproj2"/>, the cross section is small for <m>y</m> values near <m>0</m> or <m>3</m>. The area of the cross section is largest when the <m>y</m>-value is slightly larger than <m>2</m>. This figure demonstrates how the function obtained by evaluating the inner integral is the function giving the area of a cross section for a constant value of <m>y</m>.
+            As with our previous consideration of this double integral, we conclude this example by examining what the function obtained by evaluating the <em>inner</em> integral in the iterated integrals tells us geometrically. In <xref ref="task-mult_ints-general-y_slice" text="type-local"/>, the inner integral evaluated to <m>\frac{8}{3}y-\frac{8}{81}y^4</m>. The relevant <m>y</m>-values satisfy <m>0\leq y\leq 3</m>. In <xref ref="fig-mult_ints-general-cross_area_y"/>, we show a plot of this function on the interval <m>[0,3]</m> along with a slider. We also have copied this 2 dimensional plot to be projected on the side of <xref ref="dblintproj2"/> so you can see the correspondence between the cross sectional area and the height of the region in orange. Moving the slider in <xref ref="fig-mult_ints-general-cross_area_y"/> corresponds to changing the location of the cross section in <xref ref="dblintproj2"/>. In <xref ref="fig-mult_ints-general-cross_area_y"/>, it helps illustrate the value of the inner integral at that value of <m>y</m>. The value of this function for a particular value of <m>y</m> is the <em>area</em> of the cross section of the solid at that <m>y</m>-position. Therefore, just as you visually observed by moving the slider in <xref ref="dblintproj2"/>, the cross section is small for <m>y</m> values near <m>0</m> or <m>3</m>. The area of the cross section is largest when the <m>y</m>-value is slightly larger than <m>2</m>. This figure demonstrates how the function obtained by evaluating the inner integral is the function giving the area of a cross section for a constant value of <m>y</m>.
           </p>
           <figure xml:id="fig-mult_ints-general-cross_area_y">
             <caption>A plot of <m>\frac{8}{3}y-\frac{8}{81}y^4</m> on the interval <m>[0,3]</m></caption>

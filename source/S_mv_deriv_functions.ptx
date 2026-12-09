@@ -1133,12 +1133,12 @@
     </definition>
 
     <p>
-      Topographical maps can be used to create a three-dimensional surface from the two-dimensional contours or level curves. For example, level curves of the distance function defined by <m>f(x,y) = \frac{x^2 \sin(2y)}{32}</m> plotted in the <m>xy</m>-plane are shown in <xref ref="contour1">Figure</xref>. You can change the number of contours in the plot by moving the slider at the top of <xref ref="contour1">Figure</xref>. Additionally, you will sometimes see a legend for contours shown when different colors are used or a contour plot with different colors and shading filling in the region between contours. <!-- You can toggle these options in the contour plot below by clicking on the checkbox next to the different options.  -->
+      Topographical maps can be used to create a three-dimensional surface from the two-dimensional contours or level curves. For example, level curves of the distance function defined by <m>f(x,y) = \frac{x^2 \sin(2y)}{32}</m> plotted in the <m>xy</m>-plane are shown in <xref ref="contour1">Figure</xref>. You will sometimes see a legend for contours shown when different colors are used or a contour plot with different colors and shading filling in the region between contours. <!--You can change the number of contours in the plot by moving the slider at the top of <xref ref="contour1">Figure</xref>. Additionally, you will sometimes see a legend for contours shown when different colors are used or a contour plot with different colors and shading filling in the region between contours. You can toggle these options in the contour plot below by clicking on the checkbox next to the different options.  -->
     </p>
     <figure xml:id="contour1">
       <caption>A contour plot of <m>f(x,y) = \frac{x^2 \sin(2y)}{32}</m></caption>
       <image width="60%">
-        <description><p>Antwo dimensional plot with the horizontal coordinate labeled <m>x</m> and going from 0 to 200. The vertical coordinate is labeled <m>y</m> and goes from o to 1.6. The slider at the top of the figure changes the number of curves drawn in this space. These curves are U-shaped curves that are oriented to the right of the space. The color of these curves go through a rainbow of colors from pink to purple where each curve is labeled with larger numbers as they are nested closer to the middle of the right boundary.</p></description>
+        <description><p>A two dimensional plot with the horizontal coordinate labeled <m>x</m> and going from 0 to 200. The vertical coordinate is labeled <m>y</m> and goes from o to 1.6. The slider at the top of the figure changes the number of curves drawn in this space. These curves are U-shaped curves that are oriented to the right of the space. The color of these curves go through a rainbow of colors from pink to purple where each curve is labeled with larger numbers as they are nested closer to the middle of the right boundary.</p></description>
         <sageplot>
           var('x,y,z');n=8;
           g(x,y)=x^2*sin(2*y)/32
@@ -1163,7 +1163,7 @@
       </interactive>  --> 
     </figure>
     <p>
-      If we lift these contours and plot them at their respective heights, then we get a picture of the surface itself, as illustrated at right in <xref ref="contour2">Figure</xref>.
+      If we lift these contours and plot them at their respective heights, then we get a picture of the surface itself, as illustrated in <xref ref="contour2">Figure</xref>.
     </p>
     <figure xml:id="contour2">
       <caption>A plot of the contours of <m>f(x,y) = \frac{x^2 \sin(2y)}{32}</m> at the appropriate heights</caption>
@@ -1177,24 +1177,16 @@
           #plot18+=plot3d(d,(x,0,200),(y,0,pi/2),color="gray",opacity=0.4)
           c=["pink","red","orange","yellow","green","blue","indigo","violet","pink","red","orange","yellow","green","blue","indigo","violet"]
           for i in range(n):
-              h=1250*i/n
-              tv=arcsin(32*h/(200^2))/2
-              plot18+=parametric_plot3d((sqrt(32*h/sin(2*t)),t,h),(t,tv,pi/2-tv),color=c[i],thickness=2)
-              #plot18+=parametric_plot3d((sqrt(32*h/sin(2*t)),t,d),(t,tv,pi/2-tv),color=c[i],thickness=1)
-              sh=str(h.n(digits=4))
-              plot18+=text3d(sh,(sqrt(32*h/1)-25,pi/4,h),color=c[i],fontsize=20,frame=False)
+            h=1250*i/n
+            tv=arcsin(32*h/(200^2))/2
+            plot18+=parametric_plot3d((sqrt(32*h/sin(2*t)),t,h),(t,tv,pi/2-tv),color=c[i],thickness=2)
+            #plot18+=parametric_plot3d((sqrt(32*h/sin(2*t)),t,d),(t,tv,pi/2-tv),color=c[i],thickness=1)
+            sh=str(h.n(digits=4))
+            plot18+=text3d(sh,(sqrt(32*h/1)-25,pi/4,h),color=c[i],fontsize=20,frame=False)
           plot18
         </sageplot>
       </image>
     </figure>
-    <!-- <figure xml:id="F-9-1-contours-1">
-      <caption>Left: Level curves. Right: Level curves at appropriate heights.</caption> 
-      <sidebyside widths="50% 50%">   
-        <image source="images/fig_9_1_contour_1"/>    
-        <image source="images/fig_9_1_contour_2"/>
-        </sidebyside>
-    </figure> -->
-    
 
     <p>
       The use of level curves and traces can help us construct the graph of a function of two variables. For the surface defined by <m>z=f(x,y) = \frac{x^2 \sin(2y)}{32}</m>, we can plot a grid of <m>x</m>-traces, <m>y</m>-traces, and contours to get a good idea of what the surface looks like as shown in <xref ref="contour3"/>. If you compare the paths plotted in <xref ref="contour3"/> to <xref ref="zfnxy"/>, you will see that the mesh shown on the surfaces in most plots <em>is</em> a grid of traces and contours and that is how the orientation of surfaces is typically drawn by computer-generated plots.
@@ -1328,7 +1320,171 @@
     </p>
     <figure xml:id="contourgallery">
       <caption>A plot of various functions and their contour plots</caption>
-      <interactive label="interactive-contourgallery" platform="sage" width="100%" aspect="1:1.70">
+      <sidebyside>
+        <image>
+          <description><p>For Surface 1, the three dimensional plot shows a circular paraboloid opening toward the axis labeled <m>z</m> and the two dimensional plot shows a collection of concentric circles with rainbow colors that are labeled from 1 to 7 and spaced closer together as the circle's radius increases. </p></description>
+          <sageplot variant="3d" label="interactive-contourgallery11">
+            from sage.plot.plot3d.plot3d import axes
+            var('x,y,z,t,s')
+            scale=2.5; d=2;
+            plot20=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            f(x,y)=x^2+y^2
+            plot20+=parametric_plot3d((s*cos(t),s*sin(t),s^2),(s,0,sqrt(2)),(t,0,2*pi),color="lightblue",opacity=0.6,plot_points=31,mesh=True)
+            plot20
+          </sageplot>
+        </image>
+        <image>
+          <description><p>For Surface 1, the three dimensional plot shows a circular paraboloid opening toward the axis labeled <m>z</m> and the two dimensional plot shows a collection of concentric circles with rainbow colors that are labeled from 1 to 7 and spaced closer together as the circle's radius increases. </p></description>
+          <sageplot label="interactive-contourgallery12">
+            scale=2.5; d=2;
+            f(x,y)=x^2+y^2
+            plot21=contour_plot(f(x,y),(x,-2,2),(y,-2,2),labels=True,label_fmt="%1.1f",axes_labels=["$x$","$y$"],label_inline=True,linewidths=2,fill=False,cmap="hsv")
+            plot21
+          </sageplot>
+        </image>
+      </sidebyside>
+      <sidebyside>
+        <image>
+          <description><p>For Surface 2, the three dimensional plot shows top half of a cone opening toward the axis labeled <m>z</m> and the two dimensional plot shows a collection of concentric circles with rainbow colors that are labeled from .4 to 2.4 and equally spaced as the circle's radius increases.   </p></description>
+          <sageplot variant="3d" label="interactive-contourgallery21">
+            from sage.plot.plot3d.plot3d import axes
+            var('x,y,z,t,s')
+            scale=2.5; d=2;
+            plot20=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            f(x,y)=sqrt(x^2+y^2)
+            plot20+=parametric_plot3d((s*cos(t),s*sin(t),s),(s,0,sqrt(2)),(t,0,2*pi),color="lightblue",opacity=0.6,plot_points=31,mesh=True)
+            plot20
+          </sageplot>
+        </image>
+        <image>
+          <description><p>For Surface 2, the three dimensional plot shows top half of a cone opening toward the axis labeled <m>z</m> and the two dimensional plot shows a collection of concentric circles with rainbow colors that are labeled from .4 to 2.4 and equally spaced as the circle's radius increases.   </p></description>
+          <sageplot label="interactive-contourgallery22">
+            scale=2.5; d=2;
+            f(x,y)=sqrt(x^2+y^2)
+            plot21=contour_plot(f(x,y),(x,-2,2),(y,-2,2),labels=True,label_fmt="%1.1f",axes_labels=["$x$","$y$"],label_inline=True,linewidths=2,fill=False,cmap="plasma")
+            plot21
+          </sageplot>
+        </image>
+      </sidebyside>
+      <sidebyside>
+        <image>
+          <description><p>For Surface 3, the three dimensional plot shows a circular paraboloid downward or away from the axis labeled <m>z</m> and the two dimensional plot shows a collection of concentric circles with rainbow colors that are labeled from 0 to -6 and spaced closer together as the circle's radius increases.  </p></description>
+          <sageplot variant="3d" label="interactive-contourgallery31">
+            from sage.plot.plot3d.plot3d import axes
+            var('x,y,z,t,s')
+            scale=2.5; d=2;
+            plot20=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            f(x,y)=1-x^2-y^2
+            plot20+=parametric_plot3d((s*cos(t),s*sin(t),1-s^2),(s,0,sqrt(2)),(t,0,2*pi),color="lightblue",opacity=0.6,plot_points=31,mesh=True)
+            plot20
+          </sageplot>
+        </image>
+        <image>
+          <description><p>For Surface 3, the three dimensional plot shows a circular paraboloid downward or away from the axis labeled <m>z</m> and the two dimensional plot shows a collection of concentric circles with rainbow colors that are labeled from 0 to -6 and spaced closer together as the circle's radius increases.  </p></description>
+          <sageplot label="interactive-contourgallery32">
+            scale=2.5; d=2;
+            f(x,y)=1-x^2-y^2
+            plot21=contour_plot(f(x,y),(x,-2,2),(y,-2,2),labels=True,label_fmt="%1.1f",axes_labels=["$x$","$y$"],label_inline=True,linewidths=2,fill=False,cmap="magma")
+            plot21
+          </sageplot>
+        </image>
+      </sidebyside>
+      <sidebyside>
+        <image>
+          <description><p>For Surface 4, the three dimensional plot shows a hyperbolic paraboloid or saddle surface and the two dimensional plot shows a collection of concentric hyperbolas with rainbow colors that are labeled from -.5 to 1.5 and spaced closer together as the hyperbolas appear farther from the origin. The hyperbolas oriented vertically are labeled with negative values and the hyperbolas oriented horizontally are labeled with positive values.  </p></description>
+          <sageplot variant="3d" label="interactive-contourgallery41">
+            from sage.plot.plot3d.plot3d import axes
+            var('x,y,z,t,s')
+            scale=2.5; d=2;
+            plot20=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            f(x,y)=(x^2-y^2)/2
+            plot20+=parametric_plot3d((s,t,(s^2-t^2)/2),(s,-2,2),(t,-2,2),color="lightblue",opacity=0.6,plot_points=31,mesh=True)
+            plot20
+          </sageplot>
+        </image>
+        <image>
+          <description><p>For Surface 4, the three dimensional plot shows a hyperbolic paraboloid or saddle surface and the two dimensional plot shows a collection of concentric hyperbolas with rainbow colors that are labeled from -.5 to 1.5 and spaced closer together as the hyperbolas appear farther from the origin. The hyperbolas oriented vertically are labeled with negative values and the hyperbolas oriented horizontally are labeled with positive values.  </p></description>
+          <sageplot label="interactive-contourgallery42">
+            scale=2.5; d=2;
+            f(x,y)=(x^2-y^2)/2
+            plot21=contour_plot(f(x,y),(x,-2,2),(y,-2,2),labels=True,label_fmt="%1.1f",axes_labels=["$x$","$y$"],label_inline=True,linewidths=2,fill=False,cmap="cool")
+            plot21
+          </sageplot>
+        </image>
+      </sidebyside>
+      <sidebyside>
+        <image>
+          <description><p>For Surface 5, the three dimensional plot shows a curved surface that has a sinusoidal shape in the directions labeled <m>x</m> and <m>y</m>. The two dimensional plot shows a tilted grid of closed curves that alternate between positive and negative labels going from -1.5 to 1.5.  </p></description>
+          <sageplot variant="3d" label="interactive-contourgallery51">
+            from sage.plot.plot3d.plot3d import axes
+            var('x,y,z,t,s')
+            f(x,y)=sin(x)+sin(y)
+            d=6;scale=6.5
+            plot20=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            plot20+=parametric_plot3d((s,t,f(s,t)),(s,-d,d),(t,-d,d),color="lightblue",opacity=0.6,plot_points=31,mesh=True)
+            plot20
+          </sageplot>
+        </image>
+        <image>
+          <description><p>For Surface 5, the three dimensional plot shows a curved surface that has a sinusoidal shape in the directions labeled <m>x</m> and <m>y</m>. The two dimensional plot shows a tilted grid of closed curves that alternate between positive and negative labels going from -1.5 to 1.5. </p></description>
+          <sageplot label="interactive-contourgallery52">
+            var('x,y,z,t,s')
+            f(x,y)=sin(x)+sin(y)
+            d=6;scale=6.5
+            plot21=contour_plot(f(x,y),(x,-d,d),(y,-d,d),labels=True,label_fmt="%1.1f",axes_labels=["$x$","$y$"],label_inline=True,linewidths=2,fill=False,cmap="summer")
+            plot21
+          </sageplot>
+        </image>
+      </sidebyside>
+      <sidebyside>
+        <image>
+          <description><p>For Surface 6, the three dimensional plot shows a curved surface that increases with a cubic shape along constant values of <m>y</m> and are parabolic facing up for constant values of <m>x</m>. The two dimensional plot shows a collection of curves around the point (-0.5,0) with labeled increasing from 0 to 8 as curves move away from the center of the figure.   </p></description>
+          <sageplot variant="3d" label="interactive-contourgallery61">
+            from sage.plot.plot3d.plot3d import axes
+            var('x,y,z,t,s')
+            f(x,y)=y^2-x^3+x        
+            scale=2.5; d=2
+            plot20=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            plot20+=parametric_plot3d((s,t,f(s,t)),(s,-d,d),(t,-d,d),color="lightblue",opacity=0.6,plot_points=31,mesh=True,aspect_ratio=[1,1,0.3])
+            plot20
+          </sageplot>
+        </image>
+        <image>
+          <description><p>For Surface 6, the three dimensional plot shows a curved surface that increases with a cubic shape along constant values of <m>y</m> and are parabolic facing up for constant values of <m>x</m>. The two dimensional plot shows a collection of curves around the point (-0.5,0) with labeled increasing from 0 to 8 as curves move away from the center of the figure.  </p></description>
+          <sageplot label="interactive-contourgallery62">
+            var('x,y,z,t,s')
+            f(x,y)=y^2-x^3+x        
+            scale=2.5; d=2
+            plot21=contour_plot(f(x,y),(x,-d,d),(y,-d,d),labels=True,label_fmt="%1.1f",axes_labels=["$x$","$y$"],label_inline=True,linewidths=2,fill=False,cmap="vanimo")
+            plot21
+          </sageplot>
+        </image>
+      </sidebyside>
+      <sidebyside>
+        <image>
+          <description><p>For Surface 7, the three dimensional plot shows a curved surface that consists of a single hill above the quadrants with both <m>x</m> and <m>y</m> positive or negative. The curved surface has depressions where <m>x</m> and <m>y</m> have different signs. The two dimensional plot shows a collection of concentric curves in each quadrant with the curves in the first and third quadrants labeled from 0 to 1.2 and the curves in the second and fourth quadrants labeled from 0 to -1.2.  </p></description>
+          <sageplot variant="3d" label="interactive-contourgallery71">
+            from sage.plot.plot3d.plot3d import axes
+            var('x,y,z,t,s')      
+            scale=2.5; d=2
+            plot20=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            f(x,y)=8*x*y*exp(-x^2-y^2)
+            plot20+=parametric_plot3d((s,t,f(s,t)),(s,-d,d),(t,-d,d),color="lightblue",opacity=0.6,plot_points=31,mesh=True,aspect_ratio=[1,1,1])
+            plot20
+          </sageplot>
+        </image>
+        <image>
+          <description><p>For Surface 7, the three dimensional plot shows a curved surface that consists of a single hill above the quadrants with both <m>x</m> and <m>y</m> positive or negative. The curved surface has depressions where <m>x</m> and <m>y</m> have different signs. The two dimensional plot shows a collection of concentric curves in each quadrant with the curves in the first and third quadrants labeled from 0 to 1.2 and the curves in the second and fourth quadrants labeled from 0 to -1.2. </p></description>
+          <sageplot label="interactive-contourgallery72">
+            var('x,y,z,t,s')      
+            scale=2.5; d=2
+            f(x,y)=8*x*y*exp(-x^2-y^2)
+            plot21=contour_plot(f(x,y),(x,-d,d),(y,-d,d),labels=True,label_fmt="%1.1f",axes_labels=["$x$","$y$"],label_inline=True,linewidths=2,fill=False,cmap="berlin")
+            plot21
+          </sageplot>
+        </image>
+      </sidebyside>
+      <!-- <interactive label="interactive-contourgallery" platform="sage" width="100%" aspect="1:1.70">
         <description><p>An interactive set of plots that consists of a three dimensional plot and a two dimensional plot. A drop down list at the top of the plots allows the user to select from Surface 1 to Surface 7. 
         For Surface 1, the three dimensional plot shows a circular paraboloid opening toward the axis labeled <m>z</m> and the two dimensional plot shows a collection of concentric circles with rainbow colors that are labeled from 1 to 7 and spaced closer together as the circle's radius increases.
         For Surface 2, the three dimensional plot shows top half of a cone opening toward the axis labeled <m>z</m> and the two dimensional plot shows a collection of concentric circles with rainbow colors that are labeled from .4 to 2.4 and equally spaced as the circle's radius increases.  
@@ -1340,7 +1496,7 @@
       <slate surface="sage">
           <xi:include href="./interacts/contourgallerycode.txt" parse="text"/>
         </slate>
-      </interactive>
+      </interactive> -->
     </figure>
     <!-- <figure>
       <caption><m>z=x^2+y^2</m></caption>
