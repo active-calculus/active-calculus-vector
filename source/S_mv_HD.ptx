@@ -219,12 +219,14 @@
               from sage.plot.plot3d.plot3d import axes
               scale=3;
               plot1=axes(scale,1,color="black",aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+              kstr="k="+str(k.n(digits=2))
+              plot1+=text3d(kstr,(2,-2,0),color="blue",fontsize=20)
               if(sign(k)==-1):
                 param(s,t)=(s*cos(t),s*sin(t),sqrt(s^2-k))
                 param2(s,t)=(s*cos(t),s*sin(t),-sqrt(s^2-k))
                 #set up grid      n is number of steps in s    m is number of steps in t  
                 #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-                n=9;m=9;a1=0;a2=3;b1=0;b2=2*pi;
+                n=9;m=5;a1=0;a2=3;b1=0;b2=2*pi;
                 #c1 is surface color     o1 is surface opacity
                 #c2 and o2 are for constant t value traces
                 #c3 and o3 are for constant s value traces
@@ -256,7 +258,7 @@
                   tv=b1+i/m*(b2-b1)
                   plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
               return plot1
-            frames1=[impplot(k/5) for k in range(-20,20)]
+            frames1=[impplot(k/5) for k in range(-20,20,2)]
             plot123=animate(frames1).interactive(delay=20,auto_play=False)
             plot123          
           </sageplot>
