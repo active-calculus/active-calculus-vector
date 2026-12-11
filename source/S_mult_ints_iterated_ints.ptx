@@ -46,12 +46,55 @@
     </p>
     <figure xml:id="fig-mult_ints-iteration-solid_rot">
       <caption>A plot of a volume of revolution with circular disk used in estimating the enclosed volume</caption>
-      <image width="60%">
-        <description><p>A solid in three-dimensional space formed by revolving a parabola-like curve in the part of the <m>xy</m>-plane with <m>y\geq 0</m> about the <m>x</m>-axis. There is also a slice of the solid perpendicular to the <m>x</m>-axis shown. This slice is a right circular cylinder with a small thickness.</p></description>
-        <sageplot variant="3d" label="interactive-fig-mult_ints-iteration-solid_rot">
-<xi:include href="interacts/surfrot.txt" parse="text"/> 
-        </sageplot>
-      </image>
+      <sidebyside>
+        <image>
+          <description><p>A solid in three-dimensional space formed by revolving a parabola-like curve in the part of the <m>xy</m>-plane with <m>y\geq 0</m> about the <m>x</m>-axis. </p></description>
+          <sageplot variant="3d" label="interactive-fig-mult_ints-iteration-solid_rot">
+            var('s,t,x,y,z')
+            xscale=3;yscale=5;zscale=5
+            plot1=arrow((0,0,0),(xscale,0,0),color="black",opacity=0.5,width=2)+text3d("x",(xscale+0.5,0,0),fontsize=20)+text3d("y",(0,yscale+0.5,0),fontsize=20)+text3d("z",(0,0,zscale+0.5),fontsize=20)
+            plot1+=arrow((0,0,0),(0,yscale,0),color="black",opacity=0.5)+arrow((0,0,0),(0,0,zscale),color="black",opacity=0.5)
+            param(s,t)=(s,(4-s^2)*cos(t),(4-s^2)*sin(t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=11;m=21;a1=-2;a2=2;b1=0;b2=2*pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="lightblue"; c2="black"; c3="black"; o1=0.7; o2=0.3; o3=0.3;
+            plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,frame=False)
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            plot1+=parametric_plot3d(param(s,t=0),(s,a1,a2),color="black",thickness=2,viewpoint=[[-0.0661,-0.5849,-0.8084],169.56],camera_position=[6.3099,21.751,7.8469],aspect_ratio=(2,1,1))
+            a=1;dx=0.25;
+            plot1
+          </sageplot>
+        </image>
+        <image>
+          <description><p>An approximation to a solid in three-dimensional space formed by revolving a parabola-like curve in the part of the <m>xy</m>-plane with <m>y\geq 0</m> about the <m>x</m>-axis. There are eight slices of the solid perpendicular to the <m>x</m>-axis shown. These slices are a right circular cylinder with a small thickness.</p></description>
+          <sageplot variant="3d" label="interactive-fig-mult_ints-iteration-solid_rot2">
+            var('s,t,x,y,z')
+            xscale=3;yscale=6;zscale=6
+            plot1=arrow((0,0,0),(xscale,0,0),color="black",opacity=0.5,width=2)+text3d("x",(xscale+0.5,0,0),fontsize=20)+text3d("y",(0,yscale+0.5,0),fontsize=20)+text3d("z",(0,0,zscale+0.5),fontsize=20,frame=False)
+            plot1+=arrow((0,0,0),(0,yscale,0),color="black",opacity=0.5)+arrow((0,0,0),(0,0,zscale),color="black",opacity=0.5,viewpoint=[[-0.0661,-0.5849,-0.8084],169.56],camera_position=[6.3099,21.751,7.8469],aspect_ratio=(2,1,1))
+            c1 = Color('blue')
+            c2 = Color('pink')
+            colors = [c1.blend(c2, fraction=i/7) for i in range(8)]
+            dx=0.5;o1=1;
+            for i in range(-4,4):
+              a=i/2;
+              plot1+=parametric_plot3d((s,(4-a^2)*cos(t),(4-a^2)*sin(t)),(s,a,a+dx),(t,0,2*pi),color=colors[i+4],opacity=o1)
+              plot1+=parametric_plot3d((a+dx,(s)*cos(t),(s)*sin(t)),(s,4-(a+dx)^2,4-a^2),(t,0,2*pi),color=colors[i+4],opacity=o1)
+              plot1+=parametric_plot3d((s,(4-(a+dx)^2)*cos(t),(4-(a+dx)^2)*sin(t)),(s,a,a+dx),(t,0,2*pi),color=colors[i+4],opacity=o1)
+              plot1+=parametric_plot3d((a,(s)*cos(t),(s)*sin(t)),(s,4-(a+dx)^2,4-a^2),(t,0,2*pi),color=colors[i+4],opacity=o1)
+            plot1
+          </sageplot>
+        </image>
+      </sidebyside>
     </figure>
     <p>  
       We will consider an example of this approach in the following Preview Activity. Specifically, you examine how to how use single-variable integrals along traces in a similar way to the rotation volume described above. We will generalize this approach in this section for double integrals over rectangular regions. In <xref ref="S-mult_ints-general"/>, we will look at using this technique on non-rectangular regions of integration. 

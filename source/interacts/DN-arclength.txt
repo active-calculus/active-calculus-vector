@@ -1,46 +1,31 @@
 <setup>
-  <function name="r" variable="t" styleNumber="5" lineWidth="3" symbolic="false">((t^2/15+2)*cos(t),(1.5-t/12)*sin(t))</function>
-
-  <sequence name="s" from="4" to="0.5" step="-1/$n*3.5"/>
-  
-  <pointList name="points"><repeat for="$s" valueName="i">
-    <point markerSize="4" fixed>$$r($i)</point>
-  </repeat></pointList>
-
-  <sum name="arclenth" displayDecimals="5">
-    <repeat for="$segments" valueName="j">
-    $j.length
-  </repeat>
-  </sum>
+  <function name="r" variable="t" symbolic="false">((t^2/15+2)*cos(t),(1.5-t/12)*sin(t))</function>
+  <number name="arclength" displayDecimals="5">$segs.length</number>
 </setup>
 
 <sideBySide widths="70% 20%">
   <div>
     <slider name="n" from="1" to="25" step="1" initialValue="1" width="350px" showTicks="false"><label>Number of segments</label></slider>
   </div>
-
   <div>
-    <callAction actionName="toggleAnimation" target="$countUp">
-  <label>Start/Stop</label>
-</callAction>
+    <callAction actionName="toggleAnimation" target="$countUp"><label>Start/Stop</label></callAction>
   </div>
-
 </sideBySide>
 
 <animateFromSequence name="countUp" target="$n" from="1" to="25" step="1" animationOn="true" animationInterval="30"/>
 
-
-<graph size="large" xMin="-3.2" xMax="2.5" yMin="-1.5" yMax="2"  displayXAxis="false" displayYAxis="false" identicalAxisScales fixAxes>
+<graph size="large" xMin="-3.2" xMax="2.5" yMin="-1.5" yMax="2" displayXAxis="false" displayYAxis="false" identicalAxisScales fixAxes>
   <shortDescription>a curve and a changing number of line segments approximating the curve, along with the total length of the segments</shortDescription>
 
   <curve variable="t" parMin="0.5" parMax="4" styleNumber="5" lineWidth="3" fixed>$r</curve>
-  
-  <label anchor="$$r(.35)" maskLabel="true"  fixed><m>{\LARGE Q}</m></label>
-  <label anchor="$$r(4.13)" maskLabel="true"  fixed><m>{\LARGE P}</m></label>
-  $points
-  <repeatForSequence name="segments" from="1" to="$n" step="1" valueName="i">
-      <lineSegment endpoints="$points[$i] $points[$i+1]" styleNumber="1" fixed/>
+  <label anchor="$$r(.35)" maskLabel="true" fixed><m>{\LARGE Q}</m></label>
+  <label anchor="$$r(4.13)" maskLabel="true" fixed><m>{\LARGE P}</m></label>
+
+  <repeatForSequence name="pts" from="0" to="$n" valueName="k">
+    <setup><number name="t">4 - 3.5*$k/$n</number></setup>
+    <point markerSize="4" fixed>(($t^2/15+2)*cos($t), (1.5-$t/12)*sin($t))</point>
   </repeatForSequence>
-  
-  <text anchor="(0.5,-.5)">The approximate arclength is <m>$arclenth</m></text>
+  <polyline name="segs" vertices="$pts" styleNumber="1" fixed/>
+
+  <label anchor="(0.5,-.5)" maskLabel="true" fixed>The approximate arclength is <m>$arclength</m></label>
 </graph>
