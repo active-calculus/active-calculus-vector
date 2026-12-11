@@ -624,8 +624,33 @@
     <figure xml:id="F_9_4_area">
       <caption>The parallelogram formed by <m>\vu</m> and <m>\vecv</m></caption>
       
-      <image width="50%" source="fig_9_4_area">
+      <image width="50%">
         <description><p>The parallelogram with a horizontal segment drawn with a horizontal arrow going to the right, labeled <m>\vu</m> and the adjacent side drawn with an arrow that goes more up than to the right and is labeled <m>\vecv</m>. The angle from the first arrow to the second is drawn by a circular arc and labeled <m>\theta</m>. A vertical line segment from the end of the second arrow down to the horizontal arrow is labeled <m>\Vert\vecv\Vert \sin(\theta)</m>.</p></description>
+        <prefigure xmlns="https://prefigure.org" label="img-vectors-parallelogram-area">
+          <diagram dimensions="(350, 175)" margins="5">
+            <definition>p1=(0.2,0.2)</definition>
+            <definition>p2=(2,4.75)</definition>
+            <definition>p3=(7.7,0.2)</definition>
+            <definition>p4=(2,0.2)</definition>
+            <definition>p5=(9.5,4.75)</definition>
+            <coordinates bbox="(0,0,10,5)">
+              <line endpoints="(p2, p4)" stroke="gray" rotate="90" alignment="e" offset="(0,5)"
+                    thickness="3"><m>\Vert\vec{v}\Vert\sin(\theta)</m></line>
+              <line endpoints="(p2, p5)" stroke="gray"
+                    thickness="3"/>
+              <line endpoints="(p3, p5)" stroke="gray"
+                    thickness="3"/>
+              <line endpoints="(p1, p2)" stroke="black"
+                    thickness="3" arrows="1"><m>\vec{v}</m></line>
+              <line endpoints="(p1, p3)" stroke="black"
+                    thickness="3" arrows="1"><m>\vec{u}</m></line>
+              
+              <angle-marker points="(p3,p1,p2)"><m>\theta</m>
+              </angle-marker>
+            </coordinates>
+          </diagram>
+
+        </prefigure>
       </image>
     </figure>
 
@@ -719,8 +744,80 @@
     </p>
     <figure xml:id="F_9_4_volume">
       <caption>The parallelepiped determined by <m>\vu</m>, <m>\vecv</m>, and <m>\vw</m></caption>
-      <image width="50%" source="fig_9_4_volume">
+      <image width="50%">
+       <!-- source="fig_9_4_volume" -->
         <description><p>The parallelepiped is drawn with three edges shown starting from a common point. The first arrow is labeled <m>\vu</m> and is changing only horizontally. The second vector moves to the right and up and is labeled <m>\vecv</m>. The third arrow moves more up than right and is labeled <m>\vw</m>. A vertical line segment is drawn from the end of the third vector to the parallelogram on the bottom of the figure. This vertical segment is labeled <m>h</m>. A vertical arrow is drawn from the same starting point as the other three vectors and is labeled <m>\vec{n}</m>. The angle from the third vector to the vertical arrow is highlighted with a curved arc and labeled <m>\alpha</m>. </p></description>
+        <prefigure xmlns="https://prefigure.org" label="img-precalc-crossproduct-volume">
+          <diagram xmlns="https://prefigure.org"
+                  dimensions="(300,150)" margins="(12,15,0,0)">
+            <!-- PiScript passes internal coordinates (a,b,c) directly to moveto3d,
+                so each point appears here in math coordinates (c,a,b).
+                seteye([2,1,3,0]) becomes set-eye (3,2,1). -->
+            <definition>u = (0,2,0)</definition>
+            <definition>v = (-1,0,0)</definition>
+            <definition>w = (-0.4,1,1.5)</definition>
+            <definition>nvec = (0,0,1)</definition>
+            <definition>O = (0,0,0)</definition>
+            <!-- arc3d(w, n, 0.3): unit vectors along w and perpendicular to w
+                toward n, sweeping the angle between w and n -->
+            <definition>wh = (-0.216612,0.54153,0.812296)</definition>
+            <definition>sh = (0.301679,-0.754197,0.583246)</definition>
+            <definition>alpha = 0.622719</definition>
+            <definition>arc(t) = proj_2d(0.3*(cos(t)*wh + sin(t)*sh))</definition>
+
+            <transform>
+              <set-eye eye="(3,2,1)"/>
+              <translate by="(10,7)"/>
+              <scale3d by="(70,70,70)"/>
+
+              <!-- back faces -->
+              <polygon points="(proj_2d(O), proj_2d(u), proj_2d(u+v), proj_2d(v))"
+                      closed="yes" stroke="#cccccc"/>
+              <polygon points="(proj_2d(O), proj_2d(v), proj_2d(v+w), proj_2d(w))"
+                      closed="yes" stroke="#cccccc"/>
+              <polygon points="(proj_2d(v), proj_2d(v+u), proj_2d(v+u+w), proj_2d(v+w))"
+                      closed="yes" stroke="#cccccc"/>
+              <!-- front faces -->
+              <polygon points="(proj_2d(O), proj_2d(u), proj_2d(u+w), proj_2d(w))"
+                      closed="yes" stroke="#4d4d4d"/>
+              <polygon points="(proj_2d(u), proj_2d(u+v), proj_2d(u+v+w), proj_2d(u+w))"
+                      closed="yes" stroke="#4d4d4d"/>
+              <polygon points="(proj_2d(w), proj_2d(w+u), proj_2d(w+u+v), proj_2d(w+v))"
+                      closed="yes" stroke="#4d4d4d"/>
+
+              <!-- height h -->
+              <line endpoints="(proj_2d(w), proj_2d(-0.4,1,0))" stroke="#4d4d4d"/>
+
+              <!-- angle between w and n -->
+              <parametric-curve function="arc" domain="(0,alpha)" stroke="black"/>
+
+              <vector v="proj_2d(u)" fill="black" stroke="black"/>
+              <vector v="proj_2d(v)" fill="black" stroke="black"/>
+              <vector v="proj_2d(w)" fill="black" stroke="black"/>
+              <vector v="proj_2d(nvec)" fill="#4d4d4d" stroke="#4d4d4d"/>
+
+              <label anchor="proj_2d(-0.4,1,0.6)" alignment="e" offset="(3,0)">
+                <m>h</m>
+              </label>
+              <label anchor="proj_2d(u)" alignment="s" offset="(0,0)">
+                <m>\vec{u}</m>
+              </label>
+              <label anchor="proj_2d(v)" alignment="e" offset="(-4,-9)">
+                <m>\vec{v}</m>
+              </label>
+              <label anchor="proj_2d(w)" alignment="nw" offset="(-10,-15)">
+                <m>\vec{w}</m>
+              </label>
+              <label anchor="proj_2d(nvec)" alignment="nw" offset="(-1,-40)">
+                <m>\vec{n}</m>
+              </label>
+              <label anchor="arc(alpha/2)" alignment="n" offset="(1,4)">
+                <m>\alpha</m>
+              </label>
+            </transform>
+          </diagram>
+
+        </prefigure>
       </image>
     </figure>
     <p>
@@ -865,8 +962,65 @@
     </p>
     <figure xml:id="F_9_4_wrench">
       <caption>A force applied to a wrench</caption>
-      <image width="40%" source="fig_9_4_wrench">
+      <!-- source="fig_9_4_wrench" -->
+      <image width="40%">
         <description><p>A drawing of a wrench drawn vertically with an arrow through the middle of the wrench. Another black arrow is shown moving down and left with ending point being the bottom of the wrench. The angle between these arrows is highlighted by a curved arc and labeled <m>\theta</m>. A horizontal segment is drawn in gray from the start of the second arrow to the middle of the wrench.</p></description>
+        <prefigure xmlns="https://prefigure.org" label="img-crossproduct-wrench">
+          <diagram xmlns="https://prefigure.org"
+                  dimensions="(200,200)">
+            <!-- translate(20,17) + scale(25) on a 120x120 canvas -->
+            <coordinates bbox="(-0.8,-0.68,4,4.12)">
+
+              <!-- wrench: rotate(pi/2), scale(14) relative to the scale(25) frame.
+                  Outline computed from wrench(5, 0.45, 0.5, 0.2, 0.9, 1, 0.3) -->
+              <transform>
+                <rotate by="90"/>
+                <scale by="(0.56,0.56)"/>
+                <path start="(0.866,0.5)" closed="yes"
+                      fill="#e6e6e6" stroke="#4d4d4d" miterlimit="1">
+                  <arc center="(0,0)" radius="1" range="(30,330)"/>
+                  <lineto point="(5.866,-0.5)"/>
+                  <arc center="(6.4905,0)" radius="0.8"
+                      range="(-141.3178,-29.1527)"/>
+                  <lineto point="(6.9892,-0.3897)"/>
+                  <lineto point="(6.5392,-0.3897)"/>
+                  <lineto point="(6.3142,0)"/>
+                  <lineto point="(6.5392,0.3897)"/>
+                  <lineto point="(6.9892,0.3897)"/>
+                  <lineto point="(7.1892,0.3897)"/>
+                  <arc center="(6.4905,0)" radius="0.8"
+                      range="(29.1527,141.3178)"/>
+                </path>
+                <polygon points="((0.5,0),(0.25,0.433),(-0.25,0.433),(-0.5,0),(-0.25,-0.433),(0.25,-0.433))"
+                        closed="yes" fill="white" stroke="#4d4d4d"/>
+                <polygon points="((7.135,0),(6.9675,0.2901),(6.6325,0.2901),(6.465,0),(6.6325,-0.2901),(6.9675,-0.2901))"
+                        closed="yes" fill="black" stroke="#4d4d4d"/>
+              </transform>
+
+              <definition>F = (3.7,2.5)</definition>
+              <!-- Vector([0,0], tail=F): head at the origin -->
+              <vector v="-F" tail="F" fill="black" stroke="black"/>
+              <vector v="(0,3.6)" fill="black" stroke="black"/>
+
+              <line endpoints="((0,F[1]),(F[0],F[1]))" stroke="#808080"/>
+
+              <arc center="(0,0)" radius="0.8" range="(34.0459,90)"
+                  stroke="black"/>
+
+              <label anchor="0.5*F" alignment="se" offset="(2,-2)">
+                <m>\vec{F}</m>
+              </label>
+              <label anchor="(-0.25,2)" alignment="w" >
+                <m>\vec{r}</m>
+              </label>
+              <label anchor="(0.8*cos(0.95),0.8*sin(0.95))" alignment="ne"
+                    offset="(2,2)">
+                <m>\theta</m>
+              </label>
+            </coordinates>
+          </diagram>
+
+        </prefigure>
       </image>
     </figure>
     <p>
