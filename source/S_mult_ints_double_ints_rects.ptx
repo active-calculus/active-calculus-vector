@@ -36,21 +36,17 @@
   <introduction component="instructor">
     <assemblage>
       <title>Notes to the Instructor and Dependencies</title>
-    <p>
-      This section only requires the material from <xref ref="S-MV-Functions"/>. This section begins the development of double integrals with rectangular domains and does a mix of approximations and using geometric information to find exact answers. This section can likely be covered in one class and some instructors may want to emphasize more approximations of double integrals and discuss over- versus under-estimation. 
-    </p>
+      <p>
+        This section only requires the material from <xref ref="S-MV-Functions"/>. This section begins the development of double integrals with rectangular domains and does a mix of approximations and using geometric information to find exact answers. This section can likely be covered in one class and some instructors may want to emphasize more approximations of double integrals and discuss over- versus under-estimation.
+      </p>
     </assemblage>
   </introduction>
   <subsection>
     <title>Introduction</title>
-
-    
     <p>
-      In the Preview Activity, we will review a few ideas from integrals in single-variable calculus. The rest of this section will then be used to extend the ideas of integration and its interpretations to functions of two variables over a rectangular region. 
-      <!-- We will extend this process in this section to its three-dimensional analogs, double Riemann sums and double integrals over rectangles. -->
+      In the Preview Activity, we will review a few ideas from integrals in single-variable calculus. The rest of this section will then be used to extend the ideas of integration and its interpretations to functions of two variables over a rectangular region. <!-- We will extend this process in this section to its three-dimensional analogs, double Riemann sums and double integrals over rectangles. -->
     </p>
-     
-  <exploration workspace="1.5in" xml:id="PA-mult_ints-double_ints_rects">
+    <exploration workspace="1.5in" xml:id="PA-mult_ints-double_ints_rects">
       <task>
         <statement>
           <p>
@@ -58,14 +54,18 @@
           </p>
           <figure xml:id="PA-Int1">
             <caption>A continuous function on <m>[0,2]</m></caption>
-              <image width="50%">
-                <description><p>A continuous function on <m>[0,2]</m></p>
-              </description><sageplot label="img-PA-Int1">
+            <image width="50%">
+              <description>
+                <p>
+                  A continuous function on <m>[0,2]</m>
+                </p>
+              </description>
+              <sageplot label="img-PA-Int1">
                   var('x,t')
                   plot10=plot(x^2-(x-1)^3,(x,0,2),color="black",gridlines=True,thickness=3,xmin=0,xmax=2,ymin=0,ymax=3)
                   plot10            
-                </sageplot>
-              </image>
+              </sageplot>
+            </image>
           </figure>
         </statement>
         <solution>
@@ -82,7 +82,7 @@
         </statement>
         <solution>
           <p>
-            If you use the left endpoint to draw your rectangle heights, then there is more of the rectangles missing area under the curve then area of rectangles over the curve. Three of the rectangles will be underestimates of the corresponding area under the curve, so the over all estimate will be an underestimate. This argument would be flipped if you drew your rectangles using the right endpoint and the associated estimate would be an over-estimate. 
+            If you use the left endpoint to draw your rectangle heights, then there is more of the rectangles missing area under the curve then area of rectangles over the curve. Three of the rectangles will be underestimates of the corresponding area under the curve, so the over all estimate will be an underestimate. This argument would be flipped if you drew your rectangles using the right endpoint and the associated estimate would be an over-estimate.
           </p>
         </solution>
       </task>
@@ -90,13 +90,15 @@
         <statement>
           <p>
             Recall that the definite integral is defined as
-            <md>\int_a^b f(x) \enspace dx = \lim_{\Delta x_i \to 0} \sum_{i=1}^n f(x_i^*)\Delta x_i</md>.
+            <md>
+              \int_a^b f(x) \enspace dx = \lim_{\Delta x_i \to 0} \sum_{i=1}^n f(x_i^*)\Delta x_i
+            </md>.
             Explain why it doesn't matter what method (left endpoint, right endpoint, midpoint, etc.) you use for selecting which point is evaluated on each of the subintervals in the definition of the definite integral.
           </p>
         </statement>
         <solution>
           <p>
-            As the number of subintervals gets larger, the difference between the left, right, or midpoints becomes smaller as well. For well behaved functions, the difference between the function's output at the left, right, or midpoint also shrinks. For this reason, when we evaluate the limit as the number of uniformly divided subintervals gets arbitrarily large, the function output values on the right, left, or middle of the subinterval all converge toward each other. 
+            As the number of subintervals gets larger, the difference between the left, right, or midpoints becomes smaller as well. For well behaved functions, the difference between the function's output at the left, right, or midpoint also shrinks. For this reason, when we evaluate the limit as the number of uniformly divided subintervals gets arbitrarily large, the function output values on the right, left, or middle of the subinterval all converge toward each other.
           </p>
         </solution>
       </task>
@@ -106,55 +108,58 @@
             For each of the functions plotted below, determine if the definite integral over the region shown will be positive, negative, or zero and write a sentence to justify your answer.
           </p>
           <sidebyside widths="33% 33% 33%">
-            <!-- TODO: Name these functions f, g, and h -->
-            <!-- <figure xml:id="PA-Int2">
-              <caption></caption> -->
-                <image>
-                  <description><p>ADD ALT TEXT TO THIS IMAGE</p></description>
-                  <sageplot label="img-PA-Int2">
-                    var('x,t')
-                    plot11=plot(x^3-x^2-1.25,(x,0,2),color="black",gridlines=True,thickness=3,xmin=0,xmax=2,ymin=-2,ymax=3)
-                    plot11                
-                  </sageplot>
-                </image>
-            <!-- </figure> -->
-            <!-- <figure xml:id="PA-Int3"> -->
-              <!-- <caption></caption> -->
-                <image>
-                  <description><p>ADD ALT TEXT TO THIS IMAGE</p></description>
-                  <sageplot label="img-PA-Int3">
-                    var('x,t')
-                    plot13=plot(2*cos(2*pi*x)*sin(3*pi*x),(x,0,2),color="black",gridlines=True,thickness=3,xmin=0,xmax=2,ymin=-2,ymax=3)
-                    plot13         
-                  </sageplot>
-                </image>
-            <!-- </figure> -->
-            <!-- <figure >
-              <caption></caption> -->
-                <image>
-                  <description><p>ADD ALT TEXT TO THIS IMAGE</p></description>
-                  <sageplot label="img-PA-Int4">
-                    var('x,t')
-                    plot12=plot(-x^2+2.25,(x,0,2),color="black",gridlines=True,thickness=3,xmin=0,xmax=2,ymin=-2,ymax=3)
-                    plot12               
-                  </sageplot>
-                </image>
-            <!-- </figure> -->
+            <image>
+              <description>
+                <p>
+                  A plot of a functiont that has output a little less than -1 from 0 to 1 then increases to an output of 2.7 at an input of 2.
+                </p>
+              </description>
+              <sageplot label="img-PA-Int2">
+                var('x,t')
+                plot11=plot(x^3-x^2-1.25,(x,0,2),color="black",gridlines=True,thickness=3,xmin=0,xmax=2,ymin=-2,ymax=3)
+                plot11+=text("$f(x)$",(1.5,1),fontsize=20,color="black")
+                plot11                
+              </sageplot>
+            </image>
+            <image>
+              <description>
+                <p>
+                  An oscillating function is plotted with as much area above the x-axis as below.
+                </p>
+              </description>
+              <sageplot label="img-PA-Int3">
+                var('x,t')
+                plot13=plot(2*cos(2*pi*x)*sin(3*pi*x),(x,0,2),color="black",gridlines=True,thickness=3,xmin=0,xmax=2,ymin=-2,ymax=3)
+                plot13+=text("$g(x)$",(1.15,0.5),fontsize=20,color="black")
+                plot13         
+              </sageplot>
+            </image>
+            <image>
+              <description>
+                <p>
+                  A function that gentle curves down from a height of 2.2 to a height of -2 as the inputs go from 0 to 2. This function crosses the horizontal axis at 1.5.
+                </p>
+              </description>
+              <sageplot label="img-PA-Int4">
+                var('x,t')
+                plot12=plot(-x^2+2.25,(x,0,2),color="black",gridlines=True,thickness=3,xmin=0,xmax=2,ymin=-2,ymax=3)
+                plot12+=text("$h(x)$",(1.25,1.10),fontsize=20,color="black")
+                plot12               
+              </sageplot>
+            </image>
           </sidebyside>
         </statement>
         <solution>
           <p>
-            The graph on the left has more area below the x-axis than above, so the resulting definite integral will be negative. The graph in the middle has exactly the same area above and below (because of a symmetry around the midpoint of the interval), so the definite integral would be zero. The graph on the right has more area bounded above the x-axis than below, so the associated definite integral would be positive. 
+            The graph on the left has more area below the x-axis than above, so the resulting definite integral will be negative. The graph in the middle has exactly the same area above and below (because of a symmetry around the midpoint of the interval), so the definite integral would be zero. The graph on the right has more area bounded above the x-axis than below, so the associated definite integral would be positive.
           </p>
         </solution>
       </task>
     </exploration>
- 
     <p>
-      In this section, we will use the classic calculus approach to define and understand the definite integral for a function of two variables over a rectangular region of input values. Just as in single-variable calculus, we will develop some algebraic methods to help efficiently evaluate these integrals. Later in this chapter, we will will generalize to regions that are not rectangular and work with functions of three or more variables. 
+      In this section, we will use the classic calculus approach to define and understand the definite integral for a function of two variables over a rectangular region of input values. Just as in single-variable calculus, we will develop some algebraic methods to help efficiently evaluate these integrals. Later in this chapter, we will will generalize to regions that are not rectangular and work with functions of three or more variables.
     </p>
   </subsection>
-
   <subsection>
     <title>Double Riemann Sums over Rectangles</title>
     <p>
@@ -163,12 +168,16 @@
     <figure xml:id="basedblint">
       <caption>A plot of the volume under a surface <m>z=f(x,y)</m> over a region <m>R</m>, in red</caption>
       <image width="60%">
-        <description><p>A plot of the volume under as surface <m>z=f(x,y)</m> over a region <m>R</m>, in red </p></description>
+        <description>
+          <p>
+            A plot of the volume under as surface <m>z=f(x,y)</m> over a region <m>R</m>, in red
+          </p>
+        </description>
         <sageplot variant="3d" label="img-basedblint">
           var('t,s,x,y,z')
           from sage.plot.plot3d.plot3d import axes
           scale=3
-          plot1=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30,viewpoint=[[-0.9428,-0.1952,-0.2702],74.93],camera_position=[4.9761,-5.7972,4.0654])
+          plot1=axes(scale,1,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20,viewpoint=[[-0.9428,-0.1952,-0.2702],74.93],camera_position=[4.9761,-5.7972,4.0654])
           f(x,y)=3-(0.5+x)^2/2-(1-y)^2/1.5
           x0=1.75;y0=2;
           x1(t)=(cos(t)^3+1)*sin(t)/1.5
@@ -201,24 +210,30 @@
       </image>
     </figure>
     <p>
-      The region shaded red in <xref ref="basedblint"/> is irregular in the coordinates (<m>x</m> and <m>y</m>). We will explore this kind of problem in <xref ref="S-mult_ints-general"/> once we have some intuition and tools from examining rectangular regions of integration. To discuss how to approach rectangular regions, we apply the classic calculus approach to the region shown in <xref ref="rectdblint"/>. In particular, for this rectangular region of input points, we want to 
+      The region shaded red in <xref ref="basedblint"/> is irregular in the coordinates (<m>x</m> and <m>y</m>). We will explore this kind of problem in <xref ref="S-mult_ints-general"/> once we have some intuition and tools from examining rectangular regions of integration. To discuss how to approach rectangular regions, we apply the classic calculus approach to the region shown in <xref ref="rectdblint"/>. In particular, for this rectangular region of input points, we want to
       <ol marker="1.">
-        <li>estimate the volume between the blue surface plot and the <m>xy</m>-plane, </li>
-        <li>quantify how this estimate for the volume of the solid under the graph of <m>f(x,y)</m> changes when we use a smaller scale, and </li>
+        <li>estimate the volume between the blue surface plot and the <m>xy</m>-plane,</li>
+        <li>quantify how this estimate for the volume of the solid under the graph of <m>f(x,y)</m> changes when we use a smaller scale, and</li>
         <li>use a limit to find the exact value of the volume under the surface.</li>
       </ol>
-      To estimate the volume under the graph, we will use rectangular prisms because their volume is easy to compute: 
-      <md>\text{Volume of rectangular prism}= (\text{length})(\text{width})(\text{height})</md>
+      To estimate the volume under the graph, we will use rectangular prisms because their volume is easy to compute:
+      <md>
+        \text{Volume of rectangular prism}= (\text{length})(\text{width})(\text{height})
+      </md>
     </p>
     <figure xml:id="rectdblint">
       <caption>A plot of the volume under a surface over a rectangular region</caption>
       <image width="60%">
-        <description><p>A plot of the volume under a surface over a rectangular region </p></description>
+        <description>
+          <p>
+            A plot of the volume under a surface over a rectangular region
+          </p>
+        </description>
         <sageplot variant="3d" label="interactive-rectdblint">
           var('t,s,x,y,z')
           from sage.plot.plot3d.plot3d import axes
           scale=3.5
-          plot2=axes(scale,1,color="gray",frame=False,aspect_ratio=1,opacity=0.8)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+          plot2=axes(scale,1,color="gray",frame=False,aspect_ratio=1,opacity=0.8)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
           f(x,y)=(3.5+(-1.5+x)^2/2.5-(2.5-y)^2/1.5)-x*y/2
           x1=0.5;x2=2.5; y1=0.75;y2=2;
           plot2+=polygon([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0)],thickness=3,color="red",opacity=0.5)
@@ -250,33 +265,30 @@
       </image>
     </figure>
     <p>
-      In the next activity, we will go through these steps for a particular function and rectangular region of integration as well as introduce some of the notation used in our development of double integrals. 
+      In the next activity, we will go through these steps for a particular function and rectangular region of integration as well as introduce some of the notation used in our development of double integrals.
     </p>
-     
-  <activity workspace="1.5in" xml:id="act-mult_ints-double_ints_rects-subdivide">
+    <activity workspace="1.5in" xml:id="act-mult_ints-double_ints_rects-subdivide">
       <introduction>
         <p>
-          In this activity, we will go through the first two steps of the classic calculus approach to compute the definite integral of <m>f(x,y) = 100 - x^2-y^2</m> on the rectangular domain <m>R = [0,8] \times [2,6]</m>. Remember that we are trying to measure the volume below the graph of <m>f</m> over the region <m>R</m>, so we will start with estimating this volume. 
+          In this activity, we will go through the first two steps of the classic calculus approach to compute the definite integral of <m>f(x,y) = 100 - x^2-y^2</m> on the rectangular domain <m>R = [0,8] \times [2,6]</m>. Remember that we are trying to measure the volume below the graph of <m>f</m> over the region <m>R</m>, so we will start with estimating this volume.
         </p>
       </introduction>
       <task xml:id="blank1010">
         <statement>
           <p>
-            To understand the numerical calculations involved in the classic calculus approach for a double integral, it is most important to understand the region of integration. Thus, we will not look at a graph of <m>z=f(x,y)</m>. Instead, we will stay focused in the <m>xy</m>-plane.  On the axes below, outline the rectangular region <m>R</m> that corresponds to the region of integration.
+            To understand the numerical calculations involved in the classic calculus approach for a double integral, it is most important to understand the region of integration. Thus, we will not look at a graph of <m>z=f(x,y)</m>. Instead, we will stay focused in the <m>xy</m>-plane. On the axes below, outline the rectangular region <m>R</m> that corresponds to the region of integration.
           </p>
-          <!-- <figure xml:id="blank1010">
-            <caption></caption> -->
-              <image width="50%">
-                <sageplot label="img-blank1010">
+          <image width="50%">
+            <sageplot label="img-blank1010">
                   plot14=point((0,0),size=0,color="black",xmin=0,xmax=10,ymin=0,ymax=10,gridlines=True,axes_labels=["$x$","$y$"],aspect_ratio=1)
                   plot14         
-                </sageplot>
-                <description>
-                  <p>A grid with the horizontal coordinate labeled <m>x</m>, going from 0 to 10 and the vertical coordinate labeled <m>y</m> going from 0 to 10.
-                  </p>
-                </description>
-              </image>
-          <!-- </figure> -->
+            </sageplot>
+            <description>
+              <p>
+                A grid with the horizontal coordinate labeled <m>x</m>, going from 0 to 10 and the vertical coordinate labeled <m>y</m> going from 0 to 10.
+              </p>
+            </description>
+          </image>
         </statement>
         <solution>
           <image width="50%">
@@ -286,17 +298,11 @@
             </sageplot>
           </image>
         </solution>
-        <!-- <answer>
-            <image source="images/fig_11_1_rect_general_xy.png"><description><p>ADD ALT TEXT TO THIS IMAGE</p></description></image>
-        </answer>
-        <solution>
-            <image source="images/fig_11_1_rect_general_xy.png"><description><p>ADD ALT TEXT TO THIS IMAGE</p></description></image>
-        </solution> -->
       </task>
       <task>
         <statement>
           <p>
-            Because all of the regions and subregions we are considering in this section are rectangles, we can break up the <m>x</m> and <m>y</m> coordinates into pieces separately. For this activity, break the interval of <m>x</m>-coordinates into <em>four</em> equally-sized subintervals and break the interval of <m>y</m>-coordinates into <em>three</em> equally-sized subintervals. 
+            Because all of the regions and subregions we are considering in this section are rectangles, we can break up the <m>x</m> and <m>y</m> coordinates into pieces separately. For this activity, break the interval of <m>x</m>-coordinates into <em>four</em> equally-sized subintervals and break the interval of <m>y</m>-coordinates into <em>three</em> equally-sized subintervals.
           </p>
           <p>
             What is the length of each subinterval in the <m>x</m>-direction? How about in the <m>y</m>-direction?
@@ -319,20 +325,32 @@
             Let <m>S_i</m> be the <m>i</m>-th subinterval for <m>x</m>. We want to state the endpoints of each of the <m>S_i</m>. The first subinterval, <m>S_1</m>, will go from <m>x_0</m> to <m>x_1</m>, the second subinterval, <m>S_2</m>, will go from <m>x_1</m> to <m>x_2</m>, the third subinterval, <m>S_3</m>, will go from <m>x_2</m> to <m>x_3</m>, and the fourth subinterval, <m>S_4</m>, will go from <m>x_3</m> to <m>x_4</m>.
           </p>
           <p>
-            Give the values for <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and add these as tick marks on the <m>x</m>-axis of the graph in <xref ref="blank1010" text="type-local"/> to make sure your subintervals are equally sized. 
+            Give the values for <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and add these as tick marks on the <m>x</m>-axis of the graph in <xref ref="blank1010" text="type-local"/> to make sure your subintervals are equally sized.
           </p>
         </statement>
         <answer>
           <p>
             The points <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> are labeled in the picture below and have values of 0, 2, 4, 6, and 8 respectively.
           </p>
-          <image source="fig_11_1_rect_general_xy.png"><description><p>A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m></p></description></image>
+          <image source="fig_11_1_rect_general_xy.png">
+            <description>
+              <p>
+                A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m>
+              </p>
+            </description>
+          </image>
         </answer>
         <solution>
           <p>
             The points <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> are labeled in the picture below and have values of 0, 2, 4, 6, and 8 respectively.
           </p>
-          <image source="fig_11_1_rect_general_xy.png"><description><p>A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m></p></description></image>
+          <image source="fig_11_1_rect_general_xy.png">
+            <description>
+              <p>
+                A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m>
+              </p>
+            </description>
+          </image>
         </solution>
       </task>
       <task>
@@ -345,24 +363,35 @@
           <p>
             The points <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m> are labeled in the picture below and have values of 2, 10/3, 14/3, and 6 respectively.
           </p>
-          <image source="fig_11_1_rect_general_xy.png"><description><p>A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m></p></description></image>
+          <image source="fig_11_1_rect_general_xy.png">
+            <description>
+              <p>
+                A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m>
+              </p>
+            </description>
+          </image>
         </answer>
         <solution>
           <p>
             The points <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m> are labeled in the picture below and have values of 2, 10/3, 14/3, and 6 respectively.
           </p>
-          <image source="fig_11_1_rect_general_xy.png"><description><p>A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m></p></description></image>
+          <image source="fig_11_1_rect_general_xy.png">
+            <description>
+              <p>
+                A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m>
+              </p>
+            </description>
+          </image>
         </solution>
       </task>
       <task>
         <statement>
           <p>
-            We will use the subintervals in the <m>x</m>- and <m>y</m>-coordinates to specify smaller rectangles into which <m>R</m> is divided to compute an approximation. Let <m>R_{i j}</m> be the rectangle corresponding to <m>S_i \times T_j</m>. 
-            <!-- TODO break into subtasks -->
+            We will use the subintervals in the <m>x</m>- and <m>y</m>-coordinates to specify smaller rectangles into which <m>R</m> is divided to compute an approximation. Let <m>R_{i j}</m> be the rectangle corresponding to <m>S_i \times T_j</m>. <!-- TODO break into subtasks -->
             <ol marker="i.">
-              <li>How many smaller rectangles are there in this partition? </li>
-              <li>Outline each of the smaller rectangles on the graph in <xref ref="blank1010" text="type-local"/> and label each rectangle as either <m>R_{1 1}, R_{1 2} , ...</m>. </li>
-              <li>Since each smaller rectangle <m>R_{i j}</m> has the same area, let <m>\Delta A</m> denote the area of each of these smaller rectangles. What is <m>\Delta A</m>? </li>
+              <li>How many smaller rectangles are there in this partition?</li>
+              <li>Outline each of the smaller rectangles on the graph in <xref ref="blank1010" text="type-local"/> and label each rectangle as either <m>R_{1 1}, R_{1 2} , ...</m>.</li>
+              <li>Since each smaller rectangle <m>R_{i j}</m> has the same area, let <m>\Delta A</m> denote the area of each of these smaller rectangles. What is <m>\Delta A</m>?</li>
             </ol>
           </p>
         </statement>
@@ -370,7 +399,13 @@
           <p>
             As examples, the subrectangle <m>[x_0,x_1] \times [y_0, y_1]</m> is <m>R_{11}</m>, the lower left subrectangle and the subrectangle <m>[x_1,x_2] \times [y_0, y_1]</m> is <m>R_{21}</m>, the subrectangle to the right of subrectangle <m>R_{11}</m>. The 12 subrectangles are labeled in the figure below.
           </p>
-          <image source="fig_11_1_rect_general_labels.png"><description><p>A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m>. The rectangles in the grid are labeled the leftmost column being <m>R_{13}, R_{12}, R_{11}</m> from top to bottom, the next column to the right is labeled <m>R_{23}, R_{22}, R_{21}</m> from top to bottom. The next column to the right is labeled <m>R_{33}, R_{32}, R_{31}</m> from top to bottom and the column all the way to the right is labeled <m>R_{43}, R_{42}, R_{41}</m> from top to bottom</p></description></image>   
+          <image source="fig_11_1_rect_general_labels.png">
+            <description>
+              <p>
+                A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m>. The rectangles in the grid are labeled the leftmost column being <m>R_{13}, R_{12}, R_{11}</m> from top to bottom, the next column to the right is labeled <m>R_{23}, R_{22}, R_{21}</m> from top to bottom. The next column to the right is labeled <m>R_{33}, R_{32}, R_{31}</m> from top to bottom and the column all the way to the right is labeled <m>R_{43}, R_{42}, R_{41}</m> from top to bottom
+              </p>
+            </description>
+          </image>
           <p>
             <m>\Delta A = \left(\frac{b-a}{4}\right) \left(\frac{d-c}{3}\right)</m>
           </p>
@@ -379,7 +414,13 @@
           <p>
             As examples, the subrectangle <m>[x_0,x_1] \times [y_0, y_1]</m> is <m>R_{11}</m>, the lower left subrectangle and the subrectangle <m>[x_1,x_2] \times [y_0, y_1]</m> is <m>R_{21}</m>, the subrectangle to the right of subrectangle <m>R_{11}</m>. The 12 subrectangles are labeled in the figure below.
           </p>
-          <image source="fig_11_1_rect_general_labels.png"><description><p>A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m>. The rectangles in the grid are labeled the leftmost column being <m>R_{13}, R_{12}, R_{11}</m> from top to bottom, the next column to the right is labeled <m>R_{23}, R_{22}, R_{21}</m> from top to bottom. The next column to the right is labeled <m>R_{33}, R_{32}, R_{31}</m> from top to bottom and the column all the way to the right is labeled <m>R_{43}, R_{42}, R_{41}</m> from top to bottom</p></description></image>
+          <image source="fig_11_1_rect_general_labels.png">
+            <description>
+              <p>
+                A rectagular grid divided into four horizontally and three vertically with vertical divisiions labeled as <m>x_0</m>, <m>x_1</m>, <m>x_2</m>, <m>x_3</m>, and <m>x_4</m> and horizontal divisions labeled as <m>y_0</m>, <m>y_1</m>, <m>y_2</m>, and <m>y_3</m>. The rectangles in the grid are labeled the leftmost column being <m>R_{13}, R_{12}, R_{11}</m> from top to bottom, the next column to the right is labeled <m>R_{23}, R_{22}, R_{21}</m> from top to bottom. The next column to the right is labeled <m>R_{33}, R_{32}, R_{31}</m> from top to bottom and the column all the way to the right is labeled <m>R_{43}, R_{42}, R_{41}</m> from top to bottom
+              </p>
+            </description>
+          </image>
           <p>
             <m>\Delta A = \left(\frac{b-a}{4}\right) \left(\frac{d-c}{3}\right)</m>
           </p>
@@ -391,19 +432,13 @@
             To find the volume of the rectangular prisms over each <m>R_{i j}</m>, we must pick a point in each subrectangle at which to evaluate <m>f</m>, which will be the height of the rectangular prism. For this activity, we will use the upper-right corner of each subrectangle as the designated point.
           </p>
           <p>
-            State the point at the upper right of each smaller rectangle and evaluate <m>f</m> at each of these points. 
+            State the point at the upper right of each smaller rectangle and evaluate <m>f</m> at each of these points.
           </p>
         </statement>
         <answer>
-          <!-- TODO These answers are solutions -->
           <p>
-            With <m>[a,b] = [0,8]</m> and <m>[c,d] = [2,6]</m>, we have <m>\Delta x = 2</m> and <m>\Delta y = \frac{4}{3}</m>. So <m>(x_{11}^*,y_{11}^*) = \left(2, \frac{10}{3}\right)</m> as shown in the figure below. Then
-            <md>
-              f(x_{11}^*,y_{11}^*) \Delta A = f\left(2, \frac{10}{3}\right) (2)\left(\frac{4}{3}\right) = \left(\frac{764}{9}\right)\frac{8}{3} = \frac{6112}{27} \approx 226.37
-            </md>
-            This result represents the volume of a box with height <m>f(x_{11}^*,y_{11}^*)</m> and base given by the rectangle <m>[x_0, x_1] \times [y_0, y_1]</m>.
+            With <m>\frac{6112}{27} \approx 226.37</m> represents the volume of a box with height <m>f(x_{11}^*,y_{11}^*)</m> and base given by the rectangle <m>[x_0, x_1] \times [y_0, y_1]</m>.
           </p>
-          <image source="xyz_vol1.png" width="50%"><description><p>A 3 dimensional box is labed with <m>x_0</m> to <m>x_1</m> going left to right, <m>y_0</m> to <m>y_1</m> from front to back, and <m>z_0</m> to <m>z_1</m> from bottom to top.</p></description></image>
         </answer>
         <solution>
           <p>
@@ -413,15 +448,23 @@
             </md>
             This result represents the volume of a box with height <m>f(x_{11}^*,y_{11}^*)</m> and base given by the rectangle <m>[x_0, x_1] \times [y_0, y_1]</m>.
           </p>
-          <image source="xyz_vol1.png" width="50%"><description><p>A 3 dimensional box is labed with <m>x_0</m> to <m>x_1</m> going left to right, <m>y_0</m> to <m>y_1</m> from front to back, and <m>z_0</m> to <m>z_1</m> from bottom to top.</p></description></image>
+          <image source="xyz_vol1.png" width="50%">
+            <description>
+              <p>
+                A 3 dimensional box is labed with <m>x_0</m> to <m>x_1</m> going left to right, <m>y_0</m> to <m>y_1</m> from front to back, and <m>z_0</m> to <m>z_1</m> from bottom to top.
+              </p>
+            </description>
+          </image>
         </solution>
       </task>
       <task>
         <statement>
           <p>
             Write a sentence about why the volume of each rectangular prism used for this approximation is
-            <md> f(x_i,y_j) \Delta A</md>.
-            Remember that <m>x_i</m> and <m>y_j</m> are the points from parts c and d of this activity. Write a couple sentences about how you would find an approximation of the volume under the surface <m>z=f(x,y)</m> over the region <m>R</m>. (Do not do  calculation, but rather explain what calculation is being done.)
+            <md>
+              f(x_i,y_j) \Delta A
+            </md>.
+            Remember that <m>x_i</m> and <m>y_j</m> are the points from parts c and d of this activity. Write a couple sentences about how you would find an approximation of the volume under the surface <m>z=f(x,y)</m> over the region <m>R</m>. (Do not do calculation, but rather explain what calculation is being done.)
           </p>
         </statement>
         <answer>
@@ -431,7 +474,13 @@
             </md>
             represents the volume of a box with height <m>f(x_{ij}^*,y_{ij}^*)</m> and base given by one of the subrectangles.
           </p>
-          <image source="xyz_vol2.png" width="50%"><description><p>A 3 dimensional box is labed with <m>x_{i-1}</m> to <m>x_{i}</m> going left to right, <m>y_{i-1}</m> to <m>y_{i}</m> from front to back, and <m>z_{i-1}</m> to <m>z_{i}</m> from bottom to top.</p></description></image>
+          <image source="xyz_vol2.png" width="50%">
+            <description>
+              <p>
+                A 3 dimensional box is labed with <m>x_{i-1}</m> to <m>x_{i}</m> going left to right, <m>y_{i-1}</m> to <m>y_{i}</m> from front to back, and <m>z_{i-1}</m> to <m>z_{i}</m> from bottom to top.
+              </p>
+            </description>
+          </image>
           <p>
             If we add all the values <m>f(x_{ij}^*,y_{ij}^*) \Delta A</m> for each <m>i</m> and <m>j</m>, the resulting number approximates the volume of the solid bounded above by the surface defined by <m>f</m> and below by the rectangle <m>R</m>.
             <md>
@@ -446,7 +495,13 @@
             </md>
             represents the volume of a box with height <m>f(x_{ij}^*,y_{ij}^*)</m> and base given by one of the subrectangles.
           </p>
-          <image source="xyz_vol2.png"><description><p>A 3 dimensional box is labed with <m>x_{i-1}</m> to <m>x_{i}</m> going left to right, <m>y_{i-1}</m> to <m>y_{i}</m> from front to back, and <m>z_{i-1}</m> to <m>z_{i}</m> from bottom to top.</p></description></image>
+          <image source="xyz_vol2.png">
+            <description>
+              <p>
+                A 3 dimensional box is labed with <m>x_{i-1}</m> to <m>x_{i}</m> going left to right, <m>y_{i-1}</m> to <m>y_{i}</m> from front to back, and <m>z_{i-1}</m> to <m>z_{i}</m> from bottom to top.
+              </p>
+            </description>
+          </image>
           <p>
             If we add all the values <m>f(x_{ij}^*,y_{ij}^*) \Delta A</m> for each <m>i</m> and <m>j</m>, the resulting number approximates the volume of the solid bounded above by the surface defined by <m>f</m> and below by the rectangle <m>R</m>.
             <md>
@@ -458,7 +513,7 @@
       <task>
         <statement>
           <p>
-            We chose the upper-right point of each subrectangle <m>R_{i j}</m> to find the height of each rectangular prism used in the approximation. Write a sentence or two about whether you think the upper right point provides an overestimate, an underestimate, or approximately the average value for <m>f</m> on each <m>R_{i j}</m>. Explain how this suggests that your estimate for the volume under the surface <m>z=f(x,y)</m> over the region <m>R</m> is either an overestimate, an underestimate, or approximately the correct value. 
+            We chose the upper-right point of each subrectangle <m>R_{i j}</m> to find the height of each rectangular prism used in the approximation. Write a sentence or two about whether you think the upper right point provides an overestimate, an underestimate, or approximately the average value for <m>f</m> on each <m>R_{i j}</m>. Explain how this suggests that your estimate for the volume under the surface <m>z=f(x,y)</m> over the region <m>R</m> is either an overestimate, an underestimate, or approximately the correct value.
           </p>
         </statement>
         <answer>
@@ -473,7 +528,6 @@
         </solution>
       </task>
     </activity>
- 
   </subsection>
   <subsection>
     <title>Double Riemann Sums and Double Integrals</title>
@@ -512,20 +566,22 @@
         </p>
       </statement>
     </definition>
-
     <p>
-      If <m>f(x,y) \geq 0</m> on the rectangle <m>R</m>, we may ask to find the volume of the solid bounded above by <m>f</m> over
-      <m>R</m>, as illustrated in <xref ref="fig-mult_ints-double_ints_rects-volume">Figure</xref>. 
+      If <m>f(x,y) \geq 0</m> on the rectangle <m>R</m>, we may ask to find the volume of the solid bounded above by <m>f</m> over <m>R</m>, as illustrated in <xref ref="fig-mult_ints-double_ints_rects-volume">Figure</xref>.
     </p>
     <figure xml:id="fig-mult_ints-double_ints_rects-volume">
       <caption>The solid below a surface <m>z=f(x,y)</m> over a rectangular region</caption>
       <image width="60%">
-        <description><p>The solid below a surface <m>z=f(x,y)</m> over a rectangular region </p></description>
+        <description>
+          <p>
+            The solid below a surface <m>z=f(x,y)</m> over a rectangular region
+          </p>
+        </description>
         <sageplot variant="3d" label="interactive-mult_ints-double_ints_rects-volume">
           var('t,s,x,y,z')
           from sage.plot.plot3d.plot3d import axes
           scale=2.5
-          plot2=axes(scale,1,color="black",frame=False,aspect_ratio=1,opacity=0.7)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+          plot2=axes(scale,1,color="black",frame=False,aspect_ratio=1,opacity=0.7)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
           scale=2
           f(x,y)=1.5-x/3+y^2/9
           x1=0.5;x2=2; y1=0.5;y2=2;
@@ -554,156 +610,61 @@
         </sageplot>
       </image>
     </figure>
-    <!-- <figure xml:id="fig-mult_ints-double_ints_rects-volume">
-      <caption>The volume under a graph approximated by a Riemann Sum.</caption>
-      <sidebyside widths="50% 50%">
-      <image source="images/fig_11_1_volume"/>
-      <image source="images/fig_11_1_riemann_3_2"/>
-      </sidebyside>
-    </figure> -->
     <p>
-      This volume is approximated by a Riemann sum, which sums the volumes of the rectangular prisms shown in <xref ref="fig-mult_ints-double_ints_rects-volume2">Figure</xref>. In a double Riemann sum, both <m>m</m> and <m>n</m> go to infinity. This means that the number of subrectangles increases without bound, as illustrated in <xref ref="fig-mult_ints-double_ints_rects-volume2">Figure</xref>. As this happens, the sum of the volumes of the rectangular boxes approaches the true volume of the solid bounded above by <m>z=f(x,y)</m> over the region <m>R</m>. Use the slider at the top of <xref ref="fig-mult_ints-double_ints_rects-volume2">Figure</xref> to change the number of subintervals used in the Riemann sum and verify geometrically how the estimated volume will approach true volume under <m>f</m> as <m>n</m> becomes arbitrarily large. 
+      This volume is approximated by a Riemann sum, which sums the volumes of the rectangular prisms shown in <xref ref="fig-mult_ints-double_ints_rects-volume2">Figure</xref>. In a double Riemann sum, both <m>m</m> and <m>n</m> go to infinity. This means that the number of subrectangles increases without bound, as illustrated in <xref ref="fig-mult_ints-double_ints_rects-volume2">Figure</xref>. As this happens, the sum of the volumes of the rectangular boxes approaches the true volume of the solid bounded above by <m>z=f(x,y)</m> over the region <m>R</m>. Use the slider at the top of <xref ref="fig-mult_ints-double_ints_rects-volume2">Figure</xref> to change the number of subintervals used in the Riemann sum and verify geometrically how the estimated volume will approach true volume under <m>f</m> as <m>n</m> becomes arbitrarily large.
     </p>
     <figure xml:id="fig-mult_ints-double_ints_rects-volume2">
       <caption>The estimated volume under a surface <m>z=f(x,y)</m> when using <m>n</m> by <m>n</m> subrectangles</caption>
-        <image width="60%">
-          <description><p>The estimated volume under a surface <m>z=f(x,y)</m> when using <m>n</m> by <m>n</m> subrectangles </p></description>
-          <sageplot variant="3d" label="interactive-F_11_1_volume2">
-            var('t,s,x,y,z')
-            from sage.plot.plot3d.plot3d import axes
-            from sage.plot.plot3d.shapes import Box
-            from sage.plot.plot3d.shapes import ColorCube
-            scale=2.5
-            def dblRS(n):
-              plot3=axes(scale,1,color="black",frame=False,aspect_ratio=1,opacity=0.8)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-              f(x,y)=2-x/1.5+y^2/4;nx=n;ny=n;
-              total=0;
-              x1=0.5;x2=2; y1=0.5;y2=2;
-              dx=(x2-x1)/nx; dy=(y2-y1)/ny;
-              tc="black";sc="lightblue";bc="red"
-              for i in range(nx):
-                xa=x1+i*dx; xb=x1+(i+1)*dx;
-                for j in range(ny):
-                  ya=y1+j*dy;yb=y1+(j+1)*dy;
-                  h=f(xa+dx,ya)
-                  total+=h
-                  plot3+=ColorCube([dx/2,dy/2,h/2],[tc,sc,sc,bc,sc,sc],opacity=0.5).translate((xa+dx/2,ya+dy/2,h/2))
-              param(s,t)=(s,t,f(s,t))
-              #set up grid      n is number of steps in s    m is number of steps in t  
-              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-              n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
-              #c1 is surface color     o1 is surface opacity
-              #c2 and o2 are for constant t value traces
-              #c3 and o3 are for constant s value traces
-              c1="gray"; c2="black"; c3="black"; o1=0.3; o2=0.2; o3=0.2;
-              plot3+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.423,-0.5604,-0.712],123.49],camera_position=[7.0129,3.055,2.8624])
-              for i in range(n+1):
-                sv=a1+i/n*(a2-a1)
-                plot3+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-              for i in range(m+1):
-                tv=b1+i/m*(b2-b1)
-                plot3+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              RS=(total*1.5*1.5/nx/ny).n(digits=6)
-              plot3+=text3d("The Riemann sum shown is "+str(RS),(1,1,-1),color="black")
-              return plot3
-            frames=[dblRS(n) for n in range(2,14)]
-            plot123=animate(frames).interactive(delay=100,auto_play=False)
-            plot123
-          </sageplot>
-        </image>
-        <!-- <interactive label="interactive-F_11_1_volume2" platform="sage" width="100%" aspect="1:1.15">
-          <description>
-            <p>The estimated volume under a surface <m>z=f(x,y)</m> when using <m>m</m> by <m>n</m> subrectangles</p>
-          </description>
-          <slate surface="sage">
+      <image width="60%">
+        <description>
+          <p>
+            The estimated volume under a surface <m>z=f(x,y)</m> when using <m>n</m> by <m>n</m> subrectangles
+          </p>
+        </description>
+        <sageplot variant="3d" label="interactive-F_11_1_volume2">
           var('t,s,x,y,z')
           from sage.plot.plot3d.plot3d import axes
           from sage.plot.plot3d.shapes import Box
           from sage.plot.plot3d.shapes import ColorCube
           scale=2.5
           def dblRS(n):
-              plot3=axes(scale,1,color="black",frame=False,aspect_ratio=1,opacity=0.8)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-              f(x,y)=2-x/1.5+y^2/4;nx=n;ny=n;
-              total=0;
-              x1=0.5;x2=2; y1=0.5;y2=2;
-              dx=(x2-x1)/nx; dy=(y2-y1)/ny;
-              tc="black";sc="lightblue";bc="red"
-              for i in range(nx):
-                  xa=x1+i*dx; xb=x1+(i+1)*dx;
-                  for j in range(ny):
-                      ya=y1+j*dy;yb=y1+(j+1)*dy;
-                      h=f(xa+dx,ya)
-                      total+=h
-                      plot3+=ColorCube([dx/2,dy/2,h/2],[tc,sc,sc,bc,sc,sc],opacity=0.5).translate((xa+dx/2,ya+dy/2,h/2))
-              param(s,t)=(s,t,f(s,t))
-              #set up grid      n is number of steps in s    m is number of steps in t  
-              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-              n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
-              #c1 is surface color     o1 is surface opacity
-              #c2 and o2 are for constant t value traces
-              #c3 and o3 are for constant s value traces
-              c1="gray"; c2="black"; c3="black"; o1=0.3; o2=0.2; o3=0.2;
-              plot3+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.423,-0.5604,-0.712],123.49],camera_position=[7.0129,3.055,2.8624])
-              for i in range(n+1):
-                  sv=a1+i/n*(a2-a1)
-                  plot3+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-              for i in range(m+1):
-                  tv=b1+i/m*(b2-b1)
-                  plot3+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              RS=(total*1.5*1.5/nx/ny).n(digits=6)
-              plot3+=text3d("The Riemann sum shown is "+str(RS),(1,1,-1),color="black")
-              return plot3
-          frames=[dblRS(n) for n in range(2,20)]
-          plot123=animate(frames).interactive(delay=150,auto_play=False)
-          plot123 -->
-            <!-- var('t,s,x,y,z')
-            from sage.plot.plot3d.plot3d import axes
-            from sage.plot.plot3d.shapes import Box
-            from sage.plot.plot3d.shapes import ColorCube
-            scale=2.5
-            @interact
-            def dblRS(nx=slider(2,15,1,default=3,label="\\(m=\\)"),ny=slider(2,15,1,default=2,label="\\(n=\\)")):
-              plot3=axes(scale,1,color="black",frame=False,aspect_ratio=1,opacity=0.8)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-              f(x,y)=2-x/1.5+y^2/4;
-              total=0;
-              x1=0.5;x2=2; y1=0.5;y2=2;
-              dx=(x2-x1)/nx; dy=(y2-y1)/ny;
-              tc="black";sc="lightblue";bc="red"
-              for i in range(nx):
-                xa=x1+i*dx; xb=x1+(i+1)*dx;
-                for j in range(ny):
-                  ya=y1+j*dy;yb=y1+(j+1)*dy;
-                  h=f(xa+dx,ya)
-                  total+=h
-                  plot3+=ColorCube([dx/2,dy/2,h/2],[tc,sc,sc,bc,sc,sc],opacity=0.5).translate((xa+dx/2,ya+dy/2,h/2))
-              param(s,t)=(s,t,f(s,t))
-              #set up grid      n is number of steps in s    m is number of steps in t  
-              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-              n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
-              #c1 is surface color     o1 is surface opacity
-              #c2 and o2 are for constant t value traces
-              #c3 and o3 are for constant s value traces
-              c1="gray"; c2="black"; c3="black"; o1=0.3; o2=0.2; o3=0.2;
-              plot3+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
-              for i in range(n+1):
-                sv=a1+i/n*(a2-a1)
-                plot3+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-              for i in range(m+1):
-                tv=b1+i/m*(b2-b1)
-                plot3+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              show(plot3,viewpoint=[[-0.423,-0.5604,-0.712],123.49],camera_position=[7.0129,3.055,2.8624])
-              RS=total*1.5*1.5/nx/ny
-              print(" The value of the Riemann sum corresponding the volume of the\n rectangular prisms shown is "+str(RS)) 
-          </slate>
-        </interactive>-->
+            plot3=axes(scale,1,color="black",frame=False,aspect_ratio=1,opacity=0.8)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            f(x,y)=2-x/1.5+y^2/4;nx=n;ny=n;
+            total=0;
+            x1=0.5;x2=2; y1=0.5;y2=2;
+            dx=(x2-x1)/nx; dy=(y2-y1)/ny;
+            tc="black";sc="lightblue";bc="red"
+            for i in range(nx):
+              xa=x1+i*dx; xb=x1+(i+1)*dx;
+              for j in range(ny):
+                ya=y1+j*dy;yb=y1+(j+1)*dy;
+                h=f(xa+dx,ya)
+                total+=h
+                plot3+=ColorCube([dx/2,dy/2,h/2],[tc,sc,sc,bc,sc,sc],opacity=0.5).translate((xa+dx/2,ya+dy/2,h/2))
+            param(s,t)=(s,t,f(s,t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="gray"; c2="black"; c3="black"; o1=0.3; o2=0.2; o3=0.2;
+            plot3+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.423,-0.5604,-0.712],123.49],camera_position=[7.0129,3.055,2.8624])
+            for i in range(n+1):
+              sv=a1+i/n*(a2-a1)
+              plot3+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+              tv=b1+i/m*(b2-b1)
+              plot3+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            RS=(total*1.5*1.5/nx/ny).n(digits=6)
+            plot3+=text3d("The Riemann sum shown is "+str(RS),(1,1,-1),color="black")
+            return plot3
+          frames=[dblRS(n) for n in range(2,14)]
+          plot123=animate(frames).interactive(delay=100,auto_play=False)
+          plot123
+        </sageplot>
+      </image>
     </figure>
-    <!-- <figure xml:id="F_11_1_rs">
-      <caption>Finding better approximations by using smaller subrectangles.</caption>
-      <sidebyside widths="50% 50%">
-      <image source="images/fig_11_1_riemann_4_4"/>
-      <image source="images/fig_11_1_riemann_8_8"/>
-      </sidebyside>
-    </figure> -->
     <p>
       The third step in the classic calculus approach is to take the limit, and when this limit exists, its value is the double integral we have been seeking:
     </p>
@@ -719,13 +680,12 @@
     </definition>
     <aside>
       <p>
-        Some textbooks use the notation <m>\displaystyle{\int_R f(x,y) \, dA}</m> for a double integral. You will see this in some of the WeBWorK problems. 
+        Some textbooks use the notation <m>\displaystyle{\int_R f(x,y) \, dA}</m> for a double integral. You will see this in some of the WeBWorK problems.
       </p>
     </aside>
     <p>
       For the solid shown in <xref ref="fig-mult_ints-double_ints_rects-volume2"/>, the exact volume is <m>231/64 = 3.609375</m>. Go back and see how close the estimate of the volume provided by the double Riemann sum is to the exact value for the largest value of <m>n</m> the slider allows.
     </p>
-
     <p>
       We conclude this subsection by noting a couple of useful ideas in the development of double integrals that can simplify some aspects. Many times we will use equally-sized subintervals or pieces of our region of integration but that is not strictly necessary. The most general form of a double integral requires only that as we take the limit, the area of <em>every</em> smaller piece goes to zero. In <xref ref="act-mult_ints-double_ints_rects-subdivide"/>, we used the upper right point of each smaller rectangle to evaluate <m>f</m> but in <xref ref="def-dblint"/> there is not a particular point in each smaller rectangle used. Remember that as the area of <em>all</em> the smaller rectangles is going to zero, there will be smaller and smaller differences between the output of <m>f</m> on the points in the smaller rectangle.
     </p>
@@ -762,288 +722,222 @@
     <paragraphs>
       <title>Signed Volume</title>
       <p>
-        Suppose that <m>f(x,y)</m> assumes both positive and negative values on the rectangle <m>R</m>, as shown in <xref ref="fig-mult_ints-double_ints_rects-signed">Figure</xref>.  When constructing a Riemann sum, for each <m>i</m> and <m>j</m>, the product <m>f(x_{ij}^*, y_{ij}^*) \enspace \Delta A</m> can be interpreted as a <q>signed</q> volume of a box with base area <m>\Delta A</m> and <q>signed</q> height <m>f(x_{ij}^*, y_{ij}^*)</m>. Since <m>f</m> can have negative values, this <q>height</q> could be negative. The sum
+        Suppose that <m>f(x,y)</m> assumes both positive and negative values on the rectangle <m>R</m>, as shown in <xref ref="fig-mult_ints-double_ints_rects-signed">Figure</xref>. When constructing a Riemann sum, for each <m>i</m> and <m>j</m>, the product <m>f(x_{ij}^*, y_{ij}^*) \enspace \Delta A</m> can be interpreted as a <q>signed</q> volume of a box with base area <m>\Delta A</m> and <q>signed</q> height <m>f(x_{ij}^*, y_{ij}^*)</m>. Since <m>f</m> can have negative values, this <q>height</q> could be negative. The sum
         <md>
           \sum_{j=1}^n \sum_{i=1}^m f(x_{ij}^*, y_{ij}^*) \enspace \Delta A
         </md>
         can then be interpreted as a sum of <q>signed</q> volumes of boxes, with a negative sign attached to those boxes whose heights are below the <m>xy</m>-plane.
-        </p>
-        <figure xml:id="fig-mult_ints-double_ints_rects-signed">
-          <caption>A plot of the surface <m>z=f(x,y)</m> over the rectangular region <m>R</m> </caption>
-            <image width="60%">
-              <description><p>A plot of the surface <m>z=f(x,y)</m> over the rectangular region <m>R</m>  </p></description>
-              <sageplot variant="3d" label="interactive-F_11_1_signed">
-                var('t,s,x,y,z')
-                from sage.plot.plot3d.plot3d import axes
-                scale=2
-                plot7=axes(scale,1,color="black",frame=False,aspect_ratio=1,opacity=0.35)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-                f(x,y)=(x-0.5)*(y-0.5)
-                x1=-1;x2=1; y1=-1;y2=1;
-                param(s,t)=(s,t,f(s,t))
-                #set up grid      n is number of steps in s    m is number of steps in t  
-                #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-                n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
-                #c1 is surface color     o1 is surface opacity
-                #c2 and o2 are for constant t value traces
-                #c3 and o3 are for constant s value traces
-                c1="lightblue"; c2="black"; c3="black"; o1=1; o2=0.7; o3=0.7;
-                plot7+=line([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0),(x1,y1,0)],thickness=3,color="black",opacity=0.75)+text3d("R",(1.25,1.25,0),color="black",fontsize=25)
-                plot7+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
-                for i in range(n+1):
-                  sv=a1+i/n*(a2-a1)
-                  plot7+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-                for i in range(m+1):
-                  tv=b1+i/m*(b2-b1)
-                  plot7+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-                for i in range(-4,5):
-                  val=i*3/8;
-                  plot7+=parametric_plot3d((s,val,0),(s,-1.5,1.5),color="gray",opacity=.6)
-                  plot7+=parametric_plot3d((val,s,0),(s,-1.5,1.5),color="gray",opacity=.6)
-                plot7+=parametric_plot3d((s,t,0),(s,-1.5,1.5),(t,-1.5,1.5),color="gray",opacity=0.1,viewpoint=[[-0.4104,-0.5179,-0.7505],118.51],camera_position=[7.1519,2.061,3.4685])
-                plot7
-              </sageplot>
-            </image>
-        </figure>
-        <!-- <figure xml:id="fig-mult_ints-double_ints_rects-signed">
-          <caption>The integral measures signed volume.</caption>
-          <sidebyside widths="50% 50%">
-          <image source="images/fig_11_1_signed_graph"/>
-          <image source="images/fig_11_1_signed_volume"/>
-          </sidebyside>
-        </figure> -->
-        <p>
-          We can then realize the double integral <m>\displaystyle\iint_R f(x,y) \, dA</m> as a difference in volumes<idx><h>double integral</h><h>difference in volumes</h></idx>: <m>\iint_R f(x,y) \, dA</m> tells us the volume of the solids the graph of <m>f</m> bounds above the <m>xy</m>-plane over the rectangle <m>R</m> minus the volume of the solids the graph of <m>f</m> bounds below the <m>xy</m>-plane under the rectangle <m>R</m>.  This is shown in <xref ref="fig-mult_ints-double_ints_rects-signed2">Figure</xref>.
-        </p>
-        <figure xml:id="fig-mult_ints-double_ints_rects-signed2">
+      </p>
+      <figure xml:id="fig-mult_ints-double_ints_rects-signed">
+        <caption>A plot of the surface <m>z=f(x,y)</m> over the rectangular region <m>R</m></caption>
+        <image width="60%">
+          <description>
+            <p>
+              A plot of the surface <m>z=f(x,y)</m> over the rectangular region <m>R</m>
+            </p>
+          </description>
+          <sageplot variant="3d" label="interactive-F_11_1_signed">
+            var('t,s,x,y,z')
+            from sage.plot.plot3d.plot3d import axes
+            scale=2
+            plot7=axes(scale,1,color="black",frame=False,aspect_ratio=1,opacity=0.35)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            f(x,y)=(x-0.5)*(y-0.5)
+            x1=-1;x2=1; y1=-1;y2=1;
+            param(s,t)=(s,t,f(s,t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="lightblue"; c2="black"; c3="black"; o1=1; o2=0.7; o3=0.7;
+            plot7+=line([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0),(x1,y1,0)],thickness=3,color="black",opacity=0.75)+text3d("R",(1.25,1.25,0),color="black",fontsize=25)
+            plot7+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+            for i in range(n+1):
+              sv=a1+i/n*(a2-a1)
+              plot7+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+              tv=b1+i/m*(b2-b1)
+              plot7+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            for i in range(-4,5):
+              val=i*3/8;
+              plot7+=parametric_plot3d((s,val,0),(s,-1.5,1.5),color="gray",opacity=.6)
+              plot7+=parametric_plot3d((val,s,0),(s,-1.5,1.5),color="gray",opacity=.6)
+            plot7+=parametric_plot3d((s,t,0),(s,-1.5,1.5),(t,-1.5,1.5),color="gray",opacity=0.1,viewpoint=[[-0.4104,-0.5179,-0.7505],118.51],camera_position=[7.1519,2.061,3.4685])
+            plot7
+          </sageplot>
+        </image>
+      </figure>
+      <p>
+        We can then realize the double integral <m>\displaystyle\iint_R f(x,y) \, dA</m> as a difference in volumes<idx><h>double integral</h><h>difference in volumes</h></idx>: <m>\iint_R f(x,y) \, dA</m> tells us the volume of the solids the graph of <m>f</m> bounds above the <m>xy</m>-plane over the rectangle <m>R</m> minus the volume of the solids the graph of <m>f</m> bounds below the <m>xy</m>-plane under the rectangle <m>R</m>. This is shown in <xref ref="fig-mult_ints-double_ints_rects-signed2">Figure</xref>.
+      </p>
+      <figure xml:id="fig-mult_ints-double_ints_rects-signed2">
         <caption>A plot of the signed volume with the volume above the <m>xy</m>-plane shown in blue and the volume below the <m>xy</m>-plane shown in red</caption>
-          <image width="60%">
-            <description><p>A plot of the signed volume with the volume above the <m>xy</m>-plane shown in blue and the volume below the <m>xy</m>-plane shown in red </p></description>
-            <sageplot variant="3d" label="interactive-F_11_1_signed2">
-              var('t,s,x,y,z')
-              from sage.plot.plot3d.plot3d import axes
-              scale=2
-              plot8=axes(scale,1,color="gray",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-              f(x,y)=(x-0.5)*(y-0.5); pc="blue";nc="red";
-              x1=-1;x2=1; y1=-1;y2=1;
-              plot8+=line([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0),(x1,y1,0)],thickness=3,color="black",opacity=0.75)+text3d("R",(1.25,1.25,0),color="black",fontsize=25)
-              x1=-1;x2=0.5; y1=-1;y2=0.5;
-              plot8+=polygon([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0)],thickness=3,color=pc,opacity=0.5)
-              plot8+=parametric_plot3d((x1+t*(x2-x1),y1,s*f(x1+t*(x2-x1),y1)),(t,0,1),(s,0,1),color=pc,opacity=0.4)
-              #plot8+=parametric_plot3d((x1+t*(x2-x1),y2,s*f(x1+t*(x2-x1),y2)),(t,0,1),(s,0,1),color=sc,opacity=0.4)
-              plot8+=parametric_plot3d((x1,y1+t*(y2-y1),s*f(x1,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=pc,opacity=0.4)
-              #plot8+=parametric_plot3d((x2,y1+t*(y2-y1),s*f(x2,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=sc,opacity=0.4)
-              param(s,t)=(s,t,f(s,t))
-              #set up grid      n is number of steps in s    m is number of steps in t  
-              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-              n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
-              #c1 is surface color     o1 is surface opacity
-              #c2 and o2 are for constant t value traces
-              #c3 and o3 are for constant s value traces
-              c1=pc; c2="gray"; c3="gray"; o1=0.8; o2=0.6; o3=0.6;
-              plot8+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
-              for i in range(n+1):
-                  sv=a1+i/n*(a2-a1)
-                  plot8+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-              for i in range(m+1):
-                  tv=b1+i/m*(b2-b1)
-                  plot8+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              x1=0.5;x2=1; y1=0.5;y2=1;
-              plot8+=polygon([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0)],thickness=3,color=pc,opacity=0.5)
-              #plot8+=parametric_plot3d((x1+t*(x2-x1),y1,s*f(x1+t*(x2-x1),y1)),(t,0,1),(s,0,1),color=pc,opacity=0.4)
-              plot8+=parametric_plot3d((x1+t*(x2-x1),y2,s*f(x1+t*(x2-x1),y2)),(t,0,1),(s,0,1),color=pc,opacity=0.6)
-              #plot8+=parametric_plot3d((x1,y1+t*(y2-y1),s*f(x1,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=pc,opacity=0.4)
-              plot8+=parametric_plot3d((x2,y1+t*(y2-y1),s*f(x2,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=pc,opacity=0.6)
-              param(s,t)=(s,t,f(s,t))
-              #set up grid      n is number of steps in s    m is number of steps in t  
-              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-              n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
-              #c1 is surface color     o1 is surface opacity
-              #c2 and o2 are for constant t value traces
-              #c3 and o3 are for constant s value traces
-              c1=pc;
-              plot8+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
-              for i in range(n+1):
-                  sv=a1+i/n*(a2-a1)
-                  plot8+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-              for i in range(m+1):
-                  tv=b1+i/m*(b2-b1)
-                  plot8+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              x1=-1;x2=0.5; y1=0.5;y2=1;
-              plot8+=polygon([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0)],thickness=3,color=nc,opacity=0.5)
-              #plot8+=parametric_plot3d((x1+t*(x2-x1),y1,s*f(x1+t*(x2-x1),y1)),(t,0,1),(s,0,1),color=pc,opacity=0.4)
-              plot8+=parametric_plot3d((x1+t*(x2-x1),y2,s*f(x1+t*(x2-x1),y2)),(t,0,1),(s,0,1),color=nc,opacity=0.6)
-              #plot8+=parametric_plot3d((x1,y1+t*(y2-y1),s*f(x1,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=pc,opacity=0.4)
-              plot8+=parametric_plot3d((x2,y1+t*(y2-y1),s*f(x2,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=nc,opacity=0.6)
-              param(s,t)=(s,t,f(s,t))
-              #set up grid      n is number of steps in s    m is number of steps in t  
-              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-              n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
-              #c1 is surface color     o1 is surface opacity
-              #c2 and o2 are for constant t value traces
-              #c3 and o3 are for constant s value traces
-              c1=nc;
-              plot8+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
-              for i in range(n+1):
-                  sv=a1+i/n*(a2-a1)
-                  plot8+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-              for i in range(m+1):
-                  tv=b1+i/m*(b2-b1)
-                  plot8+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              x1=0.5;x2=1; y1=-1;y2=0.5;
-              plot8+=polygon([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0)],thickness=3,color=nc,opacity=0.5)
-              #plot8+=parametric_plot3d((x1+t*(x2-x1),y1,s*f(x1+t*(x2-x1),y1)),(t,0,1),(s,0,1),color=pc,opacity=0.4)
-              plot8+=parametric_plot3d((x1+t*(x2-x1),y2,s*f(x1+t*(x2-x1),y2)),(t,0,1),(s,0,1),color=nc,opacity=0.6)
-              #plot8+=parametric_plot3d((x1,y1+t*(y2-y1),s*f(x1,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=pc,opacity=0.4)
-              plot8+=parametric_plot3d((x2,y1+t*(y2-y1),s*f(x2,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=nc,opacity=0.6)
-              param(s,t)=(s,t,f(s,t))
-              #set up grid      n is number of steps in s    m is number of steps in t  
-              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-              n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
-              #c1 is surface color     o1 is surface opacity
-              #c2 and o2 are for constant t value traces
-              #c3 and o3 are for constant s value traces
-              c1=nc;
-              plot8+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3926,-0.5745,-0.7182],127.72],camera_position=[5.6606,2.6653,2.0615])
-              for i in range(n+1):
-                  sv=a1+i/n*(a2-a1)
-                  plot8+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-              for i in range(m+1):
-                  tv=b1+i/m*(b2-b1)
-                  plot8+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              plot8
-            </sageplot>
-          </image>
+        <image width="60%">
+          <description>
+            <p>
+              A plot of the signed volume with the volume above the <m>xy</m>-plane shown in blue and the volume below the <m>xy</m>-plane shown in red
+            </p>
+          </description>
+          <sageplot variant="3d" label="interactive-F_11_1_signed2">
+            var('t,s,x,y,z')
+            from sage.plot.plot3d.plot3d import axes
+            scale=2
+            plot8=axes(scale,1,color="gray",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            f(x,y)=(x-0.5)*(y-0.5); pc="blue";nc="red";
+            x1=-1;x2=1; y1=-1;y2=1;
+            plot8+=line([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0),(x1,y1,0)],thickness=3,color="black",opacity=0.75)+text3d("R",(1.25,1.25,0),color="black",fontsize=25)
+            x1=-1;x2=0.5; y1=-1;y2=0.5;
+            plot8+=polygon([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0)],thickness=3,color=pc,opacity=0.5)
+            plot8+=parametric_plot3d((x1+t*(x2-x1),y1,s*f(x1+t*(x2-x1),y1)),(t,0,1),(s,0,1),color=pc,opacity=0.4)
+            #plot8+=parametric_plot3d((x1+t*(x2-x1),y2,s*f(x1+t*(x2-x1),y2)),(t,0,1),(s,0,1),color=sc,opacity=0.4)
+            plot8+=parametric_plot3d((x1,y1+t*(y2-y1),s*f(x1,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=pc,opacity=0.4)
+            #plot8+=parametric_plot3d((x2,y1+t*(y2-y1),s*f(x2,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=sc,opacity=0.4)
+            param(s,t)=(s,t,f(s,t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1=pc; c2="gray"; c3="gray"; o1=0.8; o2=0.6; o3=0.6;
+            plot8+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+            for i in range(n+1):
+              sv=a1+i/n*(a2-a1)
+              plot8+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+              tv=b1+i/m*(b2-b1)
+              plot8+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            x1=0.5;x2=1; y1=0.5;y2=1;
+            plot8+=polygon([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0)],thickness=3,color=pc,opacity=0.5)
+            #plot8+=parametric_plot3d((x1+t*(x2-x1),y1,s*f(x1+t*(x2-x1),y1)),(t,0,1),(s,0,1),color=pc,opacity=0.4)
+            plot8+=parametric_plot3d((x1+t*(x2-x1),y2,s*f(x1+t*(x2-x1),y2)),(t,0,1),(s,0,1),color=pc,opacity=0.6)
+            #plot8+=parametric_plot3d((x1,y1+t*(y2-y1),s*f(x1,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=pc,opacity=0.4)
+            plot8+=parametric_plot3d((x2,y1+t*(y2-y1),s*f(x2,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=pc,opacity=0.6)
+            param(s,t)=(s,t,f(s,t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1=pc;
+            plot8+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+            for i in range(n+1):
+              sv=a1+i/n*(a2-a1)
+              plot8+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+              tv=b1+i/m*(b2-b1)
+              plot8+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            x1=-1;x2=0.5; y1=0.5;y2=1;
+            plot8+=polygon([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0)],thickness=3,color=nc,opacity=0.5)
+            #plot8+=parametric_plot3d((x1+t*(x2-x1),y1,s*f(x1+t*(x2-x1),y1)),(t,0,1),(s,0,1),color=pc,opacity=0.4)
+            plot8+=parametric_plot3d((x1+t*(x2-x1),y2,s*f(x1+t*(x2-x1),y2)),(t,0,1),(s,0,1),color=nc,opacity=0.6)
+            #plot8+=parametric_plot3d((x1,y1+t*(y2-y1),s*f(x1,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=pc,opacity=0.4)
+            plot8+=parametric_plot3d((x2,y1+t*(y2-y1),s*f(x2,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=nc,opacity=0.6)
+            param(s,t)=(s,t,f(s,t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1=nc;
+            plot8+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+            for i in range(n+1):
+              sv=a1+i/n*(a2-a1)
+              plot8+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+              tv=b1+i/m*(b2-b1)
+              plot8+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            x1=0.5;x2=1; y1=-1;y2=0.5;
+            plot8+=polygon([(x1,y1,0),(x2,y1,0),(x2,y2,0),(x1,y2,0)],thickness=3,color=nc,opacity=0.5)
+            #plot8+=parametric_plot3d((x1+t*(x2-x1),y1,s*f(x1+t*(x2-x1),y1)),(t,0,1),(s,0,1),color=pc,opacity=0.4)
+            plot8+=parametric_plot3d((x1+t*(x2-x1),y2,s*f(x1+t*(x2-x1),y2)),(t,0,1),(s,0,1),color=nc,opacity=0.6)
+            #plot8+=parametric_plot3d((x1,y1+t*(y2-y1),s*f(x1,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=pc,opacity=0.4)
+            plot8+=parametric_plot3d((x2,y1+t*(y2-y1),s*f(x2,y1+t*(y2-y1))),(t,0,1),(s,0,1),color=nc,opacity=0.6)
+            param(s,t)=(s,t,f(s,t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=7;m=7;a1=x1;a2=x2;b1=y1;b2=y2; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1=nc;
+            plot8+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3926,-0.5745,-0.7182],127.72],camera_position=[5.6606,2.6653,2.0615])
+            for i in range(n+1):
+              sv=a1+i/n*(a2-a1)
+              plot8+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+              tv=b1+i/m*(b2-b1)
+              plot8+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            plot8
+          </sageplot>
+        </image>
       </figure>
       <p>
         The double integral of <m>f</m> over the rectangle <m>R</m> will be positive because there is more volume above the <m>xy</m>-plane (shown in blue) than volume below the <m>xy</m>-plane, which is counted as negative and shown in red.
       </p>
-      </paragraphs>
-           
-  <activity workspace="1.5in" xml:id="act-mult_ints-double_ints_rects-volume">
+    </paragraphs>
+    <activity workspace="1.5in" xml:id="act-mult_ints-double_ints_rects-volume">
       <introduction>
         <p>
           Let <m>f(x,y) = \sqrt{4-y^2}</m> on the rectangular region <m>R = [1,7] \times [-2,2]</m>. Suppose that we partition <m>[1,7]</m> into 3 subintervals of equal length and <m>[-2,2]</m> into 2 subintervals of equal length. A table of values of <m>f</m> at some points in <m>R</m> is given in <xref ref="F_11_1_DI_example">Table</xref>, and a graph of <m>f</m> with the indicated partitions is shown in <xref ref="F_11_1_DI_example">Figure</xref>.
         </p>
-      <figure xml:id="F_11_1_DI_example">
-        <caption>A table of values for <m>f(x,y)=\sqrt{4-y^2}</m> on the left and a plot of the surface given by <m>z=f(x,y)</m> on the right </caption>
-        <sidebyside widths="40% 60%">
-      <!--  <table xml:id="DI_11_1_TOV">
-           <title>Table of values of <m>f(x,y) =  \sqrt{4-y^2}</m>.</title> -->
-           
-          <tabular halign="center">
-            <row bottom="medium">
-              <cell right="medium"><m> y \backslash \, x </m> </cell>
-              <cell><m>1</m></cell>
-              <cell><m>3</m></cell>
-              <cell><m>5</m></cell>
-              <cell><m>7</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>-2</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>0</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>-1</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>0</m></cell>
-              <cell><m>2</m></cell>
-              <cell><m>2</m></cell>
-              <cell><m>2</m></cell>
-              <cell><m>2</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>1</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>2</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>0</m></cell>
-            </row>
-          </tabular>
-          <!-- <tabular halign="center">
-            <row bottom="medium">
-              <cell right="medium"><m> x \downarrow \backslash \, y \rightarrow</m> </cell>
-              <cell><m>-2</m></cell>
-              <cell><m>-1</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>1</m></cell>
-              <cell><m>2</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>1</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>2</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>0</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>2</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>2</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>0</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>3</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>2</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>0</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>4</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>2</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>0</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>5</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>2</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>0</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>6</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>2</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>0</m></cell>
-            </row>
-            <row>
-              <cell right="medium"><m>7</m></cell>
-              <cell><m>0</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>2</m></cell>
-              <cell><m>\sqrt{3}</m></cell>
-              <cell><m>0</m></cell>
-            </row>
-          </tabular> 
-        </table>-->
-          <image>
-            <description><p>A surface that has a semicircular cross section and is stretched for eight units in a perpendicular direction to the cross section. </p></description>
-            <sageplot variant="3d" label="interactive-F_11_1_DI_example">
+        <figure xml:id="F_11_1_DI_example">
+          <caption>A table of values for <m>f(x,y)=\sqrt{4-y^2}</m> on the left and a plot of the surface given by <m>z=f(x,y)</m> on the right</caption>
+          <sidebyside widths="40% 60%">
+            <tabular halign="center">
+              <row bottom="medium">
+                <cell right="medium"><m> y \backslash \, x </m></cell>
+                <cell><m>1</m></cell>
+                <cell><m>3</m></cell>
+                <cell><m>5</m></cell>
+                <cell><m>7</m></cell>
+              </row>
+              <row>
+                <cell right="medium"><m>-2</m></cell>
+                <cell><m>0</m></cell>
+                <cell><m>0</m></cell>
+                <cell><m>0</m></cell>
+                <cell><m>0</m></cell>
+              </row>
+              <row>
+                <cell right="medium"><m>-1</m></cell>
+                <cell><m>\sqrt{3}</m></cell>
+                <cell><m>\sqrt{3}</m></cell>
+                <cell><m>\sqrt{3}</m></cell>
+                <cell><m>\sqrt{3}</m></cell>
+              </row>
+              <row>
+                <cell right="medium"><m>0</m></cell>
+                <cell><m>2</m></cell>
+                <cell><m>2</m></cell>
+                <cell><m>2</m></cell>
+                <cell><m>2</m></cell>
+              </row>
+              <row>
+                <cell right="medium"><m>1</m></cell>
+                <cell><m>\sqrt{3}</m></cell>
+                <cell><m>\sqrt{3}</m></cell>
+                <cell><m>\sqrt{3}</m></cell>
+                <cell><m>\sqrt{3}</m></cell>
+              </row>
+              <row>
+                <cell right="medium"><m>2</m></cell>
+                <cell><m>0</m></cell>
+                <cell><m>0</m></cell>
+                <cell><m>0</m></cell>
+                <cell><m>0</m></cell>
+              </row>
+            </tabular>
+            <image>
+              <description>
+                <p>
+                  A surface that has a semicircular cross section and is stretched for eight units in a perpendicular direction to the cross section.
+                </p>
+              </description>
+              <sageplot variant="3d" label="interactive-F_11_1_DI_example">
               var('t,s,x,y,z')
               scale=1.5
               f(x,y)=sqrt(4-y^2)
@@ -1065,15 +959,11 @@
                 tv=b1+i/m*(b2-b1)
                 plot9+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
               plot9
-            </sageplot>
-          </image>
+              </sageplot>
+            </image>
           </sidebyside>
         </figure>
       </introduction>
-    <!-- <figure xml:id="F_11_1_DI_example">
-      <caption>Graph of <m>f(x,y) =  \sqrt{4-y^2}</m> on <m>R</m>.</caption>
-      <image width="100%" source="images/fig_11_1_cylinder"/>
-    </figure> -->
       <task>
         <statement>
           <p>
@@ -1082,27 +972,27 @@
         </statement>
         <answer>
           <p>
-            The endpoints of the partition of <m>[1,7]</m> are <m>1</m>, <m>3</m>, <m>5</m>, and <m>7</m>, while the endpoints of the partition of <m>[-2,2]</m> are <m>-2</m>, <m>0</m>, and <m>2</m>. This makes subrectangles <m>R_{11} = [1,3] \times [-2,0]</m>,
-            <m>R_{21} = [3,5] \times [-2,0]</m>,
-            <m>R_{31} = [5,7] \times [-2,0]</m>,
-            <m>R_{12} = [1,3] \times [0,2]</m>,
-            <m>R_{22} = [3,5] \times [0,2]</m>,
-            <m>R_{32} = [5,7] \times [0,2]</m>.
-            These subrectangles are outlined in the table below.
+            The endpoints of the partition of <m>[1,7]</m> are <m>1</m>, <m>3</m>, <m>5</m>, and <m>7</m>, while the endpoints of the partition of <m>[-2,2]</m> are <m>-2</m>, <m>0</m>, and <m>2</m>. This makes subrectangles <m>R_{11} = [1,3] \times [-2,0]</m>, <m>R_{21} = [3,5] \times [-2,0]</m>, <m>R_{31} = [5,7] \times [-2,0]</m>, <m>R_{12} = [1,3] \times [0,2]</m>, <m>R_{22} = [3,5] \times [0,2]</m>, <m>R_{32} = [5,7] \times [0,2]</m>. These subrectangles are outlined in the table below.
           </p>
-          <image source="A_11_1_3_parta.png" width="50%"><description><p>A grid of rectangles that is three wide and two high. The rectangles on top have vertical coordinate from 0 to 2 and are labeled <m>R_{12},R_{22},R_{32}</m> from left to right. The rectangles on bottom have vertical coordinate from -2 to 0 and are labeled <m>R_{11},R_{21},R_{31}</m> from left to right.</p></description></image>
+          <image source="A_11_1_3_parta.png" width="50%">
+            <description>
+              <p>
+                A grid of rectangles that is three wide and two high. The rectangles on top have vertical coordinate from 0 to 2 and are labeled <m>R_{12},R_{22},R_{32}</m> from left to right. The rectangles on bottom have vertical coordinate from -2 to 0 and are labeled <m>R_{11},R_{21},R_{31}</m> from left to right.
+              </p>
+            </description>
+          </image>
         </answer>
         <solution>
           <p>
-            The endpoints of the partition of <m>[1,7]</m> are <m>1</m>, <m>3</m>, <m>5</m>, and <m>7</m>, while the endpoints of the partition of <m>[-2,2]</m> are <m>-2</m>, <m>0</m>, and <m>2</m>. This makes subrectangles <m>R_{11} = [1,3] \times [-2,0]</m>,
-            <m>R_{21} = [3,5] \times [-2,0]</m>,
-            <m>R_{31} = [5,7] \times [-2,0]</m>,
-            <m>R_{12} = [1,3] \times [0,2]</m>,
-            <m>R_{22} = [3,5] \times [0,2]</m>,
-            <m>R_{32} = [5,7] \times [0,2]</m>.
-            These subrectangles are outlined in the table below.
+            The endpoints of the partition of <m>[1,7]</m> are <m>1</m>, <m>3</m>, <m>5</m>, and <m>7</m>, while the endpoints of the partition of <m>[-2,2]</m> are <m>-2</m>, <m>0</m>, and <m>2</m>. This makes subrectangles <m>R_{11} = [1,3] \times [-2,0]</m>, <m>R_{21} = [3,5] \times [-2,0]</m>, <m>R_{31} = [5,7] \times [-2,0]</m>, <m>R_{12} = [1,3] \times [0,2]</m>, <m>R_{22} = [3,5] \times [0,2]</m>, <m>R_{32} = [5,7] \times [0,2]</m>. These subrectangles are outlined in the table below.
           </p>
-          <image source="A_11_1_3_parta.png" width="50%"><description><p>A grid of rectangles that is three wide and two high. The rectangles on top have vertical coordinate from 0 to 2 and are labeled <m>R_{12},R_{22},R_{32}</m> from left to right. The rectangles on bottom have vertical coordinate from -2 to 0 and are labeled <m>R_{11},R_{21},R_{31}</m> from left to right.</p></description></image>
+          <image source="A_11_1_3_parta.png" width="50%">
+            <description>
+              <p>
+                A grid of rectangles that is three wide and two high. The rectangles on top have vertical coordinate from 0 to 2 and are labeled <m>R_{12},R_{22},R_{32}</m> from left to right. The rectangles on bottom have vertical coordinate from -2 to 0 and are labeled <m>R_{11},R_{21},R_{31}</m> from left to right.
+              </p>
+            </description>
+          </image>
         </solution>
       </task>
       <task>
@@ -1121,7 +1011,6 @@
             Choosing points in the upper right corner of each subrectangle gives us <m>(x_{11}^*, y_{11}^*) = (3,0)</m>, <m>(x_{21}^*, y_{21}^*) = (5,0)</m>, <m>(x_{31}^*, y_{31}^*) = (7,0)</m>, <m>(x_{12}^*, y_{12}^*) = (3,2)</m>, <m>(x_{22}^*, y_{22}^*) = (5,2)</m>, and <m>(x_{32}^*, y_{32}^*) = (7,2)</m>. So
             <md>
               <mrow>\sum_{j=1}^n \sum_{i=1}^m f\left(x_{ij}^*, y_{ij}^*\right) \cdot \Delta A \amp = \amp f(3,0)(4) + f(5,0)(4) + f(7,0)(4) </mrow>
-                
               <mrow> \amp \quad + f(3,2)(4) + f(5,3)(4) + f(7,2)(4)</mrow>
               <mrow>\amp = 24</mrow>
             </md>
@@ -1146,17 +1035,16 @@
         </solution>
       </task>
     </activity>
- 
-
-    
     <paragraphs>
       <title>Density Functions</title>
       <p>
         If the function being integrated is a density function, then the double integral measures how much of the substance being measured is in the region of integration. You can see a single-variable calculus explanation of this in <xref ref="accumulation" text="title"/>, and we will explore this more in the multivariable setting in <xref ref="S-11-4-Double-Integrals-Applications"/> and later applications.
       </p>
-      <p>  
+      <p>
         As a brief example here, if <m>f</m> measures the density of some material on a rectangular plot of land, then the double integral of this function will measure the total amount of that material on the plot of land. The function <m>f(x,y)</m> will have units of mass (of the material) per unit area and the Riemann sum
-        <md> \sum_{j=1}^n \sum_{i=1}^m \left(f(x_{ij}^*, y_{ij}^*)\cdot \Delta A\right) </md>
+        <md>
+          \sum_{j=1}^n \sum_{i=1}^m \left(f(x_{ij}^*, y_{ij}^*)\cdot \Delta A\right)
+        </md>
         will have units of mass. This idea is used for the laminar masses given in <xref ref="S-11-4-Double-Integrals-Applications"/> and applies to other settings such as electric charge, which has the possibility of negative values for both the density and total amount.
       </p>
     </paragraphs>
@@ -1177,7 +1065,8 @@
         Thus,
         <md>
           \frac{1}{mn} = \frac{\Delta x \cdot \Delta y}{(b-a)(d-c)} = \frac{\Delta A}{\text{area of }R},
-        </md>. Then, the average value of the function <m>f</m> over <m>R</m>, which we denote by <m>f_{\operatorname{AVG}(R)}</m>, is given by
+        </md>.
+        Then, the average value of the function <m>f</m> over <m>R</m>, which we denote by <m>f_{\operatorname{AVG}(R)}</m>, is given by
         <md>
           <mrow>f_{\operatorname{AVG}(R)} \amp  = \lim_{m,n \to \infty} \frac{1}{mn} \sum_{j=1}^n \sum_{i=1}^m f(x_{ij}^*, y_{ij}^*)</mrow>
           <mrow>\amp  = \lim_{m,n \to \infty} \frac{1}{A(R)} \sum_{j=1}^n \sum_{i=1}^m f(x_{ij}^*, y_{ij}^*) \cdot \Delta A</mrow>
@@ -1187,14 +1076,12 @@
       </p>
       <p>
         As an additional note, if <m>f(x, y) \geq  0</m> on <m>R</m>, then we can interpret this average value of <m>f</m> on <m>R</m> as the height of the box with base <m>R</m> that has the same volume as the volume of the surface <m>z=f(x,y)</m> over <m>R</m>.
-      </p>      
+      </p>
     </paragraphs>
-
-     
-  <activity workspace="1.5in" xml:id="act-mult_ints-double_ints_rects-midpt_sum">
+    <activity workspace="1.5in" xml:id="act-mult_ints-double_ints_rects-midpt_sum">
       <introduction>
         <p>
-           Let <m>f(x,y) = x+2y</m> and let <m>R = [0,2] \times [1,3]</m>.
+          Let <m>f(x,y) = x+2y</m> and let <m>R = [0,2] \times [1,3]</m>.
         </p>
       </introduction>
       <task>
@@ -1205,23 +1092,27 @@
         </statement>
         <answer>
           <p>
-            The partition of <m>[0,2]</m> into 2 subintervals of equal length yields endpoints <m>0</m>,
-            <m>1</m> and <m>2</m>,
-            while the partition of the interval <m>[1,3]</m> into two subintervals of equal length produces endpoints <m>1</m>, <m>2</m>,
-            and <m>3</m>.
-            The partitions of the intervals divide the rectangle <m>R</m> into <m>4</m> subrectangles of area 1 as shown in the figure below.
+            The partition of <m>[0,2]</m> into 2 subintervals of equal length yields endpoints <m>0</m>, <m>1</m> and <m>2</m>, while the partition of the interval <m>[1,3]</m> into two subintervals of equal length produces endpoints <m>1</m>, <m>2</m>, and <m>3</m>. The partitions of the intervals divide the rectangle <m>R</m> into <m>4</m> subrectangles of area 1 as shown in the figure below.
           </p>
-          <image source="xygrid1.png" width="50%"><description><p>A two by two rectangular grid with division labeled <m>x_0,x_1,x_2</m> horizontally and <m>y_0,y_1,y_2</m> vertically.</p></description></image>
+          <image source="xygrid1.png" width="50%">
+            <description>
+              <p>
+                A two by two rectangular grid with division labeled <m>x_0,x_1,x_2</m> horizontally and <m>y_0,y_1,y_2</m> vertically.
+              </p>
+            </description>
+          </image>
         </answer>
         <solution>
           <p>
-            The partition of <m>[0,2]</m> into 2 subintervals of equal length yields endpoints <m>0</m>,
-            <m>1</m> and <m>2</m>,
-            while the partition of the interval <m>[1,3]</m> into two subintervals of equal length produces endpoints <m>1</m>, <m>2</m>,
-            and <m>3</m>.
-            The partitions of the intervals divide the rectangle <m>R</m> into <m>4</m> subrectangles of area 1 as shown in the figure below.
+            The partition of <m>[0,2]</m> into 2 subintervals of equal length yields endpoints <m>0</m>, <m>1</m> and <m>2</m>, while the partition of the interval <m>[1,3]</m> into two subintervals of equal length produces endpoints <m>1</m>, <m>2</m>, and <m>3</m>. The partitions of the intervals divide the rectangle <m>R</m> into <m>4</m> subrectangles of area 1 as shown in the figure below.
           </p>
-          <image source="xygrid1.png" width="50%"><description><p>A two by two rectangular grid with division labeled <m>x_0,x_1,x_2</m> horizontally and <m>y_0,y_1,y_2</m> vertically.</p></description></image>
+          <image source="xygrid1.png" width="50%">
+            <description>
+              <p>
+                A two by two rectangular grid with division labeled <m>x_0,x_1,x_2</m> horizontally and <m>y_0,y_1,y_2</m> vertically.
+              </p>
+            </description>
+          </image>
         </solution>
       </task>
       <task>
@@ -1234,13 +1125,25 @@
           <p>
             The point <m>(x_{11}^*, y_{11}^*)</m> is the midpoint of the rectangle <m>[0,1] \times [1,2]</m>, and so <m>(x_{11}^*, y_{11}^*) = (0.5, 1.5)</m>. Similarly, we have <m>(x_{21}^*, y_{21}^*) = (1.5, 1.5)</m>, <m>(x_{12}^*, y_{12}^*) = (0.5, 2.5)</m>, and <m>(x_{22}^*, y_{22}^*) = (1.5, 2.5)</m>. These points are shown in the figure below.
           </p>
-          <image source="xygrid2.png" width="50%"><description><p>A two by two rectangular grid with division labeled <m>x_0,x_1,x_2</m> horizontally and <m>y_0,y_1,y_2</m> vertically. The centers of the rectangles are labeled with points <m>(\frac{3}{2},\frac{3}{2})</m> and <m>(\frac{1}{2},\frac{3}{2})</m> on the left and points <m>(\frac{3}{2},\frac{5}{2})</m> and <m>(\frac{1}{2},\frac{5}{2})</m> on the right.</p></description></image>
+          <image source="xygrid2.png" width="50%">
+            <description>
+              <p>
+                A two by two rectangular grid with division labeled <m>x_0,x_1,x_2</m> horizontally and <m>y_0,y_1,y_2</m> vertically. The centers of the rectangles are labeled with points <m>(\frac{3}{2},\frac{3}{2})</m> and <m>(\frac{1}{2},\frac{3}{2})</m> on the left and points <m>(\frac{3}{2},\frac{5}{2})</m> and <m>(\frac{1}{2},\frac{5}{2})</m> on the right.
+              </p>
+            </description>
+          </image>
         </answer>
         <solution>
           <p>
             The point <m>(x_{11}^*, y_{11}^*)</m> is the midpoint of the rectangle <m>[0,1] \times [1,2]</m>, and so <m>(x_{11}^*, y_{11}^*) = (0.5, 1.5)</m>. Similarly, we have <m>(x_{21}^*, y_{21}^*) = (1.5, 1.5)</m>, <m>(x_{12}^*, y_{12}^*) = (0.5, 2.5)</m>, and <m>(x_{22}^*, y_{22}^*) = (1.5, 2.5)</m>. These points are shown in the figure below.
           </p>
-          <image source="xygrid2.png" width="50%"><description><p>A two by two rectangular grid with division labeled <m>x_0,x_1,x_2</m> horizontally and <m>y_0,y_1,y_2</m> vertically. The centers of the rectangles are labeled with points <m>(\frac{3}{2},\frac{3}{2})</m> and <m>(\frac{1}{2},\frac{3}{2})</m> on the left and points <m>(\frac{3}{2},\frac{5}{2})</m> and <m>(\frac{1}{2},\frac{5}{2})</m> on the right.</p></description></image>
+          <image source="xygrid2.png" width="50%">
+            <description>
+              <p>
+                A two by two rectangular grid with division labeled <m>x_0,x_1,x_2</m> horizontally and <m>y_0,y_1,y_2</m> vertically. The centers of the rectangles are labeled with points <m>(\frac{3}{2},\frac{3}{2})</m> and <m>(\frac{1}{2},\frac{3}{2})</m> on the left and points <m>(\frac{3}{2},\frac{5}{2})</m> and <m>(\frac{1}{2},\frac{5}{2})</m> on the right.
+              </p>
+            </description>
+          </image>
         </solution>
       </task>
       <task>
@@ -1269,7 +1172,7 @@
             </md>
           </p>
         </solution>
-      </task>      
+      </task>
       <task>
         <statement>
           <p>
@@ -1278,7 +1181,7 @@
         </statement>
         <answer>
           <p>
-            Since <m>f(x,y) \geq 0</m> on <m>R</m>, the sum in part (b) approximates the volume of the solid bounded above by the graph of <m>f</m> and below by the rectangle <m>R</m>. In addition, the sum also approximates the average value of <m>f</m> on <m>R</m> times the area of <m>R</m>. 
+            Since <m>f(x,y) \geq 0</m> on <m>R</m>, the sum in part (b) approximates the volume of the solid bounded above by the graph of <m>f</m> and below by the rectangle <m>R</m>. In addition, the sum also approximates the average value of <m>f</m> on <m>R</m> times the area of <m>R</m>.
           </p>
         </answer>
         <solution>
@@ -1286,12 +1189,11 @@
             Since <m>f(x,y) \geq 0</m> on <m>R</m>, the sum in part (b) approximates the volume of the solid bounded above by the graph of <m>f</m> and below by the rectangle <m>R</m>. In addition, the sum also approximates the average value of <m>f</m> on <m>R</m> times the area of <m>R</m>.
           </p>
         </solution>
-      </task>      
+      </task>
     </activity>
- 
-</subsection>
-<subsection>
-  <title>Properties of Double Integrals</title>
+  </subsection>
+  <subsection>
+    <title>Properties of Double Integrals</title>
     <p>
       We conclude this section with a list of properties of double integrals. Since similar properties are satisfied by single-variable integrals and the arguments for double integrals are essentially the same, we omit their justification.
     </p>
@@ -1322,69 +1224,67 @@
   <outcomes>
     <ul>
       <li>
-      <p>
-        Let <m>f</m> be a continuous function on a rectangle <m>R = \{(x,y) : a \leq x \leq b, c \leq y \leq d\}</m>. The double Riemann sum for <m>f</m> over <m>R</m> is created as follows.
-        <ol>
-          <li>
-            <p>
-              Partition the interval <m>[a, b]</m> into <m>m</m> subintervals of equal length <m>\Delta x = \frac{b-a}{m}</m>. Let <m>x_0</m>, <m>x_1</m>, <m>\ldots</m>, <m>x_m</m> be the endpoints of these subintervals, where <m>a = x_0\lt x_1\lt x_2 \lt  \cdots \lt  x_m = b</m>.
-            </p>
-          </li>
-          <li>
-            <p>
-              Partition the interval <m>[c, d]</m> into <m>n</m> subintervals of equal length <m>\Delta y = \frac{d-c}{n}</m>. Let <m>y_0</m>, <m>y_1</m>, <m>\ldots</m>, <m>y_n</m> be the endpoints of these subintervals, where <m>c = y_0\lt y_1\lt y_2 \lt  \cdots \lt  y_n = d</m>.
-            </p>
-          </li>
-          <li>
-            <p>
-              These two partitions create a partition of the rectangle <m>R</m> into <m>mn</m> subrectangles <m>R_{ij}</m> with opposite vertices <m>(x_{i-1},y_{j-1})</m> and <m>(x_i, y_j)</m> for <m>i</m> between <m>1</m> and <m>m</m> and <m>j</m> between <m>1</m> and <m>n</m>. These rectangles all have equal area <m>\Delta A = \Delta x \cdot \Delta y</m>.
-            </p>
-          </li>
-          <li>
-            <p>
-              Choose a point <m>(x_{ij}^*, y_{ij}^*)</m> in each rectangle <m>R_{ij}</m>. 
-            </p>
-          </li>
-        </ol>
-        Then a double Riemann sum for <m>f</m> over <m>R</m> is given by
-        <md>
-          \sum_{j=1}^n \sum_{i=1}^m f(x_{ij}^*, y_{ij}^*) \cdot \Delta A.
-        </md>
-      </p>
-    </li>
-    <li>
-      <p>
-        With terms defined as in the Double Riemann Sum, the double integral of <m>f</m> over <m>R</m> is
-        <md>
-          \iint_R f(x,y) \, dA = \lim_{m,n \to \infty} \sum_{j=1}^n \sum_{i=1}^m f(x_{ij}^*, y_{ij}^*) \cdot \Delta A.
-        </md>
-      </p>
-    </li>
-    <li>
-      <p>
-        Interpretations of the double integral <m>\iint_R f(x,y) \, dA</m> are:
-        <ul>
-          <li>
-            <p>
-              The volume of the solids the graph of <m>f</m> bounds above the <m>xy</m>-plane over the rectangle <m>R</m> minus the volume of the solids the graph of <m>f</m> bounds below the <m>xy</m>-plane under the rectangle <m>R</m>.
-            </p>
-          </li>
-          <li>
-            <p>
-              If <m>f(x,y)</m> is the density of a substance over some area <m>R</m>, then the double integral of <m>f</m> over <m>R</m> will measure the total amount of the substance in <m>R</m>. 
-            </p>
-          </li>
-          <li>
-            <p>
-              Dividing the double integral of <m>f</m> over <m>R</m> by the area of <m>R</m> gives us the average value of the function <m>f</m> on <m>R</m>. If <m>f(x, y) \geq  0</m> on <m>R</m>, we can interpret this average value of <m>f</m> on <m>R</m> as the height of the box with base <m>R</m> that has the same volume as the volume of the surface defined by <m>f</m> over <m>R</m>.
-            </p>
-          </li>
-          
-        </ul>
-      </p>
-    </li>
+        <p>
+          Let <m>f</m> be a continuous function on a rectangle <m>R = \{(x,y) : a \leq x \leq b, c \leq y \leq d\}</m>. The double Riemann sum for <m>f</m> over <m>R</m> is created as follows.
+          <ol>
+            <li>
+              <p>
+                Partition the interval <m>[a, b]</m> into <m>m</m> subintervals of equal length <m>\Delta x = \frac{b-a}{m}</m>. Let <m>x_0</m>, <m>x_1</m>, <m>\ldots</m>, <m>x_m</m> be the endpoints of these subintervals, where <m>a = x_0\lt x_1\lt x_2 \lt  \cdots \lt  x_m = b</m>.
+              </p>
+            </li>
+            <li>
+              <p>
+                Partition the interval <m>[c, d]</m> into <m>n</m> subintervals of equal length <m>\Delta y = \frac{d-c}{n}</m>. Let <m>y_0</m>, <m>y_1</m>, <m>\ldots</m>, <m>y_n</m> be the endpoints of these subintervals, where <m>c = y_0\lt y_1\lt y_2 \lt  \cdots \lt  y_n = d</m>.
+              </p>
+            </li>
+            <li>
+              <p>
+                These two partitions create a partition of the rectangle <m>R</m> into <m>mn</m> subrectangles <m>R_{ij}</m> with opposite vertices <m>(x_{i-1},y_{j-1})</m> and <m>(x_i, y_j)</m> for <m>i</m> between <m>1</m> and <m>m</m> and <m>j</m> between <m>1</m> and <m>n</m>. These rectangles all have equal area <m>\Delta A = \Delta x \cdot \Delta y</m>.
+              </p>
+            </li>
+            <li>
+              <p>
+                Choose a point <m>(x_{ij}^*, y_{ij}^*)</m> in each rectangle <m>R_{ij}</m>.
+              </p>
+            </li>
+          </ol>
+          Then a double Riemann sum for <m>f</m> over <m>R</m> is given by
+          <md>
+            \sum_{j=1}^n \sum_{i=1}^m f(x_{ij}^*, y_{ij}^*) \cdot \Delta A.
+          </md>
+        </p>
+      </li>
+      <li>
+        <p>
+          With terms defined as in the Double Riemann Sum, the double integral of <m>f</m> over <m>R</m> is
+          <md>
+            \iint_R f(x,y) \, dA = \lim_{m,n \to \infty} \sum_{j=1}^n \sum_{i=1}^m f(x_{ij}^*, y_{ij}^*) \cdot \Delta A.
+          </md>
+        </p>
+      </li>
+      <li>
+        <p>
+          Interpretations of the double integral <m>\iint_R f(x,y) \, dA</m> are:
+          <ul>
+            <li>
+              <p>
+                The volume of the solids the graph of <m>f</m> bounds above the <m>xy</m>-plane over the rectangle <m>R</m> minus the volume of the solids the graph of <m>f</m> bounds below the <m>xy</m>-plane under the rectangle <m>R</m>.
+              </p>
+            </li>
+            <li>
+              <p>
+                If <m>f(x,y)</m> is the density of a substance over some area <m>R</m>, then the double integral of <m>f</m> over <m>R</m> will measure the total amount of the substance in <m>R</m>.
+              </p>
+            </li>
+            <li>
+              <p>
+                Dividing the double integral of <m>f</m> over <m>R</m> by the area of <m>R</m> gives us the average value of the function <m>f</m> on <m>R</m>. If <m>f(x, y) \geq  0</m> on <m>R</m>, we can interpret this average value of <m>f</m> on <m>R</m> as the height of the box with base <m>R</m> that has the same volume as the volume of the surface defined by <m>f</m> over <m>R</m>.
+              </p>
+            </li>
+          </ul>
+        </p>
+      </li>
     </ul>
   </outcomes>
   <xi:include href="exercises/ez-S_multi_ints_double_ints_rect.ptx"/>
-    
 </section>

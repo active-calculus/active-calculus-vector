@@ -14,58 +14,56 @@
 <!-- **********************************************************************-->
 <section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="S-Precalc-CrossProduct">
   <title>The Cross Product</title>
-
-    <objectives>
-        <ul>
-          <li>
-            <p>
-              How and when is the cross product of two vectors defined?
-            </p>
-          </li>
-
-          <li>
-            <p>
-              What is the relationship between the direction of the cross product of two vectors to the direction of those vectors?
-            </p>
-          </li>
-          <li>
-            <p>
-              What does the magnitude of the cross product represent?
-            </p>
-          </li>
-        </ul>
-    </objectives>
+  <objectives>
+    <ul>
+      <li>
+        <p>
+          How and when is the cross product of two vectors defined?
+        </p>
+      </li>
+      <li>
+        <p>
+          What is the relationship between the direction of the cross product of two vectors to the direction of those vectors?
+        </p>
+      </li>
+      <li>
+        <p>
+          What does the magnitude of the cross product represent?
+        </p>
+      </li>
+    </ul>
+  </objectives>
   <introduction component="instructor">
     <assemblage>
       <title>Notes to the Instructor and Dependencies</title>
-    <p>
-      This section only expects students to have familiarity with the notation and operations of vectors from <xref ref="S-Precalc-Vectors"/> and only when working with the triple product do we use the dot product in this section. As stated earlier, we suggest at least a week on the combined topics in <xref ref="S-Precalc-Vectors"/>, <xref ref="S-Precalc-DotProduct"/>, and <xref ref="S-Precalc-CrossProduct"/>. 
-    </p> 
-    <p>  
-      This section emphasizes the cross product as a tool for finding a third vector orthogonal to the two input vectors that will create a right handed coordinate system. We introduce the ideas of determinants of two by two and three by three matrices without motivation or context (other than as a useful computational tool). 
-    </p>
-    <p>
-      In our discussion of applications, the idea of area for the associated parallelogram is described and used. This idea will be used several times in <xref ref="C_Vector"/> when we are approximating surface area for curved surfaces and setting up surface integrals.
-    </p>
-    <p>
-      We encourage all users to look at <xref ref="vecnotation"/> to see an activity that encourages students to think about the types of objects being used in the many vector operations. This is a key meta skill for student to improve on before courses like linear algebra and differential equations which can be notationally difficult for students. 
-    </p>
+      <p>
+        This section only expects students to have familiarity with the notation and operations of vectors from <xref ref="S-Precalc-Vectors"/> and only when working with the triple product do we use the dot product in this section. As stated earlier, we suggest at least a week on the combined topics in <xref ref="S-Precalc-Vectors"/>, <xref ref="S-Precalc-DotProduct"/>, and <xref ref="S-Precalc-CrossProduct"/>.
+      </p>
+      <p>
+        This section emphasizes the cross product as a tool for finding a third vector orthogonal to the two input vectors that will create a right handed coordinate system. We introduce the ideas of determinants of two by two and three by three matrices without motivation or context (other than as a useful computational tool).
+      </p>
+      <p>
+        In our discussion of applications, the idea of area for the associated parallelogram is described and used. This idea will be used several times in <xref ref="C_Vector"/> when we are approximating surface area for curved surfaces and setting up surface integrals.
+      </p>
+      <p>
+        We encourage all users to look at <xref ref="vecnotation"/> to see an activity that encourages students to think about the types of objects being used in the many vector operations. This is a key meta skill for student to improve on before courses like linear algebra and differential equations which can be notationally difficult for students.
+      </p>
     </assemblage>
-</introduction>
+  </introduction>
   <subsection>
-  <title>Introduction</title>
+    <title>Introduction</title>
     <p>
       The last two sections have introduced some basic algebraic operations and useful geometric interpretations for vector addition, scalar multiplication, and the dot product. In this section, we will define and explore the <term>cross product</term>, another algebraic operation which measures useful geometric information related to pairs of vectors in <m>\R^3</m>.
     </p>
-    
     <p>
-      Remember that we use a right-handed coordinate system, as described in <xref ref="S-Precalc-3Dcoord"/>. In particular, recall that the vectors <m>\vi</m>, <m>\vj</m>, and <m>\vk</m> are oriented as shown below in <xref ref="F_9_4_basis"/>. We would like to think of a right-handed coordinate system in terms of vectors that are not just <m>\vi</m>, <m>\vj</m>, and <m>\vk</m>. 
+      Remember that we use a right-handed coordinate system, as described in <xref ref="S-Precalc-3Dcoord"/>. In particular, recall that the vectors <m>\vi</m>, <m>\vj</m>, and <m>\vk</m> are oriented as shown below in <xref ref="F_9_4_basis"/>. We would like to think of a right-handed coordinate system in terms of vectors that are not just <m>\vi</m>, <m>\vj</m>, and <m>\vk</m>.
     </p>
     <figure xml:id="F_9_4_basis">
       <caption>Basis vectors <m>\vi</m>, <m>\vj</m>, and <m>\vk</m>.</caption>
       <image width="50%">
         <description>
-          <p>Three mutually-perpendicular vectors labeled <m>\vi</m>, <m>\vj</m>, and <m>\vk</m>. The vector <m>\vj</m> points to the right while <m>\vk</m> points up and <m>\vi</m> comes out of the screen.
+          <p>
+            Three mutually-perpendicular vectors labeled <m>\vi</m>, <m>\vj</m>, and <m>\vk</m>. The vector <m>\vj</m> points to the right while <m>\vk</m> points up and <m>\vi</m> comes out of the screen.
           </p>
         </description>
         <sageplot>
@@ -75,13 +73,17 @@
         </sageplot>
       </image>
     </figure>
-    <p>  
+    <p>
       We will call an ordered list of vectors <m>\{\vu, \vecv, \vw\}</m> a <term>right-handed coordinate system</term> (or right-handed orientation) provided that putting the fingers of your right hand in the direction of <m>\vu</m> and curling your fingers in the direction of <m>\vecv</m> results in the thumb of your right hand pointing in the direction of <m>\vw</m>. Remember that to get this orientation correct, you may need to rotate your right hand to get your fingers to curl in the correct direction, which will then give you the proper direction for the third vector <m>\vw</m>.
     </p>
     <figure xml:id="RHRule">
       <caption>A right-handed orientation of vectors <m>\{\vu,\vecv,\vw\}</m></caption>
       <image width="40%" source="RHRule.png">
-        <description><p>A depiction of a person's right hand with thumb, index finger, and middle finger extended. The thumb points up and is labeled <m>\vw</m>. The index finger points to the left and is labeled <m>\vu</m>. The middle finger points toward the viewer and is labeled <m>\vecv</m>. Adapted from https://en.m.wikipedia.org/wiki/File:Right_hand_rule_cross_product.svg with credit to user KdYpUvMgT. </p> </description>
+        <description>
+          <p>
+            A depiction of a person's right hand with thumb, index finger, and middle finger extended. The thumb points up and is labeled <m>\vw</m>. The index finger points to the left and is labeled <m>\vu</m>. The middle finger points toward the viewer and is labeled <m>\vecv</m>. Adapted from https://en.m.wikipedia.org/wiki/File:Right_hand_rule_cross_product.svg with credit to user KdYpUvMgT.
+          </p>
+        </description>
       </image>
     </figure>
     <p>
@@ -96,29 +98,28 @@
         In other sources, you may see the dot product referred to as the scalar product of vectors and the cross product referred to as the vector product. These terms comes from the result of the dot product being a scalar and the result of the cross product being a vector.
       </p>
     </aside>
-     
-  <exploration workspace="1.0in" xml:id="PA-crossprod">
+    <exploration workspace="1.0in" xml:id="PA-crossprod">
       <task xml:id="PA-crossprod-complete">
         <statement>
           <p>
             Our first task is to understand what it means to complete a right-handed coordinate system. For each of the cases below, you need to give a vector that fills in the blank to create a right-handed coordinate system. For example, the answer that would complete <m>\{\vi, \vj, ???\}</m> would be <m>\vk</m>. You should be careful to when you have vectors that are in the opposite directions of <m>\vi</m> or <m>\vj</m> or <m>\vk</m>.
-          <ol marker="(i)">
-            <li> <m>\{\vj,\vi, ???\}</m> </li>
-            <li> <m>\{-\vi,\vj, ???\}</m> </li>
-            <li> <m>\{\vk,\vi, ???\}</m> </li>
-            <li> <m>\{-\vi,-\vj, ???\}</m> </li>
-            <li> <m>\{\vk,\vj, ???\}</m> </li>
-          </ol>
-        </p>
+            <ol marker="(i)">
+              <li><m>\{\vj,\vi, ???\}</m></li>
+              <li><m>\{-\vi,\vj, ???\}</m></li>
+              <li><m>\{\vk,\vi, ???\}</m></li>
+              <li><m>\{-\vi,-\vj, ???\}</m></li>
+              <li><m>\{\vk,\vj, ???\}</m></li>
+            </ol>
+          </p>
         </statement>
         <solution>
           <p>
             <ol marker="(i)">
-              <li> <m>\{\vj,\vi, -\vk \}</m> </li>
-              <li> <m>\{-\vi,\vj, -\vk \}</m> </li>
-              <li> <m>\{\vk,\vi, \vj \}</m> </li>
-              <li> <m>\{-\vi,-\vj, \vk \}</m> </li>
-              <li> <m>\{\vk,\vj, -\vi \}</m> </li>
+              <li><m>\{\vj,\vi, -\vk \}</m></li>
+              <li><m>\{-\vi,\vj, -\vk \}</m></li>
+              <li><m>\{\vk,\vi, \vj \}</m></li>
+              <li><m>\{-\vi,-\vj, \vk \}</m></li>
+              <li><m>\{\vk,\vj, -\vi \}</m></li>
             </ol>
           </p>
         </solution>
@@ -140,19 +141,19 @@
           <p>
             As we said above, we would like the cross product to distribute over vector sums (<m>(\vecv+\vu) \times \vw = (\vecv \times \vw) + (\vu \times \vw)</m>). Complete each of the following right-handed coordinate systems geometrically. Focus on the direction of the vector needed to complete the right-handed coordinate system and do not worry about the length of the vector you choose.
             <ol marker="(i)">
-              <li><m>\{\vi,\vk, ???\}</m> </li>
-              <li><m>\{\vj,\vk, ???\}</m> </li>
-              <li><m>\{\vi+\vj,\vk, ???\}</m> </li>
+              <li><m>\{\vi,\vk, ???\}</m></li>
+              <li><m>\{\vj,\vk, ???\}</m></li>
+              <li><m>\{\vi+\vj,\vk, ???\}</m></li>
             </ol>
-            Be sure to note how your thumb is oriented in the last case and verify that the sum of the first two results gives you the last case. 
+            Be sure to note how your thumb is oriented in the last case and verify that the sum of the first two results gives you the last case.
           </p>
         </statement>
         <solution>
           <p>
             <ol marker="(i)">
-              <li><m>\{\vi,\vk, -\vj \}</m> </li>
-              <li><m>\{\vj,\vk, \vi \}</m> </li>
-              <li><m>\{\vi+\vj,\vk, \vi-\vj \}</m> </li>
+              <li><m>\{\vi,\vk, -\vj \}</m></li>
+              <li><m>\{\vj,\vk, \vi \}</m></li>
+              <li><m>\{\vi+\vj,\vk, \vi-\vj \}</m></li>
             </ol>
           </p>
         </solution>
@@ -164,7 +165,7 @@
             <ol marker="(i)">
               <li>What direction should the third vector in the right-handed coordinate system <m>\{2\vi,3\vj, ???\}</m> be?</li>
               <li>What direction should the third vector in the right-handed coordinate system <m>\{2\vk,\vj, ???\}</m> be?</li>
-              <li>Note that <m>3\vk=\vk+\vk+\vk</m>, so <m>(3\vk) \times \vj = (\vk \times \vj) + (\vk \times \vj) + (\vk \times \vj)</m>. What do you think the vector <m>(3\vk) \times \vj</m> will be? </li>
+              <li>Note that <m>3\vk=\vk+\vk+\vk</m>, so <m>(3\vk) \times \vj = (\vk \times \vj) + (\vk \times \vj) + (\vk \times \vj)</m>. What do you think the vector <m>(3\vk) \times \vj</m> will be?</li>
               <li>What do you think the result of <m>(4\vi)\times (-6\vj)</m> will be?</li>
             </ol>
           </p>
@@ -172,29 +173,27 @@
         <solution>
           <p>
             <ol marker="(i)">
-              <li> <m>\vk</m> direction </li>
-              <li> <m>-\vi</m> direction </li>
+              <li><m>\vk</m> direction</li>
+              <li><m>-\vi</m> direction</li>
               <li><m>(3\vk) \times \vj = -3\vi </m></li>
-              <li><m>-24 \vk </m> </li>
+              <li><m>-24 \vk </m></li>
             </ol>
           </p>
         </solution>
       </task>
     </exploration>
- 
   </subsection>
-  <subsection> 
+  <subsection>
     <title>Computing the cross product</title>
     <p>
       As we have seen in <xref ref="PA-crossprod">Preview Activity</xref>, the cross product <m>\vu\times\vecv</m> will be defined for two vectors <m>\vu</m> and <m>\vecv</m> in <m>\R^3</m> and produces another vector in <m>\R^3</m>. Using the right-hand rule, we saw that
-      <md> 
+      <md>
         <mrow>
           \vi\times\vj \amp = \vk \amp \vi\times\vk \amp= -\vj \amp \vj\times\vk \amp= \vi
         </mrow>
         <mrow>\vj\times\vi \amp = -\vk \amp \vk\times\vi \amp= \vj \amp \vk\times\vj \amp= -\vi</mrow>
-      </md> 
+      </md>
     </p>
-  
     <p>
       We also want the cross product to distribute over linear combinations so that <m>(k \vecv+\vu) \times \vw = k(\vecv \times \vw) + (\vu \times \vw)</m>. Using the ideas directly above, we can compute the cross product in terms of the components of general vectors. Applying these ideas of right-handed coordinate systems and the cross product working with linear combinations of vectors gives us the following:
       <md>
@@ -216,15 +215,13 @@
     <definition>
       <statement>
         <p>
-          The <term>cross product</term><idx><h>cross product</h></idx> <m>\vu \times \vecv</m> of vectors <m>\vu = u_1\vi + u_2\vj + u_3\vk</m> and <m>\vecv = v_1\vi + v_2\vj + v_3\vk</m> in <m>\R^3</m> is the vector 
+          The <term>cross product</term><idx><h>cross product</h></idx> <m>\vu \times \vecv</m> of vectors <m>\vu = u_1\vi + u_2\vj + u_3\vk</m> and <m>\vecv = v_1\vi + v_2\vj + v_3\vk</m> in <m>\R^3</m> is the vector
           <md number="yes" xml:id="E_9_4_cross_def">
             \vu\times\vecv = (u_2v_3-u_3v_2)\vi - (u_1v_3-u_3v_1)\vj + (u_1v_2-u_2v_1)\vk.
           </md>
         </p>
       </statement>
     </definition>
-    
-
     <p>
       As presented, the expression in <xref ref="E_9_4_cross_def"/> is complicated, and the variety of subscripts and minus signs may appear difficult to remember. However, we can rewrite this definition using determinants, which allows important structure to emerge. The determinant of a <m>2\times2</m> matrix is
       <md>
@@ -237,7 +234,6 @@
         =ad - bc.
       </md>
     </p>
-
     <p>
       It follows that we can thus rewrite Equation <xref ref="E_9_4_cross_def"/> in the form
       <md>
@@ -264,10 +260,9 @@
         \right| \vk.
       </md>
     </p>
-
     <p>
-      For those familiar with the determinant of a <m>3\times3</m> matrix, we write the mnemonic as 
-     <md>
+      For those familiar with the determinant of a <m>3\times3</m> matrix, we write the mnemonic as
+      <md>
         \vu\times\vecv = 
         \left|
           \begin{array}{ccc}
@@ -278,11 +273,11 @@
         \right|.
       </md>
     </p>
-  <example>
-    <p>
-      We will use the definition of cross product to check some of our work from <xref ref="PA-crossprod"/>. First, we want to check a calculation like <m>\vk \times \vi</m> from part (<xref ref="PA-crossprod-complete" text="local"/>). We will write both <m>\vk</m> and <m>\vi</m> in their component forms of <m>\langle 0,0,1\rangle</m> and <m>\langle 1,0,0\rangle</m>. So <m>\vk \times \vi</m> will be computed as 
-      <md>
-        <mrow> \langle 0,0,1\rangle \times \langle 1,0,0\rangle\amp=  
+    <example>
+      <p>
+        We will use the definition of cross product to check some of our work from <xref ref="PA-crossprod"/>. First, we want to check a calculation like <m>\vk \times \vi</m> from part (<xref ref="PA-crossprod-complete" text="local"/>). We will write both <m>\vk</m> and <m>\vi</m> in their component forms of <m>\langle 0,0,1\rangle</m> and <m>\langle 1,0,0\rangle</m>. So <m>\vk \times \vi</m> will be computed as
+        <md>
+          <mrow> \langle 0,0,1\rangle \times \langle 1,0,0\rangle\amp=  
           \left|
           \begin{array}{cc}
             0 \amp  1 \\
@@ -304,15 +299,15 @@
         \end{array} 
         \right| \vk
         </mrow>
-        <mrow> \amp=0 \vi - (-1)\vj +0 \vk </mrow>
-        <mrow> \amp=\langle 0,1,0 \rangle  </mrow>
-      </md>
-      which matches our answer of <m>\vj</m> from the Preview Activity.
-    </p>
-    <p>
-      Next we want to check our work from part (<xref ref="PA-crossprod-sum" text="local"/>) when we found <m>(\vi+\vj)\times \vk</m> geometrically.
-      <md>
-        <mrow> \langle 1,1,0 \rangle \times \langle 0,0,1 \rangle\amp=  
+          <mrow> \amp=0 \vi - (-1)\vj +0 \vk </mrow>
+          <mrow> \amp=\langle 0,1,0 \rangle  </mrow>
+        </md>
+        which matches our answer of <m>\vj</m> from the Preview Activity.
+      </p>
+      <p>
+        Next we want to check our work from part (<xref ref="PA-crossprod-sum" text="local"/>) when we found <m>(\vi+\vj)\times \vk</m> geometrically.
+        <md>
+          <mrow> \langle 1,1,0 \rangle \times \langle 0,0,1 \rangle\amp=  
           \left|
           \begin{array}{cc}
             1 \amp  0 \\
@@ -334,15 +329,15 @@
         \end{array} 
         \right| \vk
         </mrow>
-        <mrow> \amp=1 \vi - (1)\vj +0 \vk </mrow>
-        <mrow> \amp=\langle 1,-1,0 \rangle</mrow>
-      </md>
-      which matches our answer of <m>\vi-\vj</m> from part (<xref ref="PA-crossprod-sum" text="local"/>) of the Preview Activity.
-    </p>
-    <p>
-      For our last part of this example we will verify our calculation of <m>(4\vi)\times (-6\vj)</m> from part (<xref ref="PA-crosslength" text="local"/>) of the Preview Activity. 
-      <md>
-        <mrow> \langle 4,0,0 \rangle \times \langle 0,-6,0 \rangle\amp=  
+          <mrow> \amp=1 \vi - (1)\vj +0 \vk </mrow>
+          <mrow> \amp=\langle 1,-1,0 \rangle</mrow>
+        </md>
+        which matches our answer of <m>\vi-\vj</m> from part (<xref ref="PA-crossprod-sum" text="local"/>) of the Preview Activity.
+      </p>
+      <p>
+        For our last part of this example we will verify our calculation of <m>(4\vi)\times (-6\vj)</m> from part (<xref ref="PA-crosslength" text="local"/>) of the Preview Activity.
+        <md>
+          <mrow> \langle 4,0,0 \rangle \times \langle 0,-6,0 \rangle\amp=  
           \left|
           \begin{array}{cc}
             0 \amp  0 \\
@@ -364,19 +359,16 @@
         \end{array} 
         \right| \vk
         </mrow>
-        <mrow> \amp=0 \vi - 0\vj +(-24) \vk </mrow>
-        <mrow> \amp=\langle 0,0,-24 \rangle</mrow>
-      </md>
-      Which should match our work of <m>-24 \vk</m> from the last part of the Preview Activity.
+          <mrow> \amp=0 \vi - 0\vj +(-24) \vk </mrow>
+          <mrow> \amp=\langle 0,0,-24 \rangle</mrow>
+        </md>
+        Which should match our work of <m>-24 \vk</m> from the last part of the Preview Activity.
+      </p>
+    </example>
+    <p>
+      The next activity gives you an opportunity to practice computing cross products and to start investigating its algebraic properties.
     </p>
-  </example>
-     
-  <p>
-    The next activity gives you an opportunity to practice computing cross products and to start investigating its algebraic properties.
-  </p>
-
-     
-  <activity workspace="1.5in" xml:id="A_9_4_5">
+    <activity workspace="1.5in" xml:id="A_9_4_5">
       <introduction>
         <p>
           Suppose <m>\vu = \langle 0, 1, 3\rangle</m> and <m>\vecv = \langle 2, -1, 0\rangle</m>. Use equation <xref ref="E_9_4_cross_def"/> for the following.
@@ -398,8 +390,8 @@
             <m>\vu \times \vecv = \langle 0, 1, 3\rangle \times \langle 2, -1, 0\rangle</m>.
           </p>
           <p>
-            <m>((1)(0) - (3)(-1))\vi - ((0)(0) - (3)(2))\vj + ((0)(-1) - (2)(1))\vk = 3\vi + 6\vj - 2\vk </m>.  
-          </p>        
+            <m>((1)(0) - (3)(-1))\vi - ((0)(0) - (3)(2))\vj + ((0)(-1) - (2)(1))\vk = 3\vi + 6\vj - 2\vk </m>.
+          </p>
         </solution>
       </task>
       <task>
@@ -410,7 +402,7 @@
         </statement>
         <answer>
           <p>
-            <m>\vu\cdot(\vu\times\vecv) = 0</m>, <m>\vecv\cdot(\vu\times\vecv) = 0</m>. 
+            <m>\vu\cdot(\vu\times\vecv) = 0</m>, <m>\vecv\cdot(\vu\times\vecv) = 0</m>.
           </p>
         </answer>
         <solution>
@@ -435,14 +427,14 @@
             <m>\vecv \times \vi = \langle 2, -1, 0\rangle \times \langle 1, 0, 0\rangle</m>.
           </p>
           <p>
-            <m>((-1)(0) - (0)(0))\vi - ((2)(0) - (1)(0))\vj + ((2)(0) - (1)(-1))\vk = 0\vi + 0\vj + \vk = \vk</m>.  
+            <m>((-1)(0) - (0)(0))\vi - ((2)(0) - (1)(0))\vj + ((2)(0) - (1)(-1))\vk = 0\vi + 0\vj + \vk = \vk</m>.
           </p>
         </solution>
       </task>
       <task xml:id="crossassoc">
         <statement>
           <p>
-            Recall that multiplication of real numbers is <em>associative</em>. For example, <m>(2\cdot 5)\cdot 3 = 2\cdot(5\cdot 3)</m>. Is it true that the cross product of vectors is associative?  For instance, is it true that <m>(\vu\times\vecv)\times\vi = \vu\times(\vecv\times\vi)</m>?
+            Recall that multiplication of real numbers is <em>associative</em>. For example, <m>(2\cdot 5)\cdot 3 = 2\cdot(5\cdot 3)</m>. Is it true that the cross product of vectors is associative? For instance, is it true that <m>(\vu\times\vecv)\times\vi = \vu\times(\vecv\times\vi)</m>?
           </p>
         </statement>
         <answer>
@@ -488,54 +480,50 @@
           <p>
             <m>\vu \times \vu = \langle 0, 1, 3\rangle \times \langle 0, 1, 3\rangle</m>.
           </p>
-
           <p>
-            <m>= ((1)(3) - (1)(3))\vi - ((0)(3) - (0)(3))\vj + ((0)(1) - (1)(0))\vk = 0\vi + 0\vj + 0\vk = \vzero</m>. 
+            <m>= ((1)(3) - (1)(3))\vi - ((0)(3) - (0)(3))\vj + ((0)(1) - (1)(0))\vk = 0\vi + 0\vj + 0\vk = \vzero</m>.
           </p>
         </solution>
-      </task>   
+      </task>
     </activity>
- 
-
     <p>
       The cross product satisfies the following properties, some of which were illustrated in <xref ref="PA-crossprod">Preview Activity</xref> or may be verified from the definition <xref ref="E_9_4_cross_def"/>.
     </p>
-
     <assemblage xml:id="Cross-product-properties">
       <title>Properties of the cross product</title>
-    <p>
-      Let <m>\vu</m>, <m>\vecv</m>, and <m>\vw</m> be vectors in <m>\R^3</m>, and let <m>c</m> be a scalar. Then
-      <ol>
-        <li>
-          <p>
-            <m>\vu \times \vecv = -(\vecv \times \vu)</m>
-          </p>
-        </li>
-        <li>
-          <p>
-            <m>(\vu +\vecv)\times \vw = (\vu \times \vw) + (\vecv \times \vw)</m>
-          </p>
-        </li>
-        <li>
-          <p>
-            <m>(c\vu)\times \vw = c(\vu \times \vw) = \vu \times (c\vw)</m>
-          </p>
-        </li>
-        <li>
-          <p>
-            <m>\vu\times\vecv = \vzero</m> if <m>\vu</m> and <m>\vecv</m> are parallel.
-          </p>
-        </li>
-        <li>
-          <p>
-            The cross product is not associative;  that is, in general
-            <md>
-              (\vu\times\vecv)\times\vw \neq \vu\times(\vecv\times\vw).
-            </md>
-          </p>
-        </li>
-      </ol>
-    </p>
+      <p>
+        Let <m>\vu</m>, <m>\vecv</m>, and <m>\vw</m> be vectors in <m>\R^3</m>, and let <m>c</m> be a scalar. Then
+        <ol>
+          <li>
+            <p>
+              <m>\vu \times \vecv = -(\vecv \times \vu)</m>
+            </p>
+          </li>
+          <li>
+            <p>
+              <m>(\vu +\vecv)\times \vw = (\vu \times \vw) + (\vecv \times \vw)</m>
+            </p>
+          </li>
+          <li>
+            <p>
+              <m>(c\vu)\times \vw = c(\vu \times \vw) = \vu \times (c\vw)</m>
+            </p>
+          </li>
+          <li>
+            <p>
+              <m>\vu\times\vecv = \vzero</m> if <m>\vu</m> and <m>\vecv</m> are parallel.
+            </p>
+          </li>
+          <li>
+            <p>
+              The cross product is not associative; that is, in general
+              <md>
+                (\vu\times\vecv)\times\vw \neq \vu\times(\vecv\times\vw).
+              </md>
+            </p>
+          </li>
+        </ol>
+      </p>
     </assemblage>
     <p>
       While some of these properties may not seem natural, we need to look at these from the perspective of what we desired the cross product to measure. 1) The result of the cross product should complete a right handed coordinate system and 2) the cross product should work well with linear combinations by distributing across vector addition and scalar multiplication. The first property above is a consequence of the cross product being the vector needed to complete the associated right-handed coordinate system. If you switch the order of the first two vectors in our right-handed coordinate system, then the third vector must switch direction in order for the orientation to follow the right hand rule. The second and third properties are what we meant for the cross product to work well with linear combinations and can be verified algebraically from <xref ref="E_9_4_cross_def"/>, and the fifth should make sense after thinking about <xref ref="crossassoc" text="phrase-global"/>.
@@ -564,12 +552,10 @@
           </md>
         </p>
         <p>
-          To summarize, we have <m>\vu\cdot(\vu\times\vecv) = 0</m>, which implies that <m>\vu</m> is orthogonal to <m>\vu\times\vecv</m>. A similar algebraic argument will show that <m>\vecv</m> is orthogonal to <m>\vu\times\vecv</m>, and thus the output of <m>\vu\times\vecv</m> is a vector that is perpendicular to both input vectors, <m>\vu</m> and <m>\vecv</m>. Because the cross product works well with linear combinations, <m>\vu\times\vecv</m> is perpendicular to any linear combination of <m>\vu</m> and <m>\vecv</m> (to be shown in <xref ref="verifycrossortho" text="local"/>).  
+          To summarize, we have <m>\vu\cdot(\vu\times\vecv) = 0</m>, which implies that <m>\vu</m> is orthogonal to <m>\vu\times\vecv</m>. A similar algebraic argument will show that <m>\vecv</m> is orthogonal to <m>\vu\times\vecv</m>, and thus the output of <m>\vu\times\vecv</m> is a vector that is perpendicular to both input vectors, <m>\vu</m> and <m>\vecv</m>. Because the cross product works well with linear combinations, <m>\vu\times\vecv</m> is perpendicular to any linear combination of <m>\vu</m> and <m>\vecv</m> (to be shown in <xref ref="verifycrossortho" text="local"/>).
         </p>
       </proof>
     </proposition>
-
-    
     <p>
       We now look at the magnitude of <m>\vu\times\vecv</m> in terms of the vector attributes (magnitude and direction) of the input vectors <m>\vu</m> and <m>\vecv</m>.
     </p>
@@ -609,51 +595,55 @@
       </proof>
     </proposition>
     <p>
-      Note that <xref ref="crosslength"/> stated above implies <m>\vu\times\vecv = \vzero</m> if <m>\vu</m> and <m>\vecv</m> are parallel. 
-      If <m>\vu</m> and <m>\vecv</m> are parallel, then <m>\theta=0</m> or <m>\pi</m>. Thus, equation <xref ref="E_9_4_cross_length"/> tells us that <m>\sin(\theta)=0</m> implies <m>\vu\times\vecv = \vzero</m>.
+      Note that <xref ref="crosslength"/> stated above implies <m>\vu\times\vecv = \vzero</m> if <m>\vu</m> and <m>\vecv</m> are parallel. If <m>\vu</m> and <m>\vecv</m> are parallel, then <m>\theta=0</m> or <m>\pi</m>. Thus, equation <xref ref="E_9_4_cross_length"/> tells us that <m>\sin(\theta)=0</m> implies <m>\vu\times\vecv = \vzero</m>.
     </p>
-   
   </subsection>
-   
   <subsection xml:id="subsec-crossapp">
     <title>Applications of the Cross Product</title>
-     <p>
+    <p>
       Equation <xref ref="E_9_4_cross_length"/> is also related to the parallelogram formed by two vectors <m>\vu</m> and <m>\vecv</m>, as shown in <xref ref="F_9_4_area">Figure</xref>. We say that <m>\vw</m> is the <term>outward direction</term> of the parallelogram formed by <m>\vu</m> and <m>\vecv</m> provided that <m>\vw</m> is perpendicular (in <m>\R^3</m>) to the parallelogram and <m>\{\vu,\vecv,\vw\}</m> has a right-handed orientation. You should now convince yourself that in <xref ref="F_9_4_area"/> the outward direction is coming directly out of the page (or screen). Remember that the order of our vectors matters for orientation purposes, so the outward direction for the parallelogram formed by <m>\vecv</m> and <m>\vu</m> would be <em>into</em> the page.
     </p>
-
     <figure xml:id="F_9_4_area">
       <caption>The parallelogram formed by <m>\vu</m> and <m>\vecv</m></caption>
-      
       <image width="50%">
-        <description><p>The parallelogram with a horizontal segment drawn with a horizontal arrow going to the right, labeled <m>\vu</m> and the adjacent side drawn with an arrow that goes more up than to the right and is labeled <m>\vecv</m>. The angle from the first arrow to the second is drawn by a circular arc and labeled <m>\theta</m>. A vertical line segment from the end of the second arrow down to the horizontal arrow is labeled <m>\Vert\vecv\Vert \sin(\theta)</m>.</p></description>
+        <description>
+          <p>
+            The parallelogram with a horizontal segment drawn with a horizontal arrow going to the right, labeled <m>\vu</m> and the adjacent side drawn with an arrow that goes more up than to the right and is labeled <m>\vecv</m>. The angle from the first arrow to the second is drawn by a circular arc and labeled <m>\theta</m>. A vertical line segment from the end of the second arrow down to the horizontal arrow is labeled <m>\Vert\vecv\Vert \sin(\theta)</m>.
+          </p>
+        </description>
         <prefigure xmlns="https://prefigure.org" label="img-vectors-parallelogram-area">
           <diagram dimensions="(350, 175)" margins="5">
-            <definition>p1=(0.2,0.2)</definition>
-            <definition>p2=(2,4.75)</definition>
-            <definition>p3=(7.7,0.2)</definition>
-            <definition>p4=(2,0.2)</definition>
-            <definition>p5=(9.5,4.75)</definition>
+            <definition>
+              p1=(0.2,0.2)
+            </definition>
+            <definition>
+              p2=(2,4.75)
+            </definition>
+            <definition>
+              p3=(7.7,0.2)
+            </definition>
+            <definition>
+              p4=(2,0.2)
+            </definition>
+            <definition>
+              p5=(9.5,4.75)
+            </definition>
             <coordinates bbox="(0,0,10,5)">
-              <line endpoints="(p2, p4)" stroke="gray" rotate="90" alignment="e" offset="(0,5)"
-                    thickness="3"><m>\Vert\vec{v}\Vert\sin(\theta)</m></line>
-              <line endpoints="(p2, p5)" stroke="gray"
-                    thickness="3"/>
-              <line endpoints="(p3, p5)" stroke="gray"
-                    thickness="3"/>
-              <line endpoints="(p1, p2)" stroke="black"
-                    thickness="3" arrows="1"><m>\vec{v}</m></line>
-              <line endpoints="(p1, p3)" stroke="black"
-                    thickness="3" arrows="1"><m>\vec{u}</m></line>
-              
-              <angle-marker points="(p3,p1,p2)"><m>\theta</m>
+              <line endpoints="(p2, p4)" stroke="gray" rotate="90" alignment="e" offset="(0,5)" thickness="3"><m>\Vert\vec{v}\Vert\sin(\theta)</m></line>
+              <line endpoints="(p2, p5)" stroke="gray" thickness="3"/>
+              <line endpoints="(p3, p5)" stroke="gray" thickness="3"/>
+              <line endpoints="(p1, p2)" stroke="black" thickness="3" arrows="1"><m>\vec{v}</m></line>
+              <line endpoints="(p1, p3)" stroke="black" thickness="3" arrows="1"><m>\vec{u}</m></line>
+              <angle-marker points="(p3,p1,p2)">
+                <m>
+                  \theta
+                </m>
               </angle-marker>
             </coordinates>
           </diagram>
-
         </prefigure>
       </image>
     </figure>
-
     <proposition xml:id="crossparallelogram">
       <statement>
         <p>
@@ -668,15 +658,13 @@
           </md>.
         </p>
         <p>
-          If <m>\vu = u_1\vi + u_2\vj + 0\vk</m> and <m>\vecv = v_1\vi + v_2\vj + 0\vk</m> are vectors in the <m>xy</m>-plane, then Equation <xref ref="E_9_4_cross_def"/> shows that the area of the parallelogram determined by <m>\vu</m> and <m>\vecv</m> is <m> \vecmag{\vu \times \vecv} = \vert u_1v_2-u_2v_1 \vert</m> is the absolute value of the <m>2 \times 2</m> determinant 
-          <m>\left\vert
+          If <m>\vu = u_1\vi + u_2\vj + 0\vk</m> and <m>\vecv = v_1\vi + v_2\vj + 0\vk</m> are vectors in the <m>xy</m>-plane, then Equation <xref ref="E_9_4_cross_def"/> shows that the area of the parallelogram determined by <m>\vu</m> and <m>\vecv</m> is <m> \vecmag{\vu \times \vecv} = \vert u_1v_2-u_2v_1 \vert</m> is the absolute value of the <m>2 \times 2</m> determinant <m>\left\vert
             \begin{array}{cc}
               u_1 \amp  u_2 \\
               v_1 \amp  v_2
             \end{array} 
             \right\vert
-          </m>. 
-          Thus, the absolute value of a determinant of a <m>2 \times 2 </m> matrix is also the area of a parallelogram. 
+          </m>. Thus, the absolute value of a determinant of a <m>2 \times 2 </m> matrix is also the area of a parallelogram.
         </p>
         <p>
           The outward direction of the parallelogram is a consequence of <xref ref="crossdirection"/>.
@@ -686,8 +674,7 @@
     <p>
       The next activity gives you a chance to practice thinking about how to use the cross product to answer questions about parallelograms.
     </p>
-     
-  <activity workspace="1.5in" xml:id="A_9_4_4">
+    <activity workspace="1.5in" xml:id="A_9_4_4">
       <task>
         <statement>
           <p>
@@ -714,10 +701,14 @@
       <task>
         <statement>
           <p>
-            Find the area of the parallelogram in <m>\R^3</m> whose vertices are <m>(1,0,1)</m>, <m>(0,0,1)</m>, <m>(2,1,0)</m>, and <m>(1,1,0)</m>. 
+            Find the area of the parallelogram in <m>\R^3</m> whose vertices are <m>(1,0,1)</m>, <m>(0,0,1)</m>, <m>(2,1,0)</m>, and <m>(1,1,0)</m>.
           </p>
         </statement>
-        <hint><p>It might be helpful to draw a picture to see how the vertices are arranged so you can determine which vectors you might use.</p></hint>
+        <hint>
+          <p>
+            It might be helpful to draw a picture to see how the vertices are arranged so you can determine which vectors you might use.
+          </p>
+        </hint>
         <answer>
           <p>
             <m>A \approx 1.414</m>
@@ -736,87 +727,103 @@
         </solution>
       </task>
     </activity>
- 
-
     <p>
-      There is yet one more geometric implication we may draw from <xref ref="crossparallelogram"/>. Suppose <m>\vu</m>, <m>\vecv</m>, and <m>\vw</m> are vectors in <m>\R^3</m> that
-      are not coplanar. (That is, <m>\vw</m> is not a linear combination of <m>\vu</m> and <m>\vecv</m>.) In this case, <m>\vu</m>, <m>\vecv</m>, and <m>\vw</m> define a three-dimensional solid called a <term>parallelepiped</term> and depicted in <xref ref="F_9_4_volume">Figure</xref>.
+      There is yet one more geometric implication we may draw from <xref ref="crossparallelogram"/>. Suppose <m>\vu</m>, <m>\vecv</m>, and <m>\vw</m> are vectors in <m>\R^3</m> that are not coplanar. (That is, <m>\vw</m> is not a linear combination of <m>\vu</m> and <m>\vecv</m>.) In this case, <m>\vu</m>, <m>\vecv</m>, and <m>\vw</m> define a three-dimensional solid called a <term>parallelepiped</term> and depicted in <xref ref="F_9_4_volume">Figure</xref>.
     </p>
     <figure xml:id="F_9_4_volume">
       <caption>The parallelepiped determined by <m>\vu</m>, <m>\vecv</m>, and <m>\vw</m></caption>
       <image width="50%">
-       <!-- source="fig_9_4_volume" -->
-        <description><p>The parallelepiped is drawn with three edges shown starting from a common point. The first arrow is labeled <m>\vu</m> and is changing only horizontally. The second vector moves to the right and up and is labeled <m>\vecv</m>. The third arrow moves more up than right and is labeled <m>\vw</m>. A vertical line segment is drawn from the end of the third vector to the parallelogram on the bottom of the figure. This vertical segment is labeled <m>h</m>. A vertical arrow is drawn from the same starting point as the other three vectors and is labeled <m>\vec{n}</m>. The angle from the third vector to the vertical arrow is highlighted with a curved arc and labeled <m>\alpha</m>. </p></description>
+        <description>
+          <p>
+            The parallelepiped is drawn with three edges shown starting from a common point. The first arrow is labeled <m>\vu</m> and is changing only horizontally. The second vector moves to the right and up and is labeled <m>\vecv</m>. The third arrow moves more up than right and is labeled <m>\vw</m>. A vertical line segment is drawn from the end of the third vector to the parallelogram on the bottom of the figure. This vertical segment is labeled <m>h</m>. A vertical arrow is drawn from the same starting point as the other three vectors and is labeled <m>\vec{n}</m>. The angle from the third vector to the vertical arrow is highlighted with a curved arc and labeled <m>\alpha</m>.
+          </p>
+        </description>
         <prefigure xmlns="https://prefigure.org" label="img-precalc-crossproduct-volume">
-          <diagram xmlns="https://prefigure.org"
-                  dimensions="(300,150)" margins="(12,15,0,0)">
+          <diagram xmlns="https://prefigure.org" dimensions="(300,150)" margins="(12,15,0,0)">
             <!-- PiScript passes internal coordinates (a,b,c) directly to moveto3d,
                 so each point appears here in math coordinates (c,a,b).
                 seteye([2,1,3,0]) becomes set-eye (3,2,1). -->
-            <definition>u = (0,2,0)</definition>
-            <definition>v = (-1,0,0)</definition>
-            <definition>w = (-0.4,1,1.5)</definition>
-            <definition>nvec = (0,0,1)</definition>
-            <definition>O = (0,0,0)</definition>
+            <definition>
+              u = (0,2,0)
+            </definition>
+            <definition>
+              v = (-1,0,0)
+            </definition>
+            <definition>
+              w = (-0.4,1,1.5)
+            </definition>
+            <definition>
+              nvec = (0,0,1)
+            </definition>
+            <definition>
+              O = (0,0,0)
+            </definition>
             <!-- arc3d(w, n, 0.3): unit vectors along w and perpendicular to w
                 toward n, sweeping the angle between w and n -->
-            <definition>wh = (-0.216612,0.54153,0.812296)</definition>
-            <definition>sh = (0.301679,-0.754197,0.583246)</definition>
-            <definition>alpha = 0.622719</definition>
-            <definition>arc(t) = proj_2d(0.3*(cos(t)*wh + sin(t)*sh))</definition>
-
+            <definition>
+              wh = (-0.216612,0.54153,0.812296)
+            </definition>
+            <definition>
+              sh = (0.301679,-0.754197,0.583246)
+            </definition>
+            <definition>
+              alpha = 0.622719
+            </definition>
+            <definition>
+              arc(t) = proj_2d(0.3*(cos(t)*wh + sin(t)*sh))
+            </definition>
             <transform>
               <set-eye eye="(3,2,1)"/>
               <translate by="(10,7)"/>
               <scale3d by="(70,70,70)"/>
-
               <!-- back faces -->
-              <polygon points="(proj_2d(O), proj_2d(u), proj_2d(u+v), proj_2d(v))"
-                      closed="yes" stroke="#cccccc"/>
-              <polygon points="(proj_2d(O), proj_2d(v), proj_2d(v+w), proj_2d(w))"
-                      closed="yes" stroke="#cccccc"/>
-              <polygon points="(proj_2d(v), proj_2d(v+u), proj_2d(v+u+w), proj_2d(v+w))"
-                      closed="yes" stroke="#cccccc"/>
+              <polygon points="(proj_2d(O), proj_2d(u), proj_2d(u+v), proj_2d(v))" closed="yes" stroke="#cccccc"/>
+              <polygon points="(proj_2d(O), proj_2d(v), proj_2d(v+w), proj_2d(w))" closed="yes" stroke="#cccccc"/>
+              <polygon points="(proj_2d(v), proj_2d(v+u), proj_2d(v+u+w), proj_2d(v+w))" closed="yes" stroke="#cccccc"/>
               <!-- front faces -->
-              <polygon points="(proj_2d(O), proj_2d(u), proj_2d(u+w), proj_2d(w))"
-                      closed="yes" stroke="#4d4d4d"/>
-              <polygon points="(proj_2d(u), proj_2d(u+v), proj_2d(u+v+w), proj_2d(u+w))"
-                      closed="yes" stroke="#4d4d4d"/>
-              <polygon points="(proj_2d(w), proj_2d(w+u), proj_2d(w+u+v), proj_2d(w+v))"
-                      closed="yes" stroke="#4d4d4d"/>
-
+              <polygon points="(proj_2d(O), proj_2d(u), proj_2d(u+w), proj_2d(w))" closed="yes" stroke="#4d4d4d"/>
+              <polygon points="(proj_2d(u), proj_2d(u+v), proj_2d(u+v+w), proj_2d(u+w))" closed="yes" stroke="#4d4d4d"/>
+              <polygon points="(proj_2d(w), proj_2d(w+u), proj_2d(w+u+v), proj_2d(w+v))" closed="yes" stroke="#4d4d4d"/>
               <!-- height h -->
               <line endpoints="(proj_2d(w), proj_2d(-0.4,1,0))" stroke="#4d4d4d"/>
-
               <!-- angle between w and n -->
               <parametric-curve function="arc" domain="(0,alpha)" stroke="black"/>
-
               <vector v="proj_2d(u)" fill="black" stroke="black"/>
               <vector v="proj_2d(v)" fill="black" stroke="black"/>
               <vector v="proj_2d(w)" fill="black" stroke="black"/>
               <vector v="proj_2d(nvec)" fill="#4d4d4d" stroke="#4d4d4d"/>
-
               <label anchor="proj_2d(-0.4,1,0.6)" alignment="e" offset="(3,0)">
-                <m>h</m>
+                <m>
+                  h
+                </m>
               </label>
               <label anchor="proj_2d(u)" alignment="s" offset="(0,0)">
-                <m>\vec{u}</m>
+                <m>
+                  \vec{u}
+                </m>
               </label>
               <label anchor="proj_2d(v)" alignment="e" offset="(-4,-9)">
-                <m>\vec{v}</m>
+                <m>
+                  \vec{v}
+                </m>
               </label>
               <label anchor="proj_2d(w)" alignment="nw" offset="(-10,-15)">
-                <m>\vec{w}</m>
+                <m>
+                  \vec{w}
+                </m>
               </label>
               <label anchor="proj_2d(nvec)" alignment="nw" offset="(-1,-40)">
-                <m>\vec{n}</m>
+                <m>
+                  \vec{n}
+                </m>
               </label>
               <label anchor="arc(alpha/2)" alignment="n" offset="(1,4)">
-                <m>\alpha</m>
+                <m>
+                  \alpha
+                </m>
               </label>
             </transform>
           </diagram>
-
         </prefigure>
       </image>
     </figure>
@@ -836,8 +843,7 @@
     <p>
       As a dot product of two vectors, the quantity <m>(\vu \times \vecv) \cdot \vw</m> is a scalar and is called the <term>scalar triple product</term><idx><h>scalar triple product</h></idx>.
     </p>
-     
-  <activity workspace="1.0in" xml:id="A_9_4_6">
+    <activity workspace="1.0in" xml:id="A_9_4_6">
       <introduction>
         <p>
           Suppose <m>\vu = \langle 3, 5, -1\rangle</m> and <m>\vecv = \langle 2, -2, 1\rangle</m>.
@@ -858,7 +864,6 @@
           <p>
             The cross product of 2 vectors is a vector that is perpendicular to both vectors. <m>\vu \times \vecv = ((5)(1) - (-1)(-2))\vi - ((3)(1) - (2)(-1))\vj + ((3)(-2) - (2)(5))\vk = 3\vi + -5\vj + -16\vk</m>.
           </p>
-
           <p>
             The magnitude of this vector is <m>\sqrt{(3)^2 + (-5)^2 + (-16)^2} = \sqrt{290}</m>. Divide the cross product vector by the magnitude to get a unit vector orthogonal to <m>\vu</m> and <m>\vecv</m> which is <m>\langle \frac{3}{\sqrt{290}}, \frac{-5}{\sqrt{290}}, \frac{-16}{\sqrt{290}}\rangle</m>. The second unit vector is the opposite of this unit vector.
           </p>
@@ -877,7 +882,7 @@
         </answer>
         <solution>
           <p>
-            The volume of a parallelepiped is <m>\Vert(\vu \times \vecv) \cdot \vw\Vert = \langle 3, -5, -16\rangle \cdot \langle 3, 3, 1\rangle = (3)(3) + (-5)(3) + (-16)(1) = 22</m>. 
+            The volume of a parallelepiped is <m>\Vert(\vu \times \vecv) \cdot \vw\Vert = \langle 3, -5, -16\rangle \cdot \langle 3, 3, 1\rangle = (3)(3) + (-5)(3) + (-16)(1) = 22</m>.
           </p>
         </solution>
       </task>
@@ -906,14 +911,18 @@
           <figure xml:id="F_9_4_activity_2">
             <caption>Vectors <m>\vu</m> and <m>\vecv</m></caption>
             <image width="40%">
-              <description><p>A plot with three mutually perpendicular axes labeled with x going down and left, y going to the right and z going up. The first black arrow is shown going up and to the right and is labeled <m>\vecv</m>. A second black arrow going to the left and up and is labeled <m>\vu</m>. </p></description>
+              <description>
+                <p>
+                  A plot with three mutually perpendicular axes labeled with x going down and left, y going to the right and z going up. The first black arrow is shown going up and to the right and is labeled <m>\vecv</m>. A second black arrow going to the left and up and is labeled <m>\vu</m>.
+                </p>
+              </description>
               <sageplot>
               plot1=arrow((0,0),(0,1),color="black",axes=False)+arrow((0,0),(1,0),color="black")+arrow((0,0),(-0.707,-0.707),color="black",aspect_ratio=1)
               plot1+=text("$y$",(1,0.1),color="black",fontsize=20)+text("$z$",(0.1,1),color="black",fontsize=20)+text("$x$",(-.7,-.55),color="black",fontsize=20)
               plot1+=arrow((0,0),(1,1),color="black",width=4)+text("$\\vec{v}$",(1,0.8),color="black",fontsize=20)
               plot1+=arrow((0,0),(-0.6,0.6),color="black",width=4)+text("$\\vec{u}$",(-0.7,0.6),color="black",fontsize=20)
               plot1
-              </sageplot> 
+              </sageplot>
             </image>
           </figure>
         </statement>
@@ -931,7 +940,7 @@
       <task>
         <statement>
           <p>
-            Are the vectors <m>\va = \langle 1,3,-2\rangle</m>,<m>\vb=\langle2,1,-4\rangle</m>, and <m>\vc=\langle 0, 1, 0\rangle</m> in standard position coplanar?  Use the concepts from this section to explain your answer.
+            Are the vectors <m>\va = \langle 1,3,-2\rangle</m>,<m>\vb=\langle2,1,-4\rangle</m>, and <m>\vc=\langle 0, 1, 0\rangle</m> in standard position coplanar? Use the concepts from this section to explain your answer.
           </p>
         </statement>
         <answer>
@@ -943,14 +952,12 @@
           <p>
             If we find the cross product and all 3 vectors are perpendicular to this vector, they will all lie in the same plane. Assume <m>\va</m> and <m>\vb</m> lie in the same plane. The cross product of <m>\va</m> and <m>\vb</m> is <m>((3)(-4) - (1)(-2))\vi - ((1)(-4) - (2)(-2))\vj + ((1)(1) - (2)(3))\vk = -10\vi + 0\vj + -5\vk</m>.
           </p>
-
           <p>
-            If <m>\vc</m> is perpendicular to the cross product vector, the dot product between the vectors will be zero. <m>(0)(-10) + (1)(0) + (0)(-5) = 0</m>. Therefore, all 3 vectors lie in the same plane. 
+            If <m>\vc</m> is perpendicular to the cross product vector, the dot product between the vectors will be zero. <m>(0)(-10) + (1)(0) + (0)(-5) = 0</m>. Therefore, all 3 vectors lie in the same plane.
           </p>
         </solution>
       </task>
     </activity>
- 
     <p>
       We have seen that the cross product enables us to produce a vector perpendicular to two given vectors, to measure the area of a parallelogram, and to measure the volume of a parallelepiped. Besides these geometric applications, the cross product also enables us to describe a physical quantity called <term>torque</term>.
     </p>
@@ -964,62 +971,60 @@
       <caption>A force applied to a wrench</caption>
       <!-- source="fig_9_4_wrench" -->
       <image width="40%">
-        <description><p>A drawing of a wrench drawn vertically with an arrow through the middle of the wrench. Another black arrow is shown moving down and left with ending point being the bottom of the wrench. The angle between these arrows is highlighted by a curved arc and labeled <m>\theta</m>. A horizontal segment is drawn in gray from the start of the second arrow to the middle of the wrench.</p></description>
+        <description>
+          <p>
+            A drawing of a wrench drawn vertically with an arrow through the middle of the wrench. Another black arrow is shown moving down and left with ending point being the bottom of the wrench. The angle between these arrows is highlighted by a curved arc and labeled <m>\theta</m>. A horizontal segment is drawn in gray from the start of the second arrow to the middle of the wrench.
+          </p>
+        </description>
         <prefigure xmlns="https://prefigure.org" label="img-crossproduct-wrench">
-          <diagram xmlns="https://prefigure.org"
-                  dimensions="(200,200)">
+          <diagram xmlns="https://prefigure.org" dimensions="(200,200)">
             <!-- translate(20,17) + scale(25) on a 120x120 canvas -->
             <coordinates bbox="(-0.8,-0.68,4,4.12)">
-
               <!-- wrench: rotate(pi/2), scale(14) relative to the scale(25) frame.
                   Outline computed from wrench(5, 0.45, 0.5, 0.2, 0.9, 1, 0.3) -->
               <transform>
                 <rotate by="90"/>
                 <scale by="(0.56,0.56)"/>
-                <path start="(0.866,0.5)" closed="yes"
-                      fill="#e6e6e6" stroke="#4d4d4d" miterlimit="1">
+                <path start="(0.866,0.5)" closed="yes" fill="#e6e6e6" stroke="#4d4d4d" miterlimit="1">
                   <arc center="(0,0)" radius="1" range="(30,330)"/>
                   <lineto point="(5.866,-0.5)"/>
-                  <arc center="(6.4905,0)" radius="0.8"
-                      range="(-141.3178,-29.1527)"/>
+                  <arc center="(6.4905,0)" radius="0.8" range="(-141.3178,-29.1527)"/>
                   <lineto point="(6.9892,-0.3897)"/>
                   <lineto point="(6.5392,-0.3897)"/>
                   <lineto point="(6.3142,0)"/>
                   <lineto point="(6.5392,0.3897)"/>
                   <lineto point="(6.9892,0.3897)"/>
                   <lineto point="(7.1892,0.3897)"/>
-                  <arc center="(6.4905,0)" radius="0.8"
-                      range="(29.1527,141.3178)"/>
+                  <arc center="(6.4905,0)" radius="0.8" range="(29.1527,141.3178)"/>
                 </path>
-                <polygon points="((0.5,0),(0.25,0.433),(-0.25,0.433),(-0.5,0),(-0.25,-0.433),(0.25,-0.433))"
-                        closed="yes" fill="white" stroke="#4d4d4d"/>
-                <polygon points="((7.135,0),(6.9675,0.2901),(6.6325,0.2901),(6.465,0),(6.6325,-0.2901),(6.9675,-0.2901))"
-                        closed="yes" fill="black" stroke="#4d4d4d"/>
+                <polygon points="((0.5,0),(0.25,0.433),(-0.25,0.433),(-0.5,0),(-0.25,-0.433),(0.25,-0.433))" closed="yes" fill="white" stroke="#4d4d4d"/>
+                <polygon points="((7.135,0),(6.9675,0.2901),(6.6325,0.2901),(6.465,0),(6.6325,-0.2901),(6.9675,-0.2901))" closed="yes" fill="black" stroke="#4d4d4d"/>
               </transform>
-
-              <definition>F = (3.7,2.5)</definition>
+              <definition>
+                F = (3.7,2.5)
+              </definition>
               <!-- Vector([0,0], tail=F): head at the origin -->
               <vector v="-F" tail="F" fill="black" stroke="black"/>
               <vector v="(0,3.6)" fill="black" stroke="black"/>
-
               <line endpoints="((0,F[1]),(F[0],F[1]))" stroke="#808080"/>
-
-              <arc center="(0,0)" radius="0.8" range="(34.0459,90)"
-                  stroke="black"/>
-
+              <arc center="(0,0)" radius="0.8" range="(34.0459,90)" stroke="black"/>
               <label anchor="0.5*F" alignment="se" offset="(2,-2)">
-                <m>\vec{F}</m>
+                <m>
+                  \vec{F}
+                </m>
               </label>
-              <label anchor="(-0.25,2)" alignment="w" >
-                <m>\vec{r}</m>
+              <label anchor="(-0.25,2)" alignment="w">
+                <m>
+                  \vec{r}
+                </m>
               </label>
-              <label anchor="(0.8*cos(0.95),0.8*sin(0.95))" alignment="ne"
-                    offset="(2,2)">
-                <m>\theta</m>
+              <label anchor="(0.8*cos(0.95),0.8*sin(0.95))" alignment="ne" offset="(2,2)">
+                <m>
+                  \theta
+                </m>
               </label>
             </coordinates>
           </diagram>
-
         </prefigure>
       </image>
     </figure>
@@ -1043,19 +1048,16 @@
             <m>\vu\cdot\vecv</m> is a scalar, while <m>\vu\times\vecv</m> is a vector.
           </p>
         </li>
-
         <li>
           <p>
             <m>\vu\cdot\vecv = \vecv\cdot\vu</m>, while <m>\vu\times\vecv = -\vecv\times\vu</m>
           </p>
         </li>
-
         <li>
           <p>
             <m>\vu\cdot\vecv = \Vert\vu\Vert\Vert\vecv\Vert\cos(\theta)</m>, while <m>\Vert\vu\times\vecv\Vert = \Vert\vu\Vert\Vert\vecv\Vert\sin(\theta)</m>.
           </p>
         </li>
-
         <li>
           <p>
             <m>\vu\cdot\vecv = 0</m> if <m>\vu</m> and <m>\vecv</m> are perpendicular, while <m>\vu\times\vecv = \vzero</m> if <m>\vu</m> and <m>\vecv</m> are parallel.
@@ -1067,13 +1069,12 @@
   <subsection xml:id="vecnotation">
     <title>Object Types and Vector Notation</title>
     <p>
-      In this final subsection, we practice making sense of different expressions involving vectors by describing what kind object the result will be. It is easy to get caught up in all of the manipulations of symbols and new operations and write an expression that <em>looks</em> reasonable but is not defined. For example, <m>(\vu \cdot \vecv) \times \vw</m> looks like a nice and reasonable calculation involving vectors (and looks a lot like a scalar triple product!). However, <m>(\vu \cdot \vecv) \times \vw</m> is undefined because the quantity in the parentheses is a scalar and you can't take the cross product of a scalar and a vector. 
+      In this final subsection, we practice making sense of different expressions involving vectors by describing what kind object the result will be. It is easy to get caught up in all of the manipulations of symbols and new operations and write an expression that <em>looks</em> reasonable but is not defined. For example, <m>(\vu \cdot \vecv) \times \vw</m> looks like a nice and reasonable calculation involving vectors (and looks a lot like a scalar triple product!). However, <m>(\vu \cdot \vecv) \times \vw</m> is undefined because the quantity in the parentheses is a scalar and you can't take the cross product of a scalar and a vector.
     </p>
-     
-  <activity workspace="1.5in" xml:id="act-CrossProduct-vector-scalar-undefined">
+    <activity workspace="1.5in" xml:id="act-CrossProduct-vector-scalar-undefined">
       <introduction>
         <p>
-          In this activity, we are focused on the type of objects being used and whether the expression makes sense to do at all. We are <em>not</em> going to worry about interpreting or understanding what is being measured by these expressions. 
+          In this activity, we are focused on the type of objects being used and whether the expression makes sense to do at all. We are <em>not</em> going to worry about interpreting or understanding what is being measured by these expressions.
         </p>
       </introduction>
       <task>
@@ -1096,7 +1097,7 @@
         </statement>
         <answer>
           <p>
-           <ol marker="(i)" cols="2">
+            <ol marker="(i)" cols="2">
               <li>undefined</li>
               <li>vector</li>
               <li>vector</li>
@@ -1112,7 +1113,7 @@
         </answer>
         <solution>
           <p>
-             <ol marker="(i)" cols="2">
+            <ol marker="(i)" cols="2">
               <li>undefined</li>
               <li>vector</li>
               <li>vector</li>
@@ -1164,8 +1165,7 @@
         </solution>
       </task>
     </activity>
- 
-</subsection>
+  </subsection>
   <outcomes>
     <ul>
       <li>
@@ -1197,9 +1197,6 @@
         </p>
       </li>
     </ul>
-
-    </outcomes>
-
-    <xi:include href="./exercises/ez-S_Precalc_CrossProduct.ptx"/>
-
+  </outcomes>
+  <xi:include href="./exercises/ez-S_Precalc_CrossProduct.ptx"/>
 </section>
