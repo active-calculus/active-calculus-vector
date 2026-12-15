@@ -331,7 +331,7 @@
       </image>
     </figure>
     <p>
-      The central question we would like to consider is <q>How can we measure the amount of a three dimensional vector field that flows through a particular section of a curved surface?</q>, so we only need to consider the amount of the vector field that flows <em>through</em> the surface. Any portion of our vector field that flows along (or tangent) to the surface will not contribute to the amount that goes through the surface. In <xref ref="fig_Vector_FluxInt_FieldSurface3"/>, we have split the vector field for points on our surface into two components. One component, plotted in green, is orthogonal to the surface. The component that is tangent to the surface is plotted in magenta.
+      The central question we would like to consider is <q>How can we measure the amount of a three dimensional vector field that flows through a particular section of a curved surface?</q>, so we only need to consider the amount of the vector field that flows <em>through</em> the surface. Any portion of our vector field that flows along (or tangent) to the surface will not contribute to the amount that goes through the surface. In <xref ref="fig_Vector_FluxInt_FieldSurface3"/>, we have split the vector field for points on our surface into two components. One component, plotted in green, is orthogonal to the surface. The component that is tangent to the surface is plotted in magenta. You can use the slider at the top to change the opacity of the parts of the vector field that are not orthogonal to the surface. If you move the slider all the way to the right, you can see just the normal component of the vector field. 
     </p>
     <figure xml:id="fig_Vector_FluxInt_FieldSurface3">
       <caption>The decomposition of three-dimensional vector field evaluated along a surface into normal and tangent components</caption>
@@ -342,33 +342,37 @@
           </p>
         </description>
         <sageplot variant="3d" label="int_Vector_FluxInt_FieldSurface3">
-          var('t,s,u,v,z,y,z')
-          f=-x^2/5-3*y^3/8
-          Fx=x^2
-          Fy=y
-          Fz=(x+y+z)/3+1
-          plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
-          for i in range(0,5):
-            plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
-            plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
-          for i in range(0,5):
-            for j in range (0,5):
-              posx=-1+i/2
-              posy=-1+j/2
-              posz=f(x=posx,y=posy)
-              F1=Fx(x=posx,y=posy)
-              F2=Fy(x=posx,y=posy)
-              F3=Fz(x=posx,y=posy,z=posz)
-              plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=0.3)
-              N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
-              Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
-              FNx=Nfrac*N[0]
-              FNy=Nfrac*N[1]
-              FNz=Nfrac*N[2]
-              plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
-              plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60")
-              plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
-          plot1
+          def makevf(op):
+            var('t,s,u,v,z,y,z')
+            f=-x^2/5-3*y^3/8
+            Fx=x^2
+            Fy=y
+            Fz=(x+y+z)/3+1
+            plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+            for i in range(0,5):
+              plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+              plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+            for i in range(0,5):
+              for j in range (0,5):
+                posx=-1+i/2
+                posy=-1+j/2
+                posz=f(x=posx,y=posy)
+                F1=Fx(x=posx,y=posy)
+                F2=Fy(x=posx,y=posy)
+                F3=Fz(x=posx,y=posy,z=posz)
+                plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=op)
+                N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                FNx=Nfrac*N[0]
+                FNy=Nfrac*N[1]
+                FNz=Nfrac*N[2]
+                plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+            return plot1
+          frames1=[makevf(1-op/5) for op in range(0,6)]
+          plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+          plot123
         </sageplot>
       </image>
     </figure>
@@ -388,8 +392,230 @@
           Look at each vector field and order the vector fields from greatest net flow through the surface to least net flow through the surface. Remember that a negative net flow through the surface should be lower in your rankings than any positive net flow.
         </p>
         <figure xml:id="fig_Vector_FluxInt_FieldPicker">
-          <caption>Five vector fields flowing through a surface, with decomposition into normal and tangential components</caption>
-          <interactive label="int_Vector_FluxInt_FieldPicker" platform="sage">
+          <caption>Six vector fields flowing through a surface, with decomposition into normal and tangential components</caption>
+          <sidebyside>
+            <image>
+              <description><p> </p></description>
+              <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker1">
+                def makevf(op):
+                  var('t,s,u,v,z,y,z')
+                  f=-x^2/5-3*y^3/8
+                  Fx=x
+                  Fy=y
+                  Fz=z-x
+                  plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                  for i in range(0,5):
+                    plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                    plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                  for i in range(0,5):
+                    for j in range (0,5):
+                      posx=-1+i/2
+                      posy=-1+j/2
+                      posz=f(x=posx,y=posy)
+                      F1=Fx(x=posx,y=posy)
+                      F2=Fy(x=posx,y=posy)
+                      F3=Fz(x=posx,y=posy,z=posz)
+                      plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=op)
+                      N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                      Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                      FNx=Nfrac*N[0]
+                      FNy=Nfrac*N[1]
+                      FNz=Nfrac*N[2]
+                      plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                      plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                      plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                  return plot1
+                frames1=[makevf(1-op/5) for op in range(0,6)]
+                plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                plot123
+              </sageplot>
+            </image>
+            <image>
+              <description><p> </p></description>
+              <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker2">
+                def makevf(op):
+                  var('t,s,u,v,z,y,z')
+                  f=-x^2/5-3*y^3/8
+                  Fx=(y-z)*x/3
+                  Fy=sin(x*z)
+                  Fz=-abs(y)+x*z+.1
+                  plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                  for i in range(0,5):
+                    plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                    plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                  for i in range(0,5):
+                    for j in range (0,5):
+                      posx=-1+i/2
+                      posy=-1+j/2
+                      posz=f(x=posx,y=posy)
+                      F1=Fx(x=posx,y=posy)
+                      F2=Fy(x=posx,y=posy)
+                      F3=Fz(x=posx,y=posy,z=posz)
+                      plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=op)
+                      N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                      Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                      FNx=Nfrac*N[0]
+                      FNy=Nfrac*N[1]
+                      FNz=Nfrac*N[2]
+                      plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                      plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                      plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                  return plot1
+                frames1=[makevf(1-op/5) for op in range(0,6)]
+                plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                plot123
+              </sageplot>
+            </image>
+          </sidebyside>
+          <sidebyside>
+            <image>
+              <description><p> </p></description>
+              <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker3">
+              def makevf(op):
+                  var('t,s,u,v,z,y,z')
+                  f=-x^2/5-3*y^3/8
+                  Fx=x/4
+                  Fy=y/4+x*z/3
+                  Fz=-y-(x*z)
+                  plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                  for i in range(0,5):
+                    plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                    plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                  for i in range(0,5):
+                    for j in range (0,5):
+                      posx=-1+i/2
+                      posy=-1+j/2
+                      posz=f(x=posx,y=posy)
+                      F1=Fx(x=posx,y=posy)
+                      F2=Fy(x=posx,y=posy)
+                      F3=Fz(x=posx,y=posy,z=posz)
+                      plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=op)
+                      N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                      Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                      FNx=Nfrac*N[0]
+                      FNy=Nfrac*N[1]
+                      FNz=Nfrac*N[2]
+                      plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                      plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                      plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                  return plot1
+                frames1=[makevf(1-op/5) for op in range(0,6)]
+                plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                plot123
+              </sageplot>
+            </image>
+            <image>
+              <description><p> </p></description>
+              <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker4">
+                def makevf(op):
+                  var('t,s,u,v,z,y,z')
+                  f=-x^2/5-3*y^3/8
+                  Fx=cos(z)/2
+                  Fy=sin(x*y)/2
+                  Fz=-cos(y+x)+0.3
+                  plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                  for i in range(0,5):
+                    plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                    plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                  for i in range(0,5):
+                    for j in range (0,5):
+                      posx=-1+i/2
+                      posy=-1+j/2
+                      posz=f(x=posx,y=posy)
+                      F1=Fx(x=posx,y=posy)
+                      F2=Fy(x=posx,y=posy)
+                      F3=Fz(x=posx,y=posy,z=posz)
+                      plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=op)
+                      N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                      Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                      FNx=Nfrac*N[0]
+                      FNy=Nfrac*N[1]
+                      FNz=Nfrac*N[2]
+                      plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                      plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                      plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                  return plot1
+                frames1=[makevf(1-op/5) for op in range(0,6)]
+                plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                plot123
+              </sageplot>
+            </image>
+          </sidebyside>
+          <sidebyside>
+            <image>
+              <description><p> </p></description>
+              <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker5">
+              def makevf(op):
+                  var('t,s,u,v,z,y,z')
+                  f=-x^2/5-3*y^3/8
+                  Fx=abs(x)-x*y/2
+                  Fy=x-y-1
+                  Fz=1-x*z/2
+                  plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                  for i in range(0,5):
+                    plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                    plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                  for i in range(0,5):
+                    for j in range (0,5):
+                      posx=-1+i/2
+                      posy=-1+j/2
+                      posz=f(x=posx,y=posy)
+                      F1=Fx(x=posx,y=posy)
+                      F2=Fy(x=posx,y=posy)
+                      F3=Fz(x=posx,y=posy,z=posz)
+                      plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=op)
+                      N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                      Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                      FNx=Nfrac*N[0]
+                      FNy=Nfrac*N[1]
+                      FNz=Nfrac*N[2]
+                      plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                      plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                      plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                  return plot1
+                frames1=[makevf(1-op/5) for op in range(0,6)]
+                plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                plot123
+              </sageplot>
+            </image>
+            <image>
+              <description><p> </p></description>
+              <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker6">
+                def makevf(op):
+                  var('t,s,u,v,z,y,z')
+                  f=-x^2/5-3*y^3/8
+                  Fx=y/3
+                  Fy=-x/4
+                  Fz=x-y
+                  plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                  for i in range(0,5):
+                    plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                    plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                  for i in range(0,5):
+                    for j in range (0,5):
+                      posx=-1+i/2
+                      posy=-1+j/2
+                      posz=f(x=posx,y=posy)
+                      F1=Fx(x=posx,y=posy)
+                      F2=Fy(x=posx,y=posy)
+                      F3=Fz(x=posx,y=posy,z=posz)
+                      plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=op)
+                      N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                      Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                      FNx=Nfrac*N[0]
+                      FNy=Nfrac*N[1]
+                      FNz=Nfrac*N[2]
+                      plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                      plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                      plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                  return plot1
+                frames1=[makevf(1-op/5) for op in range(0,6)]
+                plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                plot123
+              </sageplot>
+            </image>
+          </sidebyside>
+          <!-- <interactive label="int_Vector_FluxInt_FieldPicker" platform="sage">
             <description>
               <p>
                 An interactive plot of a curved surface and a vector field. At the top of the figure, a dropdown box allows the user to select between five different options of vector fields. For each different option of the vector fields, an array of blue arrows is plotted along the surface. At each blue vector, magenta and yellow vectors are shown for the decomposition the amount along the surface and the amount perpendicular to the surface.
@@ -443,7 +669,7 @@
                   plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
               show(plot1)
             </slate>
-          </interactive>
+          </interactive> -->
         </figure>
       </statement>
       <answer>
@@ -589,7 +815,7 @@
         Notice that <m>\vw</m> is very close to <m>\vr</m>. If we think of <m>\vr</m> as giving <m>\langle x,y,z\rangle </m>, then <m>\vw = \langle -x, -y, z \rangle </m>. The figure below shows the relationship between vectors <m>\vr</m> and <m>\vw</m> for a point on the surface.
       </p>
       <figure xml:id="fig_Vector_FluxInt_Cone1">
-        <caption>A plot of our surface with the parameterization vector in green and the normal vector <m>\vw</m> in magenta</caption>
+        <caption>A plot of a coonical surface with the position vector in green and the normal vector <m>\vw</m> in magenta</caption>
         <image width="60%">
           <description>
             <p>
@@ -710,9 +936,10 @@
                 </p>
               </description>
               <sageplot variant="3d" label="int_Vector_FluxInt_yzsine">
+                from sage.plot.plot3d.plot3d import axes
                 var('x,y,z,s,t')
                 scale=3.5
-                #plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+                plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
                 param(s,t)=(2*cos(t),2*sin(t),s)
                 #set up grid      n is number of steps in s    m is number of steps in t  
                 #a1 is min s    a2 is max s   b1 is min t    b2 is max t
@@ -721,7 +948,7 @@
                 #c2 and o2 are for constant t value traces
                 #c3 and o3 are for constant s value traces
                 c1="lightblue"; c2="gray"; c3="gray"; o1=0.8; o2=0.7; o3=0.7;
-                plot1=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+                plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
                 for i in range(n+1):
                   sv=a1+i/n*(a2-a1)
                   plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
@@ -874,7 +1101,9 @@
                     Fy=z
                     Fz=2+sin(x)
                     n=11;m=6;
-                    plot1=parametric_plot3d((2*cos(t),2*sin(t),s),(t,0,2*pi),(s,0,3),opacity=.3,color="lightblue",frame=False,aspect_ratio=1)
+                    from sage.plot.plot3d.plot3d import axes
+                    plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+                    plot1+=parametric_plot3d((2*cos(t),2*sin(t),s),(t,0,2*pi),(s,0,3),opacity=.3,color="lightblue",frame=False,aspect_ratio=1)
                     for i in range(0,m+1):
                       plot1+=parametric_plot3d((2*cos(t),2*sin(t),i*3/m),(t,0,2*pi),color="black",frame=False,aspect_ratio=1)
                     for i in range(0,n):
@@ -903,7 +1132,9 @@
                     Fy=z
                     Fz=2+sin(x)
                     n=11;m=6;
-                    plot1=parametric_plot3d((2*cos(t),2*sin(t),s),(t,0,2*pi),(s,0,3),opacity=.3,color="lightblue",frame=False,aspect_ratio=1)
+                    from sage.plot.plot3d.plot3d import axes
+                    plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+                    plot1+=parametric_plot3d((2*cos(t),2*sin(t),s),(t,0,2*pi),(s,0,3),opacity=.3,color="lightblue",frame=False,aspect_ratio=1)
                     for i in range(0,m+1):
                       plot1+=parametric_plot3d((2*cos(t),2*sin(t),i*3/m),(t,0,2*pi),color="black",frame=False,aspect_ratio=1)
                     for i in range(0,n):
