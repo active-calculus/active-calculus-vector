@@ -14,221 +14,232 @@
 <!-- **********************************************************************-->
 <section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="S_Vector_StokesThm">
   <title>Stokes' Theorem</title>
-<objectives>
-  <ul>
-    <li>
+  <objectives>
+    <ul>
+      <li>
+        <p>
+          What is the relationship between the circulation of a vector field <m>\vF</m> along a simple closed curve <m>C</m> in three-dimensional space and the flux integral of <m>\curl(\vF)</m> through a surface with <m>C</m> as its boundary?
+        </p>
+      </li>
+      <li>
+        <p>
+          Why does the flux integral of <m>\curl(\vF)</m> through a surface with boundary only depend on the boundary of the surface and not the shape of the surface's interior?
+        </p>
+      </li>
+    </ul>
+  </objectives>
+  <introduction component="instructor">
+    <assemblage>
+      <title>Notes to the Instructor and Dependencies</title>
       <p>
-	      What is the relationship between the circulation of a vector field <m>\vF</m> along a simple closed curve <m>C</m> in	three-dimensional space and the flux integral of <m>\curl(\vF)</m> through a surface with <m>C</m> as	its boundary?
+        This section relies heavily on understanding flux integrals <xref ref="S_Vector_FluxInt"/> as well as the calculation of circulation around a closed curve (from <xref ref="S_Vector_GreensTheorem"/> and <xref ref="S_Vector_IdeaLineIntegral"/>). <xref ref="surfaceboundaries"/> gives some reminders about the different ways to parameterize surfaces, which was first introduced in <xref ref="S_Parametric_Surfaces_Surface_Area"/>.
       </p>
-    </li>
-    <li>
-      <p>
-        Why does the flux integral of <m>\curl(\vF)</m> through a surface with boundary only depend on the boundary of the surface and not the shape of the surface's interior?
-      </p>
-    </li>
-  </ul>
-</objectives>
-<introduction component="instructor">
-  <assemblage>
-    <title>Notes to the Instructor and Dependencies</title>
-  <p>
-    This section relies heavily on understanding flux integrals <xref ref="S_Vector_FluxInt"/> as well as the calculation of circulation around a closed curve (from <xref ref="S_Vector_GreensTheorem"/> and <xref ref="S_Vector_IdeaLineIntegral"/>).  <xref ref="surfaceboundaries"/> gives some reminders about the different ways to parameterize surfaces, which was first introduced in <xref ref="S_Parametric_Surfaces_Surface_Area"/>.
-  </p>
-  </assemblage>
-</introduction>
+    </assemblage>
+  </introduction>
   <subsection>
-  <title>Introduction</title>
-  <p>
-    When we studied <xref ref="thm_Green" text="title"/> in <xref ref="S_Vector_GreensTheorem" text="type-global"/>, we saw how integrating the circulation density over a region in the plane bounded by a simple closed curve is equivalent to calculating the circulation along the boundary curve. When we consider simple closed curves in <m>\R^3</m>, the situation gets more complicated. However, there is an interesting, and perhaps surprising, generalization of <xref ref="thm_Green" text="title"/> for us to examine.
-  </p>
-   
-  <exploration workspace="1.5in" xml:id="PA_Vector_StokesThm">
-    <introduction>
-      <p>
-       In this activity, we will look at how we can apply the ideas about circulation along overlapping curves from the beginning of <xref ref="SS_Vector_GreensTheorem_Circulation" text="type-global"/> to curves in space.
-      </p>
-    </introduction>
-    <task xml:id="Stokes_PA_task1">
+    <title>Introduction</title>
+    <p>
+      When we studied <xref ref="thm_Green" text="title"/> in <xref ref="S_Vector_GreensTheorem" text="type-global"/>, we saw how integrating the circulation density over a region in the plane bounded by a simple closed curve is equivalent to calculating the circulation along the boundary curve. When we consider simple closed curves in <m>\R^3</m>, the situation gets more complicated. However, there is an interesting, and perhaps surprising, generalization of <xref ref="thm_Green" text="title"/> for us to examine.
+    </p>
+    <exploration workspace="1.5in" xml:id="PA_Vector_StokesThm">
       <introduction>
-	    <p>
-        For this part, consider the curves in <xref ref="fig_Vector_StokesThm_curves_high_line">Figure</xref>, where the yellow curve is <m>Y</m>, the blue curve is <m>B</m>, and the magenta curve is	<m>M</m>. 
-      </p>
-      <figure xml:id="fig_Vector_StokesThm_curves_high_line">
-        <caption>Three curves in space</caption>
-        <image width="60%">
-          <description><p>A three dimensional plot of curves in space. A circular curve that reaches peaks and valleys twice each time around is split into yellow and magenta sections with the boundary occurring at the two maximum values. A blue segment is drawn between the points where the yellow and magenta curves meet.  </p></description>
-          <sageplot variant="3d" label="int_Vector_StokesThm_curves_high_line">
-            var('t')
-            plot1=parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,0,pi),color="#D81B60",thickness=3)+parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,pi,2*pi),color="#FFC107",thickness=3)+parametric_plot3d((t,0,1),(t,-1,1),color="#1E88E5",thickness=3)+arrow3d((-.1,0,1),(.1,0,1),color="#1E88E5")+arrow3d((cos(pi/2),sin(pi/2),cos(2*pi/2)),((cos(pi/2+0.2),sin(pi/2+0.2),cos(2*(pi/2+0.2)))),color="#D81B60")+arrow3d((cos(3*pi/2),sin(3*pi/2),cos(2*3*pi/2)),((cos(3*pi/2+0.2),sin(3*pi/2+0.2),cos(2*(3*pi/2+0.2)))),color="#FFC107")
-            plot1+=text3d("B",(0.1,0,.9),color="#1E88E5")+text3d("Y",(-0.8,-0.6,0.5),color="#FFC107")+text3d("M",(0.5,0.7,-0.5),color="#D81B60")
-            plot1
-          </sageplot>
-        </image>
-      </figure>
-      <p>
-        You should also go back and refamiliarize yourself with our notation for combining paths (as used in line integrals) from <xref ref="path_convention"/>. In our convention, <m>Y+M</m> would be closed loop, but <m>Y-M</m> would not make sense because the segment <m>-M</m> does not begin where <m>Y</m> begins. 
-      </p>
+        <p>
+          In this activity, we will look at how we can apply the ideas about circulation along overlapping curves from the beginning of <xref ref="SS_Vector_GreensTheorem_Circulation" text="type-global"/> to curves in space.
+        </p>
       </introduction>
-      <task>
-	      <statement>
+      <task xml:id="Stokes_PA_task1">
+        <introduction>
           <p>
-            Using the three segments in <xref ref="fig_Vector_StokesThm_curves_high_line"/>, write out at least four different closed curves in terms of <m>B</m>, <m>Y</m>, and <m>M</m>. (Remember to consider orientation!)
-	        </p>
-	      </statement>
-        <answer>
-          <p>
-            <m>B+M, B+(-Y), Y+(-B), Y+M, (-M)+(-Y), B+(-Y)+(-M)+(-B), \ldots</m>
+            For this part, consider the curves in <xref ref="fig_Vector_StokesThm_curves_high_line">Figure</xref>, where the yellow curve is <m>Y</m>, the blue curve is <m>B</m>, and the magenta curve is <m>M</m>.
           </p>
-        </answer>
-        <solution>
-          <p>
-            There are many different curves you can make including <m>B+M, B+(-Y), Y+(-B), Y+M, (-M)+(-Y), B+(-Y)+(-M)+(-B), \ldots</m>
-          </p>
-        </solution>
-      </task>
-      <task>
-	      <statement>
-          <p>
-            Let <m>C_1=M+B</m> and <m>C_2=Y-B</m>. Describe the curve given by <m>C_1+C_2</m>.
-          </p>
-	      </statement>
-        <answer>
-          <p>
-            Travel M, then B, then Y, then B backwards.
-          </p>
-        </answer>
-        <solution>
-          <p>
-            Travel M, then B, then Y, then B backwards
-          </p>
-        </solution>
-      </task>
-      <task>
-	      <statement>
-          <p>
-            Write a couple of sentences explaining how the circulation around <m>C_1+C_2</m> would compare to the circulation around <m>C_1</m> and the circulation around <m>C_2</m>. Write an equation in terms of <m>\int_{C_1} \vF \cdot d\vr </m>, <m>\int_{C_2} \vF \cdot d\vr </m>, and <m>\int_{C_1+C_2} \vF \cdot d\vr </m>.
-          </p>
-        </statement>
-        <answer>
-          <p>
-            would be equal to the circulation around <m>M+Y</m>
-          </p>
-        </answer>
-        <solution>
-          <p>
-            Because we could separate the circulation into line integrals across each segment, the line integrals across <m>B</m> and <m>-B</m> would cancel out. Thus we would only have the circulation on <m>M+Y</m> left. 
-          </p>
-        </solution>
-      </task>
-      
-      <task>
-	      <statement>
-	        <p>
-            Explain how your arguments or equations from any of the parts above would or would not change if you considered the curves depicted in <xref ref="fig_Vector_StokesThm_curves_low_line" text="type-global"/>.</p>
-          <figure xml:id="fig_Vector_StokesThm_curves_low_line">
-            <caption>Three slightly different curves in space</caption>
+          <figure xml:id="fig_Vector_StokesThm_curves_high_line">
+            <caption>Three curves in space</caption>
             <image width="60%">
-              <description><p>A three dimensional plot of curves in space. A circular curve that reaches peaks and valleys twice each time around is split into yellow and magenta sections with the boundary occurring between the maximum and minimum values. A blue segment is drawn between the points where the yellow and magenta curves meet. </p></description>
-              <sageplot variant="3d" label="int_Vector_StokesThm_curves_low_line">
+              <description>
+                <p>
+                  A three dimensional plot of curves in space. A circular curve that reaches peaks and valleys twice each time around is split into yellow and magenta sections with the boundary occurring at the two maximum values. A blue segment is drawn between the points where the yellow and magenta curves meet.
+                </p>
+              </description>
+              <sageplot variant="3d" label="int_Vector_StokesThm_curves_high_line">
                 var('t')
-                plot1=parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,pi/4,5*pi/4),color="#D81B60",thickness=3)+parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,5*pi/4,9*pi/4),color="#FFC107",thickness=3)+parametric_plot3d((t,t,0),(t,-sqrt(2)/2,sqrt(2)/2),color="#1E88E5",thickness=3)+arrow3d((-.1,-.1,0),(.1,.1,0),color="#1E88E5")+arrow3d((cos(pi/2),sin(pi/2),cos(2*pi/2)),((cos(pi/2+0.2),sin(pi/2+0.2),cos(2*(pi/2+0.2)))),color="#D81B60")+arrow3d((cos(3*pi/2),sin(3*pi/2),cos(2*3*pi/2)),((cos(3*pi/2+0.2),sin(3*pi/2+0.2),cos(2*(3*pi/2+0.2)))),color="#FFC107")
-                plot1+=text3d("B",(0.1,0,0),color="#1E88E5")+text3d("M",(-0.8,-0.6,0.5),color="#D81B60")+text3d("Y",(0.5,-0.7,-0.5),color="#FFC107")
+                plot1=parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,0,pi),color="#D81B60",thickness=3)+parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,pi,2*pi),color="#FFC107",thickness=3)+parametric_plot3d((t,0,1),(t,-1,1),color="#1E88E5",thickness=3)+arrow3d((-.1,0,1),(.1,0,1),color="#1E88E5")+arrow3d((cos(pi/2),sin(pi/2),cos(2*pi/2)),((cos(pi/2+0.2),sin(pi/2+0.2),cos(2*(pi/2+0.2)))),color="#D81B60")+arrow3d((cos(3*pi/2),sin(3*pi/2),cos(2*3*pi/2)),((cos(3*pi/2+0.2),sin(3*pi/2+0.2),cos(2*(3*pi/2+0.2)))),color="#FFC107")
+                plot1+=text3d("B",(0.1,0,.9),color="#1E88E5")+text3d("Y",(-0.8,-0.6,0.5),color="#FFC107")+text3d("M",(0.5,0.7,-0.5),color="#D81B60",frame=False)
                 plot1
               </sageplot>
             </image>
           </figure>
-	      </statement>
+          <p>
+            You should also go back and refamiliarize yourself with our notation for combining paths (as used in line integrals) from <xref ref="path_convention"/>. In our convention, <m>Y+M</m> would be closed loop, but <m>Y-M</m> would not make sense because the segment <m>-M</m> does not begin where <m>Y</m> begins.
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Using the three segments in <xref ref="fig_Vector_StokesThm_curves_high_line"/>, write out at least four different closed curves in terms of <m>B</m>, <m>Y</m>, and <m>M</m>. (Remember to consider orientation!)
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>B+M, B+(-Y), Y+(-B), Y+M, (-M)+(-Y), B+(-Y)+(-M)+(-B), \ldots</m>
+            </p>
+          </answer>
+          <solution>
+            <p>
+              There are many different curves you can make including <m>B+M, B+(-Y), Y+(-B), Y+M, (-M)+(-Y), B+(-Y)+(-M)+(-B), \ldots</m>
+            </p>
+          </solution>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Let <m>C_1=M+B</m> and <m>C_2=Y-B</m>. Describe the curve given by <m>C_1+C_2</m>.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              Travel M, then B, then Y, then B backwards.
+            </p>
+          </answer>
+          <solution>
+            <p>
+              Travel M, then B, then Y, then B backwards
+            </p>
+          </solution>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Write a couple of sentences explaining how the circulation around <m>C_1+C_2</m> would compare to the circulation around <m>C_1</m> and the circulation around <m>C_2</m>. Write an equation in terms of <m>\int_{C_1} \vF \cdot d\vr </m>, <m>\int_{C_2} \vF \cdot d\vr </m>, and <m>\int_{C_1+C_2} \vF \cdot d\vr </m>.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              would be equal to the circulation around <m>M+Y</m>
+            </p>
+          </answer>
+          <solution>
+            <p>
+              Because we could separate the circulation into line integrals across each segment, the line integrals across <m>B</m> and <m>-B</m> would cancel out. Thus we would only have the circulation on <m>M+Y</m> left.
+            </p>
+          </solution>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Explain how your arguments or equations from any of the parts above would or would not change if you considered the curves depicted in <xref ref="fig_Vector_StokesThm_curves_low_line" text="type-global"/>.
+            </p>
+            <figure xml:id="fig_Vector_StokesThm_curves_low_line">
+              <caption>Three slightly different curves in space</caption>
+              <image width="60%">
+                <description>
+                  <p>
+                    A three dimensional plot of curves in space. A circular curve that reaches peaks and valleys twice each time around is split into yellow and magenta sections with the boundary occurring between the maximum and minimum values. A blue segment is drawn between the points where the yellow and magenta curves meet.
+                  </p>
+                </description>
+                <sageplot variant="3d" label="int_Vector_StokesThm_curves_low_line">
+                  var('t')
+                  plot1=parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,pi/4,5*pi/4),color="#D81B60",thickness=3)+parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,5*pi/4,9*pi/4),color="#FFC107",thickness=3)+parametric_plot3d((t,t,0),(t,-sqrt(2)/2,sqrt(2)/2),color="#1E88E5",thickness=3)+arrow3d((-.1,-.1,0),(.1,.1,0),color="#1E88E5")+arrow3d((cos(pi/2),sin(pi/2),cos(2*pi/2)),((cos(pi/2+0.2),sin(pi/2+0.2),cos(2*(pi/2+0.2)))),color="#D81B60")+arrow3d((cos(3*pi/2),sin(3*pi/2),cos(2*3*pi/2)),((cos(3*pi/2+0.2),sin(3*pi/2+0.2),cos(2*(3*pi/2+0.2)))),color="#FFC107")
+                  plot1+=text3d("B",(0.1,0,0),color="#1E88E5")+text3d("M",(-0.8,-0.6,0.5),color="#D81B60")+text3d("Y",(0.5,-0.7,-0.5),color="#FFC107",frame=False)
+                  plot1
+                </sageplot>
+              </image>
+            </figure>
+          </statement>
+          <answer>
+            <p>
+              orientation of blue would still cancel out
+            </p>
+          </answer>
+          <solution>
+            <p>
+              The line integral along <m>B</m> would still cancel out with the line integral along <m>-B</m>.
+            </p>
+          </solution>
+        </task>
+      </task>
+      <task xml:id="Stokes_PA_task2">
+        <statement>
+          <p>
+            Let <m>C</m> be the simple closed curve consisting of the yellow and magenta curves in <xref ref="fig_Vector_StokesThm_curves_high_line" text="type-global"/>. You can see <m>C</m> plotted in red in <xref ref="fig_Vector_StokesThm_fill_in_surfaces" text="type-global"/>. The drop-down allows you to select three different surfaces. You can visually verify that each of the three surfaces contains <m>C</m>. Notice that the scale on the <m>z</m>-axis changes as you select different surfaces.
+          </p>
+          <figure xml:id="fig_Vector_StokesThm_fill_in_surfaces">
+            <caption>Surfaces containing a common simple closed curve</caption>
+            <image width="60%">
+              <description>
+                <p>
+                  An interactive three dimensional plot with a circular curve that reaches peaks and valleys twice each time around is shown in red. A dropdown box at the top of the figure allows the user to select between three different gray surfaces that go through the red curve.
+                </p>
+              </description>
+              <sageplot variant="3d" label="int_Vector_StokesThm_pringle_surfaces">
+                var('q,t,s,x,y,z,r,theta')
+                def asdf6(q):
+                  plot1=parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,0,2*pi),color="red",thickness=3)
+                  if(sign(q-1)==-1):
+                    param(s,t)=(s*cos(t),s*sin(t),q*s^2*(cos(t)^2-sin(t)^2)+(1-q)*(-cos(pi*s))*(cos(2*t)));
+                  else:
+                    q=q-1;param(s,t)=(s*cos(t),s*sin(t),q*(-cos(pi*s))*(cos(2*t))+(1-q)*(s^2)*(cos(2*t)));
+                  n=6;m=9;a1=0;b1=0;b2=2*pi;asp=[1,1,1];a2=1.5;
+                  c1="lightblue"; c2="gray"; c3="gray"; o1=0.6; o2=0.5; o3=0.5;
+                  plot1+=parametric_plot3d(param(s,t),(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,aspect_ratio=asp)
+                  for i in range(n+1):
+                    sv=a1+i/n*(a2-a1)
+                    plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+                  for i in range(m+1):
+                    tv=b1+i/m*(b2-b1)
+                    plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                  return plot1
+                frames=[asdf6(i/10) for i in range(0,21)]
+                plot123=animate(frames).interactive(delay=50,auto_play=False)
+                plot123
+              </sageplot>
+            </image>
+          </figure>
+          <p/>
+          <p>
+            The simple closed curve consisting of the yellow and magenta curves in <xref ref="fig_Vector_StokesThm_curves_high_line" text="type-global"/> can be parameterized by <m>\langle \cos(t), \sin(t), \cos(2t)\rangle </m> with <m>0\leq t\leq 2 \pi</m>. Let <m>C_3 = Y+M</m>. Use the given parameterization of <m>C_3</m> to show that <m>C_3</m> is on each of the following surfaces:
+            <ul>
+              <li><m>x^2-y^2=z</m></li>
+              <li><m>z=x^4-y^4</m></li>
+              <li><m>z=1-2y^2</m></li>
+              <li><m>z=-\cos(\pi \sqrt{x^2+y^2})(x^2-y^2)</m></li>
+            </ul>
+          </p>
+        </statement>
         <answer>
           <p>
-            orientation of blue would still cancel out
+            Substituting <m>x= \cos(t),  y=\sin(t), z=\cos(2t) </m> will satisfy all equations.
           </p>
         </answer>
         <solution>
           <p>
-            The line integral along <m>B</m> would still cancel out with the line integral along <m>-B</m>. 
+            Substituting <m>x= \cos(t),  y=\sin(t), z=\cos(2t) </m> gives the following equations:
+            <ul>
+              <li><m>x^2-y^2=(\cos(t))^2-(\sin(t))^2= \cos(2t) =z</m> by trig identity</li>
+              <li><m>x^4-y^4 = (x^2-y^2)(x^2+y^2)=[(\cos(t))^2-(\sin(t))^2]((\cos(t))^2+(\sin(t))^2)= \cos(2t) (1) =z</m></li>
+              <li><m>1-2y^2= (\cos(t))^2+(\sin(t))^2 -2(\sin(t)^2)= (\cos(t))^2-(\sin(t))^2= \cos(2t) =z </m></li>
+              <li><m>-\cos(\pi \sqrt{x^2+y^2})(x^2-y^2) = -\cos(\pi \sqrt{(\cos(t))^2+(\sin(t))^2}) (\cos(t))^2-(\sin(t))^2= -\cos(\pi) \cos(2t) =z</m></li>
+            </ul>
           </p>
         </solution>
       </task>
-    </task>
-    <task xml:id="Stokes_PA_task2">
-      <statement>
-        <p>
-          Let <m>C</m> be the simple closed curve consisting of the yellow and magenta curves in <xref ref="fig_Vector_StokesThm_curves_high_line" text="type-global"/>. You can see <m>C</m> plotted in red in <xref ref="fig_Vector_StokesThm_fill_in_surfaces" text="type-global"/>. The drop-down allows you to select three different surfaces. You can visually verify that each of the three surfaces contains <m>C</m>. Notice that the scale on the <m>z</m>-axis changes as you select different surfaces.
-        </p>
-      <figure xml:id="fig_Vector_StokesThm_fill_in_surfaces">
-        <caption>Surfaces containing a common simple closed curve</caption>
-        <image width="60%">
-          <description><p>An interactive three dimensional plot with a circular curve that reaches peaks and valleys twice each time around is shown in red. A dropdown box at the top of the figure allows the user to select between three different gray surfaces that go through the red curve. </p></description>
-          <sageplot variant="3d" label="int_Vector_StokesThm_pringle_surfaces">
-            var('q,t,s,x,y,z,r,theta')
-            def asdf6(q):
-              plot1=parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,0,2*pi),color="red",thickness=3)
-              if(sign(q-1)==-1):
-                param(s,t)=(s*cos(t),s*sin(t),q*s^2*(cos(t)^2-sin(t)^2)+(1-q)*(-cos(pi*s))*(cos(2*t)));
-              else:
-                q=q-1;param(s,t)=(s*cos(t),s*sin(t),q*(-cos(pi*s))*(cos(2*t))+(1-q)*(s^2)*(cos(2*t)));
-              n=6;m=9;a1=0;b1=0;b2=2*pi;asp=[1,1,1];a2=1.5;
-              c1="lightblue"; c2="gray"; c3="gray"; o1=0.6; o2=0.5; o3=0.5;
-              plot1+=parametric_plot3d(param(s,t),(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,aspect_ratio=asp)
-              for i in range(n+1):
-                sv=a1+i/n*(a2-a1)
-                plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-              for i in range(m+1):
-                tv=b1+i/m*(b2-b1)
-                plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              return plot1
-            frames=[asdf6(i/10) for i in range(0,21)]
-            plot123=animate(frames).interactive(delay=50,auto_play=False)
-            plot123
-          </sageplot>
-        </image>
-      </figure>
-      <p/>
-      <p>
-        The simple closed curve consisting of the yellow and magenta curves in <xref ref="fig_Vector_StokesThm_curves_high_line" text="type-global"/> can be parameterized by <m>\langle \cos(t), \sin(t), \cos(2t)\rangle </m> with <m>0\leq t\leq 2 \pi</m>. Let <m>C_3 = Y+M</m>. Use the given parameterization of <m>C_3</m> to show that <m>C_3</m> is on each of the following surfaces:
-        <ul>
-          <li><m>x^2-y^2=z</m></li>
-          <li><m>z=x^4-y^4</m></li>
-          <li><m>z=1-2y^2</m></li>
-          <li><m>z=-\cos(\pi \sqrt{x^2+y^2})(x^2-y^2)</m></li>
-        </ul>
-      </p>
-      </statement>
-      <answer>
-        <p>
-          Substituting <m>x= \cos(t),  y=\sin(t), z=\cos(2t) </m> will satisfy all equations.
-        </p>
-      </answer>
-      <solution>
-        <p>
-          Substituting <m>x= \cos(t),  y=\sin(t), z=\cos(2t) </m> gives the following equations:
-          <ul>
-            <li><m>x^2-y^2=(\cos(t))^2-(\sin(t))^2= \cos(2t) =z</m> by trig identity</li>
-            <li><m>x^4-y^4 = (x^2-y^2)(x^2+y^2)=[(\cos(t))^2-(\sin(t))^2]((\cos(t))^2+(\sin(t))^2)= \cos(2t) (1) =z</m></li>
-            <li><m>1-2y^2= (\cos(t))^2+(\sin(t))^2 -2(\sin(t)^2)= (\cos(t))^2-(\sin(t))^2= \cos(2t) =z </m></li>
-            <li><m>-\cos(\pi \sqrt{x^2+y^2})(x^2-y^2) = -\cos(\pi \sqrt{(\cos(t))^2+(\sin(t))^2}) (\cos(t))^2-(\sin(t))^2= -\cos(\pi) \cos(2t) =z</m></li>
-          </ul>
-        </p>
-      </solution>
-    </task>
-  </exploration>
- 
-</subsection>
-<subsection xml:id="SS_Vector_StokesThm_Development">
-  <title>Circulation in three dimensions and Stokes' Theorem</title>
-  <p>
-    In <xref ref="Stokes_PA_task2" text="phrase-global"/>, we saw that a simple closed curve in <m>\R^3</m> can bound many different surfaces. For now, however, we want to focus on a smooth surface <m>S</m> in <m>\R^3</m> that has a well-defined normal vector <m>\vn</m> at every point and a boundary curve <m>C</m>. We will use the normal vector to define an orientation of <m>C</m> so that if a person were to walk along <m>C</m> in the direction of the orientation with the top of their head pointing in the direction of <m>\vn</m>, their left arm would be over the surface <m>S</m>. Notice that this is the same convention that we used with <xref ref="thm_Green" text="title"/> if we assume that the
-    normal vector being used is <m>\vk</m>.
-  </p>
-
-  <p>
-    In <xref ref="fig_Vector_StokesThm_surface_boundary" text="type-global"/>, we show the curve <m>C</m> from <xref ref="PA_Vector_StokesThm" text="type-global"/> in magenta as well as a surface <m>S</m> that has <m>C</m> as its boundary. The chosen normal vector <m>\vn</m> to <m>S</m> is shown, as is the orientation of <m>C</m> that matches <m>\vn</m>.
-  </p>
-
-  <figure xml:id="fig_Vector_StokesThm_surface_boundary">
-    <caption>A surface <m>S</m> (and normal vector) bounded by an oriented simple closed curve <m>C</m></caption>
-    <image width="60%">
-        <description><p>A three dimensional plot of a circular curve that reaches peaks and valleys twice each time around is shown in magenta. A gray surface saddle surface is shown with the magenta curves shown as the boundary of this surface. A blue vector is shown perpendicular to the gray surface.  </p></description>
+    </exploration>
+  </subsection>
+  <subsection xml:id="SS_Vector_StokesThm_Development">
+    <title>Circulation in three dimensions and Stokes' Theorem</title>
+    <p>
+      In <xref ref="Stokes_PA_task2" text="phrase-global"/>, we saw that a simple closed curve in <m>\R^3</m> can bound many different surfaces. For now, however, we want to focus on a smooth surface <m>S</m> in <m>\R^3</m> that has a well-defined normal vector <m>\vn</m> at every point and a boundary curve <m>C</m>. We will use the normal vector to define an orientation of <m>C</m> so that if a person were to walk along <m>C</m> in the direction of the orientation with the top of their head pointing in the direction of <m>\vn</m>, their left arm would be over the surface <m>S</m>. Notice that this is the same convention that we used with <xref ref="thm_Green" text="title"/> if we assume that the normal vector being used is <m>\vk</m>.
+    </p>
+    <p>
+      In <xref ref="fig_Vector_StokesThm_surface_boundary" text="type-global"/>, we show the curve <m>C</m> from <xref ref="PA_Vector_StokesThm" text="type-global"/> in magenta as well as a surface <m>S</m> that has <m>C</m> as its boundary. The chosen normal vector <m>\vn</m> to <m>S</m> is shown, as is the orientation of <m>C</m> that matches <m>\vn</m>.
+    </p>
+    <figure xml:id="fig_Vector_StokesThm_surface_boundary">
+      <caption>A surface <m>S</m> (and normal vector) bounded by an oriented simple closed curve <m>C</m></caption>
+      <image width="60%">
+        <description>
+          <p>
+            A three dimensional plot of a circular curve that reaches peaks and valleys twice each time around is shown in magenta. A gray surface saddle surface is shown with the magenta curves shown as the boundary of this surface. A blue vector is shown perpendicular to the gray surface.
+          </p>
+        </description>
         <sageplot variant="3d" label="int_Vector_StokesThm_surface_boundary">
           var('x,y,z,r,s,t')
           from sage.plot.plot3d.plot3d import axes
@@ -239,11 +250,11 @@
           c1="lightblue"; c2="gray"; c3="gray"; o1=0.7; o2=0.7; o3=0.7;
           plot1+=parametric_plot3d(param(s,t),(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,aspect_ratio=asp)
           for i in range(n+1):
-              sv=a1+i/n*(a2-a1)
-              plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            sv=a1+i/n*(a2-a1)
+            plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
           for i in range(m+1):
-              tv=b1+i/m*(b2-b1)
-              plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            tv=b1+i/m*(b2-b1)
+            plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
           surface=vector((r*cos(t),r*sin(t),r^2*(cos(t)^2-sin(t)^2)))
           curve=vector((cos(t),sin(t),cos(2*t)))
           rtan=surface.diff(r)
@@ -252,166 +263,165 @@
           unit_normal = normal/normal.norm()
           pos=(0,0,0)
           plot1+=parametric_plot3d(curve,(t,0,2*pi),color="#D81B60",thickness=3,viewpoint=[[-0.1887,-0.524,-0.8305],146.71])
-          plot1+=arrow3d(surface(r=0.5,t=pi/3),unit_normal(r=0.5,t=pi/3),color="#1E88E5")+arrow3d(curve(t=0.5),curve(t=0.55),color="#D81B60")
+          plot1+=arrow3d(surface(r=0.5,t=pi/3),unit_normal(r=0.5,t=pi/3),color="#1E88E5")+arrow3d(curve(t=0.5),curve(t=0.6),color="#D81B60")
           plot1
         </sageplot>
       </image>
-    
-  </figure>
-  <p>
-    Thinking back to <xref ref="thm_Green" text="title"/>, our main idea was that we could calculate the circulation around a simple closed curve in <m>\R^2</m> by taking the double integral of the circulation density over the region bounded by the curve. As we saw in <xref ref="PA_Vector_StokesThm" text="type-global"/>, we can break up <m>\oint_C\vF\cdot d\vr</m> into line integrals around other simple closed curves so that overlapping portions are oriented oppositely just as we did with the square grid for Green's Theorem. To find a three-dimensional analog of Green's Theorem, we require that a simple closed curve <m>C</m> in three dimensions bound a smooth surface <m>S</m> with a normal vector <m>\vn</m>. In doing this, we can choose our <q>smaller</q> curves similar to the squares we used in Green's Theorem to lie on the surface <m>S</m>. This gives us almost all the ingredients used in Green's Theorem, but we still need to find a suitable replacement for the circulation density.
-  </p>
-  
-  <p>
-    As we saw in <xref ref="S_Vector_Curl" text="type-global"/>, the curl of a vector field in <m>\R^3</m> measures the rotation of the vector field. <xref ref="thm_Vector_Curl_rot_strength" text="type-global"/> says that for a unit vector <m>\vecv</m>, the scalar <m>(\curl(\vF)(a,b,c))\cdot \vecv</m> measures the rotational strength of <m>\vF</m> at the point <m>(a,b,c)</m> around the axis defined by <m>\vecv</m>. When <m>\vecv</m> is the normal vector to the surface <m>S</m> at the point <m>(a,b,c)</m>, we have the appropriate analog for the circulation density of <m>\vF</m> on <m>S</m> at <m>(a,b,c)</m>. Thus, the equivalent idea to integrating the circulation density of a two-dimensional vector field over a region in the plane is calculating the flux integral <m>\iint_D \curl(\vF)\cdot (\vr_s\times \vr_t)\, dA</m>, where <m>\vr(s,t)</m> on the domain <m>D</m> that gives a parameterization of the smooth surface <m>S</m>.
-  </p>
-  <p>
-    A rigorous proof of the following theorem is beyond the scope of this text. However, <xref ref="Stokes_PA_task1" text="phrase-global"/> and our discussion of <xref ref="thm_Green" text="title"/> provide an intuitive description of why this theorem is true.
-  </p>
-  <theorem xml:id="thm_Stokes">
-    <title>Stokes' Theorem</title>
-    <statement>  
-      <p>
-        Let <m>S</m> be a smooth surface in <m>\R^3</m> with a simple closed curve <m>C</m> as its boundary. Let <m>\vF</m> be a vector field that is smooth on <m>S</m> and <m>C</m>. Suppose that <m>\vr(s,t)</m> on the domain <m>D</m> gives a parametrization of <m>S</m> for which <m>C</m> is oriented so that a person walking along <m>C</m> in the direction of its orientation and head pointing in the direction of the normal vector <m>\vr_s\times \vr_t</m> would have their left hand above <m>S</m>. In this setting, the circulation of <m>\vF</m> along <m>C</m> is equal to the flux of <m>\curl(\vF)</m> through <m>S</m>. That is,
-        <md>
-          \oint\limits_C \vF\cdot d\vr = \iint\limits_{D} (\curl(\vF))\cdot	(\vr_s\times\vr_t)\, dA
-        </md>.
-      </p>
-    </statement>
-  </theorem>
-</subsection>
+    </figure>
+    <p>
+      Thinking back to <xref ref="thm_Green" text="title"/>, our main idea was that we could calculate the circulation around a simple closed curve in <m>\R^2</m> by taking the double integral of the circulation density over the region bounded by the curve. As we saw in <xref ref="PA_Vector_StokesThm" text="type-global"/>, we can break up <m>\oint_C\vF\cdot d\vr</m> into line integrals around other simple closed curves so that overlapping portions are oriented oppositely just as we did with the square grid for Green's Theorem. To find a three-dimensional analog of Green's Theorem, we require that a simple closed curve <m>C</m> in three dimensions bound a smooth surface <m>S</m> with a normal vector <m>\vn</m>. In doing this, we can choose our <q>smaller</q> curves similar to the squares we used in Green's Theorem to lie on the surface <m>S</m>. This gives us almost all the ingredients used in Green's Theorem, but we still need to find a suitable replacement for the circulation density.
+    </p>
+    <p>
+      As we saw in <xref ref="S_Vector_Curl" text="type-global"/>, the curl of a vector field in <m>\R^3</m> measures the rotation of the vector field. <xref ref="thm_Vector_Curl_rot_strength" text="type-global"/> says that for a unit vector <m>\vecv</m>, the scalar <m>(\curl(\vF)(a,b,c))\cdot \vecv</m> measures the rotational strength of <m>\vF</m> at the point <m>(a,b,c)</m> around the axis defined by <m>\vecv</m>. When <m>\vecv</m> is the normal vector to the surface <m>S</m> at the point <m>(a,b,c)</m>, we have the appropriate analog for the circulation density of <m>\vF</m> on <m>S</m> at <m>(a,b,c)</m>. Thus, the equivalent idea to integrating the circulation density of a two-dimensional vector field over a region in the plane is calculating the flux integral <m>\iint_D \curl(\vF)\cdot (\vr_s\times \vr_t)\, dA</m>, where <m>\vr(s,t)</m> on the domain <m>D</m> that gives a parameterization of the smooth surface <m>S</m>.
+    </p>
+    <p>
+      A rigorous proof of the following theorem is beyond the scope of this text. However, <xref ref="Stokes_PA_task1" text="phrase-global"/> and our discussion of <xref ref="thm_Green" text="title"/> provide an intuitive description of why this theorem is true.
+    </p>
+    <theorem xml:id="thm_Stokes">
+      <title>Stokes' Theorem</title>
+      <statement>
+        <p>
+          Let <m>S</m> be a smooth surface in <m>\R^3</m> with a simple closed curve <m>C</m> as its boundary. Let <m>\vF</m> be a vector field that is smooth on <m>S</m> and <m>C</m>. Suppose that <m>\vr(s,t)</m> on the domain <m>D</m> gives a parametrization of <m>S</m> for which <m>C</m> is oriented so that a person walking along <m>C</m> in the direction of its orientation and head pointing in the direction of the normal vector <m>\vr_s\times \vr_t</m> would have their left hand above <m>S</m>. In this setting, the circulation of <m>\vF</m> along <m>C</m> is equal to the flux of <m>\curl(\vF)</m> through <m>S</m>. That is,
+          <md>
+            \oint\limits_C \vF\cdot d\vr = \iint\limits_{D} (\curl(\vF))\cdot	(\vr_s\times\vr_t)\, dA
+          </md>.
+        </p>
+      </statement>
+    </theorem>
+  </subsection>
   <subsection xml:id="SS_Vector_StokesThm_Verify">
     <title>Verifying and Applying Stokes' Theorem</title>
     <p>
       In this subsection, we will look at some examples and activities that will verify Stokes' Theorem by calculation both side for a few different situations.
     </p>
-  <example xml:id="verifyStokes">
-    <introduction>
-      <p>
-        In this example, we will verify Stoke's Theorem for the curve used in <xref ref="PA_Vector_StokesThm"/> using the parameterization and surfaces from <xref ref="Stokes_PA_task2" text="phrase-global"/>. We will use the vector field <m>\vF=\langle z-x, y+z, xy \rangle </m> throughout this problem. 
-      </p>
-    </introduction>
-    <task xml:id="verifyStokespart1">
-      <statement>
+    <example xml:id="verifyStokes">
+      <introduction>
         <p>
-          We first calculate the circulation of <m>\vF=\langle z-x, y+z, xy \rangle </m> around the curve <m>C</m> with parameterization given by <m>\vr(t)= \langle \cos(t), \sin(t), \cos(2t)\rangle </m> with <m>0\leq t\leq 2 \pi</m>. Note here that <m>\vr'(t)= \langle -\sin(t), \cos(t), -2 \sin(2t) \rangle </m>. Applying <xref ref="thm_LineIntParam"/> to calculate the circulation, we have
-          <md>
-            <mrow>
+          In this example, we will verify Stoke's Theorem for the curve used in <xref ref="PA_Vector_StokesThm"/> using the parameterization and surfaces from <xref ref="Stokes_PA_task2" text="phrase-global"/>. We will use the vector field <m>\vF=\langle z-x, y+z, xy \rangle </m> throughout this problem.
+        </p>
+      </introduction>
+      <task xml:id="verifyStokespart1">
+        <statement>
+          <p>
+            We first calculate the circulation of <m>\vF=\langle z-x, y+z, xy \rangle </m> around the curve <m>C</m> with parameterization given by <m>\vr(t)= \langle \cos(t), \sin(t), \cos(2t)\rangle </m> with <m>0\leq t\leq 2 \pi</m>. Note here that <m>\vr'(t)= \langle -\sin(t), \cos(t), -2 \sin(2t) \rangle </m>. Applying <xref ref="thm_LineIntParam"/> to calculate the circulation, we have
+            <md>
+              <mrow>
               \int_C \vF \cdot d\vr = \amp \int_0^{2\pi} \langle \cos(2t)-\cos(t),\sin(t)+\cos(2t),\cos(t)\sin(t) \rangle
             </mrow>
-            <mrow>
+              <mrow>
               \amp \quad \cdot \langle -\sin(t), \cos(t), -2 \sin(2t) \rangle \, dt
             </mrow>
             </md>
-          If you were to write out this dot product and combine like terms, then you would be left with four terms. Each of these can be evaluated using a few trig identities and substitutions. In fact, three of the four terms will correspond to functions that have as much area below the axis as above and thus will have integrals of zero.
-          <md>
-            <mrow>\int_C \vF \cdot d\vr = \amp \int_0^{2\pi} 2\cos(t)\sin(t) \, dt </mrow>
-            <mrow> \amp - \int_0^{2\pi} \cos(2t)\sin(t) \, dt </mrow>
-            <mrow> \amp + \int_0^{2\pi} \cos(2t)\cos(t) \, dt </mrow>
-            <mrow> \amp - \int_0^{2\pi} 2\cos(t)\sin(t)\sin(2t) \, dt </mrow>
-            <mrow> \amp = 0 -0 + 0 -\pi = -\pi </mrow>
-          </md>
-          The circulation of <m>\vF</m> around <m>C_3</m> is <m>-\pi</m>. This result being negative means that more of the vector field moves opposite the direction of travel given by the parameterization. 
-        </p>
-      </statement>
-    </task>
-    <task xml:id="verifyStokespart2">
-      <statement>
-        <p>
-          In this part, we will calculate the flux of <m>\curl(\vF) </m> through a surface with boundary <m>C</m>. As demonstrated by <xref ref="Stokes_PA_task2" text="phrase-global"/>, there are several different surfaces that we can use in this problem. For our first case, we will use the part of the surface <m>z=1-2y^2</m> that is bounded by <m>C</m> as shown in <xref ref="fig_stokes_example_12y2"/>. This surface can be parameterized by <m>\vr(s,t)=\langle s\cos(t),s\sin(t), 1-2 s^2 \sin(t)^2 \rangle </m> with <m>0\leq s\leq 1</m> and <m>0\leq t\leq 2\pi</m>. 
-        </p>
-        <figure xml:id="fig_stokes_example_12y2">
-          <caption>A portion of the surface <m>z=1-2y^2</m> bounded by <m>C</m></caption>
-          <image width="60%">
-            <description><p> </p></description>
-            <sageplot variant="3d" label="int_Vector_StokesThm_verify1">
-              var('x,y,z,r,s,t')
-              from sage.plot.plot3d.plot3d import axes
-              scale=2
-              plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-              param(s,t)=(s*cos(t),s*sin(t),1-2*s^2*sin(t)^2);
-              n=6;m=9;a1=0;b1=0;b2=2*pi;asp=[1,1,1];a2=1;
-              c1="lightblue"; c2="gray"; c3="gray"; o1=0.6; o2=0.5; o3=0.5;
-              plot1+=parametric_plot3d(param(s,t),(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,aspect_ratio=asp)
-              for i in range(n+1):
-                sv=a1+i/n*(a2-a1)
-                plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-              for i in range(m+1):
-                tv=b1+i/m*(b2-b1)
-                plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              plot1+=parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,0,2*pi),color="red",thickness=2)
-              plot1
-            </sageplot>
-          </image>
-        </figure>
-        <p> Using our parameterization, we have the following for the partial derivative functions and the corresponding normal vector:
-          <md>
-            <mrow>\vr_s(s,t) \amp =\langle \cos(t), \sin(t),-4s\sin(t)^2\rangle </mrow>
-            <mrow>\vr_r(s,t) \amp =\langle -s\sin(t), s\cos(t),-4s^2\sin(t)\cos(t)\rangle </mrow>
-            <mrow>\vw=\vr_s \times \vr_t \amp =\langle -4s^2\sin(t)^2\cos(t)+4s^2\sin(t)^2\cos(t) , </mrow>
-            <mrow> \amp \quad \quad  4s^2\cos(t)^2\sin(t)+4s^2\sin(t)^2\sin(t), s \cos(t)^2 + s \sin(t)^2 \rangle </mrow>
-            <mrow> \amp = \langle 0, 4s^2\sin(t), s \rangle </mrow>
-          </md>
-          
-          In particular, our parameterization yields <m>\vr_s \times \vr_t \, dA = \langle 0,4s\sin(t), 1 \rangle s \, ds dt</m>. Since we used polar coordinates as our parameter, <m> dA = s ds dt</m>.
-        </p>
-        <aside>
-          <p>
-          If you completed <xref ref="act_Vector_FluxInt_Function" text="type-local"/> of <xref ref="S_Vector_FluxInt"/>, you may recognize our calculation of <m>\vr_s \times \vr_t</m> as fitting the following form: If <m>z=f(x,y)</m>, then <m>\vr_s \times \vr_t \, dA</m> is of the form <m> \langle -\dfrac{\partial f}{\partial x},-\dfrac{\partial f}{\partial y}, 1 \rangle \, dA</m>. 
+            If you were to write out this dot product and combine like terms, then you would be left with four terms. Each of these can be evaluated using a few trig identities and substitutions. In fact, three of the four terms will correspond to functions that have as much area below the axis as above and thus will have integrals of zero.
+            <md>
+              <mrow>\int_C \vF \cdot d\vr = \amp \int_0^{2\pi} 2\cos(t)\sin(t) \, dt </mrow>
+              <mrow> \amp - \int_0^{2\pi} \cos(2t)\sin(t) \, dt </mrow>
+              <mrow> \amp + \int_0^{2\pi} \cos(2t)\cos(t) \, dt </mrow>
+              <mrow> \amp - \int_0^{2\pi} 2\cos(t)\sin(t)\sin(2t) \, dt </mrow>
+              <mrow> \amp = 0 -0 + 0 -\pi = -\pi </mrow>
+            </md>
+            The circulation of <m>\vF</m> around <m>C_3</m> is <m>-\pi</m>. This result being negative means that more of the vector field moves opposite the direction of travel given by the parameterization.
           </p>
-        </aside>
-        <p>
-          The next step in setting up the flux integral on the right side of Stokes' Theorem is calculating the curl of <m>\vF</m>. Since <m>\vF=\langle z-x, y+z, xy \rangle </m>, <m>\curl(\vF)=\langle x-1,1-y,0 \rangle </m> and converting to <m>s</m> and <m>t</m> gives <m>\curl(\vF) (s,t)=\langle s\cos(t)-1,1-s\sin(t),0 \rangle </m>. Now we are able to apply <xref ref="thm_flux_int_calc"/>, which give the following iterated integral:
-          <md>
-            \int_0^1 \int_0^{2\pi} \langle s\cos(t)-1,1-s\sin(t),0 \rangle \cdot \langle 0,4s\sin(t), 1 \rangle s \, dt\, ds
-          </md>.
-          Evaluating this dot product and computing each integral gives 
-          <md>
-            \int_0^1 \int_0^{2\pi} -4s^3 \sin(t)^2 + 4s^2 \sin(t) \, dt ds = -\pi
-          </md>,
-          which matches our result for the calculation of the circulation around <m>C</m>. 
-        </p>
-      </statement>
-    </task>
-    <task xml:id="verifyStokespart3">
-      <statement>
-        <p>
-          As we saw in <xref ref="Stokes_PA_task2" text="phrase-global"/> there is more than one surface that has <m>C</m> as a boundary. We will calculate the flux integral (the right side of Stokes' Theorem) for a different surface to help motivate why it will not matter which surface we use (as long as we have the correct orientation and boundary). For this part we will use the surface <m>z=x^2-y^2</m>, which will be parameterized by <m>\vr(s,t)=\langle s\cos(t),s\sin(t),  s^2 (\cos(t)^2-\sin(t)^2) \rangle </m> with <m>0\leq s\leq 1</m> and <m>0\leq t\leq 2\pi</m>. Additionally, we will use the trig identity <m>\cos(2t)=\cos(t)^2-\sin(t)^2 </m> to write the last component of our parameterization as <m>s^2 \cos(2t)</m>. 
-        </p>
-        <p>
-          Using our parameterization, we have the following for the partial derivative functions and the corresponding normal vector:
-          <md>
-            <mrow>\vr_s(s,t) \amp =\langle \cos(t), \sin(t),2s\cos(2t)\rangle </mrow>
-            <mrow>\vr_r(s,t) \amp =\langle -s\sin(t), s\cos(t),-2s^2\sin(2t)\rangle </mrow>
-            <mrow>\vw=\vr_s \times \vr_t \amp =\langle -2s^2\sin(2t)\sin(t)-2s^2\cos(2t)\cos(t) , </mrow>
-            <mrow> \amp \quad \quad  2s^2\cos(t)\sin(2t)-2s^2\sin(t)\cos(2t), s \cos(t)^2 + s \sin(t)^2 \rangle </mrow>
-            <mrow> \amp = \langle -2s^2 \cos(t), 2s^2 \sin(t), s \rangle </mrow>
-          </md>
-          (There are a number of equivalent algebraic simplifications that can be done here by choosing different trigonometric identities.)
-        </p>
-        <p>
-          Now we are ready to set up the flux integral as the following iterated integral:
-          <md>
-            \int_0^1 \int_0^{2\pi} \langle s\cos(t)-1,1-s\sin(t),0 \rangle \cdot \langle -2s^2 \cos(t), 2s^2 \sin(t), s \rangle  \, dt\, ds
-          </md>
-          You probably noticed that this integral looks slightly more complicated than our work in the previous part, but if we are consistent, we should get the same result. Evaluating this dot product and computing each integral gives
-          <md>
-            <mrow>\amp \int_0^1 \int_0^{2\pi} (-2s^2 \cos(t))(s\cos(t)-1) + (2s^2 \sin(t))(1-s\sin(t)) \, dt\, ds </mrow>
-            <mrow>=\amp \int_0^1 \int_0^{2\pi} -2s^3 \cos(t)^2 + 2s^2 \cos(t) + 2s^2 \sin(t) -2s^3\sin(t)^2 \, dt\, ds </mrow>
-            <mrow>=\amp \int_0^1 \int_0^{2\pi} -2s^3  + 2s^2 \cos(t) + 2s^2 \sin(t)  \, dt\, ds </mrow>
-          </md>.
-          Because both sine and cosine will integrate to zero over the interval from <m>0</m> to <m>2\pi</m>, we only need to evaluate 
-          <md>2 \pi \int_0^1  -2s^3  \, ds= -\pi</md>,
-          which gives exactly the same result as our circulation integral <em>and</em> our flux integral with the other surface. 
-        </p>
-      </statement>
-    </task>
-  </example>
-  <p>
-    We close this subsection with a pair of activities. The first focuses on calculating both of the integrals in <xref ref="thm_Stokes" text="title"/>. The second asks you to calculate some line integrals along simple closed curves and gives you the discretion to choose the best method to use for this (as well as the best surface to use, if you choose Stokes' Theorem).
+        </statement>
+      </task>
+      <task xml:id="verifyStokespart2">
+        <statement>
+          <p>
+            In this part, we will calculate the flux of <m>\curl(\vF) </m> through a surface with boundary <m>C</m>. As demonstrated by <xref ref="Stokes_PA_task2" text="phrase-global"/>, there are several different surfaces that we can use in this problem. For our first case, we will use the part of the surface <m>z=1-2y^2</m> that is bounded by <m>C</m> as shown in <xref ref="fig_stokes_example_12y2"/>. This surface can be parameterized by <m>\vr(s,t)=\langle s\cos(t),s\sin(t), 1-2 s^2 \sin(t)^2 \rangle </m> with <m>0\leq s\leq 1</m> and <m>0\leq t\leq 2\pi</m>.
+          </p>
+          <figure xml:id="fig_stokes_example_12y2">
+            <caption>A portion of the surface <m>z=1-2y^2</m> bounded by <m>C</m></caption>
+            <image width="60%">
+              <description><p/></description>
+              <sageplot variant="3d" label="int_Vector_StokesThm_verify1">
+                var('x,y,z,r,s,t')
+                from sage.plot.plot3d.plot3d import axes
+                scale=2
+                plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+                param(s,t)=(s*cos(t),s*sin(t),1-2*s^2*sin(t)^2);
+                n=6;m=9;a1=0;b1=0;b2=2*pi;asp=[1,1,1];a2=1;
+                c1="lightblue"; c2="gray"; c3="gray"; o1=0.6; o2=0.5; o3=0.5;
+                plot1+=parametric_plot3d(param(s,t),(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,aspect_ratio=asp)
+                for i in range(n+1):
+                  sv=a1+i/n*(a2-a1)
+                  plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+                for i in range(m+1):
+                  tv=b1+i/m*(b2-b1)
+                  plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                plot1+=parametric_plot3d((cos(t),sin(t),cos(2*t)),(t,0,2*pi),color="red",thickness=2)
+                plot1
+              </sageplot>
+            </image>
+          </figure>
+          <p>
+            Using our parameterization, we have the following for the partial derivative functions and the corresponding normal vector:
+            <md>
+              <mrow>\vr_s(s,t) \amp =\langle \cos(t), \sin(t),-4s\sin(t)^2\rangle </mrow>
+              <mrow>\vr_r(s,t) \amp =\langle -s\sin(t), s\cos(t),-4s^2\sin(t)\cos(t)\rangle </mrow>
+              <mrow>\vw=\vr_s \times \vr_t \amp =\langle -4s^2\sin(t)^2\cos(t)+4s^2\sin(t)^2\cos(t) , </mrow>
+              <mrow> \amp \quad \quad  4s^2\cos(t)^2\sin(t)+4s^2\sin(t)^2\sin(t), s \cos(t)^2 + s \sin(t)^2 \rangle </mrow>
+              <mrow> \amp = \langle 0, 4s^2\sin(t), s \rangle </mrow>
+            </md>
+            In particular, our parameterization yields <m>\vr_s \times \vr_t \, dA = \langle 0,4s\sin(t), 1 \rangle s \, ds dt</m>. Since we used polar coordinates as our parameter, <m> dA = s ds dt</m>.
+          </p>
+          <aside>
+            <p>
+              If you completed <xref ref="act_Vector_FluxInt_Function" text="type-local"/> of <xref ref="S_Vector_FluxInt"/>, you may recognize our calculation of <m>\vr_s \times \vr_t</m> as fitting the following form: If <m>z=f(x,y)</m>, then <m>\vr_s \times \vr_t \, dA</m> is of the form <m> \langle -\dfrac{\partial f}{\partial x},-\dfrac{\partial f}{\partial y}, 1 \rangle \, dA</m>.
+            </p>
+          </aside>
+          <p>
+            The next step in setting up the flux integral on the right side of Stokes' Theorem is calculating the curl of <m>\vF</m>. Since <m>\vF=\langle z-x, y+z, xy \rangle </m>, <m>\curl(\vF)=\langle x-1,1-y,0 \rangle </m> and converting to <m>s</m> and <m>t</m> gives <m>\curl(\vF) (s,t)=\langle s\cos(t)-1,1-s\sin(t),0 \rangle </m>. Now we are able to apply <xref ref="thm_flux_int_calc"/>, which give the following iterated integral:
+            <md>
+              \int_0^1 \int_0^{2\pi} \langle s\cos(t)-1,1-s\sin(t),0 \rangle \cdot \langle 0,4s\sin(t), 1 \rangle s \, dt\, ds
+            </md>.
+            Evaluating this dot product and computing each integral gives
+            <md>
+              \int_0^1 \int_0^{2\pi} -4s^3 \sin(t)^2 + 4s^2 \sin(t) \, dt ds = -\pi
+            </md>,
+            which matches our result for the calculation of the circulation around <m>C</m>.
+          </p>
+        </statement>
+      </task>
+      <task xml:id="verifyStokespart3">
+        <statement>
+          <p>
+            As we saw in <xref ref="Stokes_PA_task2" text="phrase-global"/> there is more than one surface that has <m>C</m> as a boundary. We will calculate the flux integral (the right side of Stokes' Theorem) for a different surface to help motivate why it will not matter which surface we use (as long as we have the correct orientation and boundary). For this part we will use the surface <m>z=x^2-y^2</m>, which will be parameterized by <m>\vr(s,t)=\langle s\cos(t),s\sin(t),  s^2 (\cos(t)^2-\sin(t)^2) \rangle </m> with <m>0\leq s\leq 1</m> and <m>0\leq t\leq 2\pi</m>. Additionally, we will use the trig identity <m>\cos(2t)=\cos(t)^2-\sin(t)^2 </m> to write the last component of our parameterization as <m>s^2 \cos(2t)</m>.
+          </p>
+          <p>
+            Using our parameterization, we have the following for the partial derivative functions and the corresponding normal vector:
+            <md>
+              <mrow>\vr_s(s,t) \amp =\langle \cos(t), \sin(t),2s\cos(2t)\rangle </mrow>
+              <mrow>\vr_r(s,t) \amp =\langle -s\sin(t), s\cos(t),-2s^2\sin(2t)\rangle </mrow>
+              <mrow>\vw=\vr_s \times \vr_t \amp =\langle -2s^2\sin(2t)\sin(t)-2s^2\cos(2t)\cos(t) , </mrow>
+              <mrow> \amp \quad \quad  2s^2\cos(t)\sin(2t)-2s^2\sin(t)\cos(2t), s \cos(t)^2 + s \sin(t)^2 \rangle </mrow>
+              <mrow> \amp = \langle -2s^2 \cos(t), 2s^2 \sin(t), s \rangle </mrow>
+            </md>
+            (There are a number of equivalent algebraic simplifications that can be done here by choosing different trigonometric identities.)
+          </p>
+          <p>
+            Now we are ready to set up the flux integral as the following iterated integral:
+            <md>
+              \int_0^1 \int_0^{2\pi} \langle s\cos(t)-1,1-s\sin(t),0 \rangle \cdot \langle -2s^2 \cos(t), 2s^2 \sin(t), s \rangle  \, dt\, ds
+            </md>
+            You probably noticed that this integral looks slightly more complicated than our work in the previous part, but if we are consistent, we should get the same result. Evaluating this dot product and computing each integral gives
+            <md>
+              <mrow>\amp \int_0^1 \int_0^{2\pi} (-2s^2 \cos(t))(s\cos(t)-1) + (2s^2 \sin(t))(1-s\sin(t)) \, dt\, ds </mrow>
+              <mrow>=\amp \int_0^1 \int_0^{2\pi} -2s^3 \cos(t)^2 + 2s^2 \cos(t) + 2s^2 \sin(t) -2s^3\sin(t)^2 \, dt\, ds </mrow>
+              <mrow>=\amp \int_0^1 \int_0^{2\pi} -2s^3  + 2s^2 \cos(t) + 2s^2 \sin(t)  \, dt\, ds </mrow>
+            </md>.
+            Because both sine and cosine will integrate to zero over the interval from <m>0</m> to <m>2\pi</m>, we only need to evaluate
+            <md>
+              2 \pi \int_0^1  -2s^3  \, ds= -\pi
+            </md>,
+            which gives exactly the same result as our circulation integral <em>and</em> our flux integral with the other surface.
+          </p>
+        </statement>
+      </task>
+    </example>
+    <p>
+      We close this subsection with a pair of activities. The first focuses on calculating both of the integrals in <xref ref="thm_Stokes" text="title"/>. The second asks you to calculate some line integrals along simple closed curves and gives you the discretion to choose the best method to use for this (as well as the best surface to use, if you choose Stokes' Theorem).
     </p>
-     
-  <activity workspace="1.5in" xml:id="act_Vector_StokesThm_verify">
+    <activity workspace="1.5in" xml:id="act_Vector_StokesThm_verify">
       <introduction>
         <p>
           In this activity, we will verify <xref ref="thm_Stokes" text="title"/> by calculating both a line integral and a flux integral.
@@ -500,21 +510,15 @@
             <p>
               We parameterize the boundary triangle with the following elements:
               <ul>
-                <li>
-                  <m>\vr_1(t)=\langle 1-t,t,0\rangle</m>
-                </li>
-                <li>
-                  <m>\vr_2(t)=\langle 0,1-t,t\rangle</m>
-                </li>
-                <li>
-                  <m>\vr_1(t)=\langle t,0,1-t\rangle</m>
-                </li>
+                <li><m>\vr_1(t)=\langle 1-t,t,0\rangle</m></li>
+                <li><m>\vr_2(t)=\langle 0,1-t,t\rangle</m></li>
+                <li><m>\vr_1(t)=\langle t,0,1-t\rangle</m></li>
               </ul>
-              with <m>t \in [0,1]</m>. These parameterizations have derivatives of <m>\vr_1'=\langle -1,1,0 \rangle</m>, <m>\vr_2'=\langle 0,-1,1 \rangle</m>, and <m>\vr_3'=\langle 1,0,-1 \rangle</m>. This gives the circulation integral as 
+              with <m>t \in [0,1]</m>. These parameterizations have derivatives of <m>\vr_1'=\langle -1,1,0 \rangle</m>, <m>\vr_2'=\langle 0,-1,1 \rangle</m>, and <m>\vr_3'=\langle 1,0,-1 \rangle</m>. This gives the circulation integral as
               <md>
                 \int_0^1 \langle 1-t,0,(1-t)^2 \rangle \cdot \langle -1,1,0 \rangle +  \int_0^1 \langle 0,t(1-t)^2,0 \rangle \cdot \langle 0,-1,1 \rangle + \int_0^1 \langle t,0,t^2 \rangle \cdot \langle 1,0,-1 \rangle
               </md>
-              which will simplify to <m>\int_0^1 t-1+t^2-t^3 dt</m> which evaluates to <m>-\frac{5}{12}</m>. 
+              which will simplify to <m>\int_0^1 t-1+t^2-t^3 dt</m> which evaluates to <m>-\frac{5}{12}</m>.
             </p>
           </solution>
         </task>
@@ -531,7 +535,7 @@
           </answer>
           <solution>
             <p>
-              The curl of <m>\vG</m> is <m>\langle 0-y^2, 0-2x,0-0 \rangle</m> and the surface <m>S_2</m> is parameterized by <m>\vr(s,t)=\langle s,t,1-s-t\rangle </m> with <m> s \in [0,1]</m> and <m>t \in [0,1-s]</m>. This give the flux integral of 
+              The curl of <m>\vG</m> is <m>\langle 0-y^2, 0-2x,0-0 \rangle</m> and the surface <m>S_2</m> is parameterized by <m>\vr(s,t)=\langle s,t,1-s-t\rangle </m> with <m> s \in [0,1]</m> and <m>t \in [0,1-s]</m>. This give the flux integral of
               <md>
                 \int_0^1 \int_0^{1-s} \langle -t^2,-2s,0\rangle \cdot \langle 1,1,1 \rangle \, dt \, ds = \int_0^1 \int_0^{1-s} -t^2-2s \, dt \, ds = -\frac{5}{12}
               </md>
@@ -546,7 +550,7 @@
           </statement>
           <answer>
             <p>
-              The flux is negative because the curl of <m>\vG </m> is pointing in the opposite direction of the outward pointing normal vector for <m>S_2</m>. 
+              The flux is negative because the curl of <m>\vG </m> is pointing in the opposite direction of the outward pointing normal vector for <m>S_2</m>.
             </p>
           </answer>
           <solution>
@@ -557,9 +561,7 @@
         </task>
       </task>
     </activity>
- 
-     
-  <activity workspace="1.5in" xml:id="act_Vector_StokesThm_use">
+    <activity workspace="1.5in" xml:id="act_Vector_StokesThm_use">
       <task xml:id="task_act_Vector_StokesThm_use_cylinder">
         <statement>
           <p>
@@ -573,10 +575,10 @@
         </answer>
         <solution>
           <p>
-            For the vector field <m>\vF = \langle 3yz, xz, -xy\rangle</m>, we get a curl of <m>\langle -x-x,y-3y,z-3z \rangle = -3 \langle 0,y,z\rangle </m>. The surface we will use is parameterized by <m>\vr(s,t)=\langle \cos(t),s,\sin(t) \rangle</m> with <m>s \in [-2,5]</m> and <m>t \in [0,2\pi)</m>. So the flux integral of the curl of <m>\vF</m> through our surface is given by 
+            For the vector field <m>\vF = \langle 3yz, xz, -xy\rangle</m>, we get a curl of <m>\langle -x-x,y-3y,z-3z \rangle = -3 \langle 0,y,z\rangle </m>. The surface we will use is parameterized by <m>\vr(s,t)=\langle \cos(t),s,\sin(t) \rangle</m> with <m>s \in [-2,5]</m> and <m>t \in [0,2\pi)</m>. So the flux integral of the curl of <m>\vF</m> through our surface is given by
             <md>
-            <mrow>\int_{-2}^5 \int_0^{\frac{\pi}{2}} \langle 0 ,-3s,-3\sin(t)\rangle \cdot \langle \cos(t),0,\sin(t)\rangle \, dt \, ds </mrow>
-            <mrow> \qquad = \int_{-2}^5 \int_0^{\frac{\pi}{2}} -3 \sin(t)^2 \, dt \, ds = -\frac{21\pi}{4}</mrow>
+              <mrow>\int_{-2}^5 \int_0^{\frac{\pi}{2}} \langle 0 ,-3s,-3\sin(t)\rangle \cdot \langle \cos(t),0,\sin(t)\rangle \, dt \, ds </mrow>
+              <mrow> \qquad = \int_{-2}^5 \int_0^{\frac{\pi}{2}} -3 \sin(t)^2 \, dt \, ds = -\frac{21\pi}{4}</mrow>
             </md>
           </p>
         </solution>
@@ -599,260 +601,231 @@
         </solution>
       </task>
     </activity>
- 
     <p>
       In part <xref ref="task_act_Vector_StokesThm_use_circle" text="phrase-global"/>, there are two <q>reasonable</q> choices for the surface bounded by the circle. If you did not do so while doing the activity, we encourage you to identify both of them and compare which one makes doing the flux integral easier. In general, this will vary depending on the curl of the vector field in question, so we cannot give a rule for determining what surface or coordinate system to use. However, we do encourage you to think about which surface will make evaluating the flux integral easiest.
     </p>
   </subsection>
   <subsection xml:id="surfaceboundaries">
     <title>Practice with Surfaces and their Boundaries</title>
-  <p>
-    When we looked <xref ref="thm_Green" text="title"/>, it was generally most useful when we were given a line integral and we calculated it using a double integral. In fact, except in the circumstances described in <xref ref="ez_Vector_GreensTheorem_AreaViaLineInt" text="type-local"/> and <xref ref="ez_Vector_GreensTheorem_centroid" text="type-local"/> of <xref ref="S_Vector_GreensTheorem"/>, we did not use Green's Theorem to rewrite a double integral as a line integral because of the difficulty of finding a suitable vector field. The situation for <xref ref="thm_Stokes" text="title"/> will be similar, with the exception of <xref ref="ez_Vector_StokesThm_potential" text="type-local"/> in this section. However, Stokes' Theorem gives us an interesting additional piece of freedom: selecting the surface <m>S</m> through which we calculate the flux of <m>\curl(\vF)</m> from amongst possibly several reasonable surfaces with boundary <m>C</m>. The next two activities focus on the relationships between surfaces and their boundary.
-  </p>
-   
-  <activity workspace="1.5in" xml:id="act_Vector_StokesThm_boundary">
-    <introduction>
-      <p>
-	      Because <xref ref="thm_Stokes" text="title"/> requires us to consider a surface (with normal vector) and the boundary of	the surface, this activity will give you a chance to practice	identifying the boundary of some surfaces in <m>\R^3</m>. For	each surface below:
-        <ol marker="i">
-          <li>Describe the boundary in words.</li>
-          <li>Find a parametrization for the boundary.</li>
-          <li>Ensure that a person walking along the boundary in the direction of your parametrization with head pointing in the direction of the surface's normal vector would hold their left hand over the surface.</li>
-        </ol>
-      </p>
-    </introduction>
-    <task xml:id="task_Vector_StokesThm_boundary_sphere">
-      <statement>
+    <p>
+      When we looked <xref ref="thm_Green" text="title"/>, it was generally most useful when we were given a line integral and we calculated it using a double integral. In fact, except in the circumstances described in <xref ref="ez_Vector_GreensTheorem_AreaViaLineInt" text="type-local"/> and <xref ref="ez_Vector_GreensTheorem_centroid" text="type-local"/> of <xref ref="S_Vector_GreensTheorem"/>, we did not use Green's Theorem to rewrite a double integral as a line integral because of the difficulty of finding a suitable vector field. The situation for <xref ref="thm_Stokes" text="title"/> will be similar, with the exception of <xref ref="ez_Vector_StokesThm_potential" text="type-local"/> in this section. However, Stokes' Theorem gives us an interesting additional piece of freedom: selecting the surface <m>S</m> through which we calculate the flux of <m>\curl(\vF)</m> from amongst possibly several reasonable surfaces with boundary <m>C</m>. The next two activities focus on the relationships between surfaces and their boundary.
+    </p>
+    <activity workspace="1.5in" xml:id="act_Vector_StokesThm_boundary">
+      <introduction>
         <p>
-          The surface <m>S_1</m> is the portion of the sphere <m>x^2+y^2+z^2=4</m> with <m>z\geq x</m>. Assume the outward orientation on the sphere.
-        </p>
-      </statement>
-      <answer>
-        <p>
-          <ol>
-            <li>
-              The boundary is the circle on the plane <m>z=x</m> of radius 2, centered at the origin.
-            </li>
-            <li>
-              <m>\vr(t) = \langle 2 \cos(t),2\sin(t),2\cos(t) \rangle</m> with <m>t \in [0,2\pi)</m>
-            </li>
-            <li>yes</li>
+          Because <xref ref="thm_Stokes" text="title"/> requires us to consider a surface (with normal vector) and the boundary of the surface, this activity will give you a chance to practice identifying the boundary of some surfaces in <m>\R^3</m>. For each surface below:
+          <ol marker="i">
+            <li>Describe the boundary in words.</li>
+            <li>Find a parametrization for the boundary.</li>
+            <li>Ensure that a person walking along the boundary in the direction of your parametrization with head pointing in the direction of the surface's normal vector would hold their left hand over the surface.</li>
           </ol>
         </p>
-      </answer>
-      <solution>
+      </introduction>
+      <task xml:id="task_Vector_StokesThm_boundary_sphere">
+        <statement>
+          <p>
+            The surface <m>S_1</m> is the portion of the sphere <m>x^2+y^2+z^2=4</m> with <m>z\geq x</m>. Assume the outward orientation on the sphere.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <ol>
+              <li>The boundary is the circle on the plane <m>z=x</m> of radius 2, centered at the origin.</li>
+              <li><m>\vr(t) = \langle 2 \cos(t),2\sin(t),2\cos(t) \rangle</m> with <m>t \in [0,2\pi)</m></li>
+              <li>yes</li>
+            </ol>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <ol>
+              <li>The boundary is the circle on the plane <m>z=x</m> of radius 2, centered at the origin.</li>
+              <li><m>\vr(t) = \langle 2 \cos(t),2\sin(t),2\cos(t) \rangle</m> with <m>t \in [0,2\pi)</m></li>
+              <li>Using the right hand rule on this orientation will show that the circulation on the boundary will be measured with the positive z-component (corresponding to the outward normal of the sphere)</li>
+            </ol>
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_Vector_StokesThm_boundary_sphere2">
+        <statement>
+          <p>
+            The surface <m>S_2</m> is the portion of the sphere <m>x^2+y^2+z^2=4</m> with <m>z\geq 0</m>. Assume the outward orientation on the sphere.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <ol>
+              <li>The boundary is the circle on the plane <m>z=0</m> of radius 2, centered at the origin.</li>
+              <li><m>\vr(t) = \langle 2 \cos(t),2\sin(t),0 \rangle</m> with <m>t \in [0,2\pi)</m></li>
+              <li>yes</li>
+            </ol>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <ol>
+              <li>The boundary is the circle on the plane <m>z=0</m> of radius 2, centered at the origin.</li>
+              <li><m>\vr(t) = \langle 2 \cos(t),2\sin(t),0 \rangle</m> with <m>t \in [0,2\pi)</m></li>
+              <li>Using the right hand rule on this orientation will show that the circulation on the boundary will be measured with the positive z-component (corresponding to the outward normal of the disc in the xy-plane)</li>
+            </ol>
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_Vector_StokesThm_boundary_hyppar">
+        <statement>
+          <p>
+            The surface <m>S_3</m> is the portion of the hyperbolic paraboloid <m>z=x^2-y^2</m> with <m>x^2+y^2\leq 1</m>. Assume the <q>upward</q> orientation, e.g., the normal vector at <m>(0,0,0)</m> is <m>\vk</m>.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <ol>
+              <li>The boundary is the path that sits above the circle of radius 1 in the xy-plane centered at the origin, but has z-coordinate given by <m>\cos(2 \theta)</m>.</li>
+              <li><m>\vr(t) = \langle  \cos(t),\sin(t),\cos(2t) \rangle</m> with <m>t \in [0,2\pi)</m></li>
+              <li>yes</li>
+            </ol>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <ol>
+              <li>The boundary is the path that sits above the circle of radius 1 in the xy-plane centered at the origin, but has z-coordinate given by <m>\cos(2 \theta)</m>.</li>
+              <li><m>\vr(t) = \langle  \cos(t),\sin(t),\cos(2t) \rangle</m> with <m>t \in [0,2\pi)</m></li>
+              <li>Using the right hand rule on this orientation will show that the circulation on the boundary will be measured with the positive z-component (corresponding to the outward normal of the saddle surface)</li>
+            </ol>
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_Vector_StokesThm_boundary_cylinder">
+        <statement>
+          <p>
+            The surface <m>S_4</m> is the portion of the cylinder <m>x^2+y^2=4</m> for which <m>-2\leq z\leq 2</m>, assuming the outward orientation.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            It is fine for the boundary of a surface to be made up of more than one curve. Think carefully about how each piece is oriented!
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <ol>
+              <li>The boundary is given by the curve <m>C</m> consisting of (given in order of the orientation) the quarter-circle of radius <m>2</m> centered at <m>(2,0,-2)</m> in the plane <m>z=-2</m> from <m>(2,0,-2)</m> to <m>(0,2,-2)</m>, the line segment from <m>(0,2,-2)</m> to <m>(0,2,2)</m>, the quarter-circle of radius <m>2</m> centered at <m>(0,0,2)</m> in the plane <m>z=2</m> from <m>(0,2,2)</m> to <m>(2,0,2)</m>, and the line segment from <m>(2,0,2)</m> to <m>(2,0,-2)</m>.</li>
+              <li>
+                <md>
+                  <mrow> \vr(t) \amp = \langle  2\cos(t),2\sin(t),-2 \rangle </mrow>
+                  <mrow> \vr(t) \amp = \langle  2,0,4-t \rangle </mrow>
+                  <mrow> \vr(t) \amp = \langle  2\cos(-t),2\sin(-t),2 \rangle </mrow>
+                  <mrow> \vr(t) \amp = \langle  2,0,-2+t \rangle </mrow>
+                </md>
+                with the first and third having <m>t\in[0,\pi/2]</m> and the second and fourth having <m>t\in[0,4]</m>.
+              </li>
+              <li>yes</li>
+            </ol>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <ol>
+              <li>The boundary is given by the curve <m>C</m> consisting of (given in order of the orientation) the quarter-circle of radius <m>2</m> centered at <m>(2,0,-2)</m> in the plane <m>z=-2</m> from <m>(2,0,-2)</m> to <m>(0,2,-2)</m>, the line segment from <m>(0,2,-2)</m> to <m>(0,2,2)</m>, the quarter-circle of radius <m>2</m> centered at <m>(0,0,2)</m> in the plane <m>z=2</m> from <m>(0,2,2)</m> to <m>(2,0,2)</m>, and the line segment from <m>(2,0,2)</m> to <m>(2,0,-2)</m>.</li>
+              <li>
+                <md>
+                  <mrow> \vr(t) \amp = \langle  2\cos(t),2\sin(t),-2 \rangle </mrow>
+                  <mrow> \vr(t) \amp = \langle  2,0,4-t \rangle </mrow>
+                  <mrow> \vr(t) \amp = \langle  2\cos(-t),2\sin(-t),2 \rangle </mrow>
+                  <mrow> \vr(t) \amp = \langle  2,0,-2+t \rangle </mrow>
+                </md>
+                with the first and third having <m>t\in[0,\pi/2]</m> and the second and fourth having <m>t\in[0,4]</m>.
+              </li>
+              <li>Using the right hand rule on this orientation will show that the circulation on the boundary will be measured in the radially outward direction (away from the z-axis)</li>
+            </ol>
+          </p>
+        </solution>
+      </task>
+    </activity>
+    <activity workspace="1.5in" xml:id="act_Vector_StokesThm_surface">
+      <introduction>
         <p>
-          <ol>
-            <li>
-              The boundary is the circle on the plane <m>z=x</m> of radius 2, centered at the origin.
-            </li>
-            <li>
-              <m>\vr(t) = \langle 2 \cos(t),2\sin(t),2\cos(t) \rangle</m> with <m>t \in [0,2\pi)</m>
-            </li>
-            <li>Using the right hand rule on this orientation will show that the circulation on the boundary will be measured  with the positive z-component (corresponding to the outward normal of the sphere)</li>
-          </ol>
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task_Vector_StokesThm_boundary_sphere2">
-      <statement>
-        <p>
-          The surface <m>S_2</m> is the portion of the sphere <m>x^2+y^2+z^2=4</m> with <m>z\geq 0</m>. Assume the outward orientation on the sphere.
-        </p>
-      </statement>
-      <answer>
-        <p>
-          <ol>
-            <li>
-              The boundary is the circle on the plane <m>z=0</m> of radius 2, centered at the origin.
-            </li>
-            <li>
-              <m>\vr(t) = \langle 2 \cos(t),2\sin(t),0 \rangle</m> with <m>t \in [0,2\pi)</m>
-            </li>
-            <li>yes</li>
-          </ol>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <ol>
-            <li>
-              The boundary is the circle on the plane <m>z=0</m> of radius 2, centered at the origin.
-            </li>
-            <li>
-              <m>\vr(t) = \langle 2 \cos(t),2\sin(t),0 \rangle</m> with <m>t \in [0,2\pi)</m>
-            </li>
-            <li>Using the right hand rule on this orientation will show that the circulation on the boundary will be measured with the positive z-component (corresponding to the outward normal of the disc in the xy-plane)</li>
-          </ol>
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task_Vector_StokesThm_boundary_hyppar">
-      <statement>
-	      <p>
-          The surface <m>S_3</m> is the portion of the hyperbolic	paraboloid <m>z=x^2-y^2</m> with <m>x^2+y^2\leq 1</m>. Assume	the <q>upward</q> orientation, e.g., the normal vector at	<m>(0,0,0)</m> is <m>\vk</m>.
-        </p>
-      </statement>
-      <answer>
-        <p>
-          <ol>
-            <li>
-              The boundary is the path that sits above the circle of radius 1 in the xy-plane centered at the origin, but has z-coordinate given by <m>\cos(2 \theta)</m>.
-            </li>
-            <li>
-              <m>\vr(t) = \langle  \cos(t),\sin(t),\cos(2t) \rangle</m> with <m>t \in [0,2\pi)</m>
-            </li>
-            <li>yes</li>
-          </ol>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <ol>
-            <li>
-              The boundary is the path that sits above the circle of radius 1 in the xy-plane centered at the origin, but has z-coordinate given by <m>\cos(2 \theta)</m>.
-            </li>
-            <li>
-              <m>\vr(t) = \langle  \cos(t),\sin(t),\cos(2t) \rangle</m> with <m>t \in [0,2\pi)</m>
-            </li>
-            <li>Using the right hand rule on this orientation will show that the circulation on the boundary will be measured  with the positive z-component (corresponding to the outward normal of the saddle surface)</li>
-          </ol>
-        </p>
-      </solution> 
-    </task>
-    <task xml:id="task_Vector_StokesThm_boundary_cylinder">
-      <statement>
-	      <p>The surface <m>S_4</m> is the portion of the cylinder <m>x^2+y^2=4</m> for which <m>-2\leq z\leq 2</m>, assuming the	outward orientation.</p>
-      </statement>
-      <hint>
-	      <p>It is fine for the boundary of a surface to be made up of more than one curve. Think carefully about how each piece is	oriented!</p>
-      </hint>
-      <answer>
-        <p>
-          <ol>
-            <li>
-              The boundary is given by the curve <m>C</m> consisting of (given in order of the orientation) the quarter-circle of radius <m>2</m> centered at <m>(2,0,-2)</m> in the plane <m>z=-2</m> from <m>(2,0,-2)</m> to <m>(0,2,-2)</m>, the line segment from <m>(0,2,-2)</m> to <m>(0,2,2)</m>, the quarter-circle of radius <m>2</m> centered at <m>(0,0,2)</m> in the plane <m>z=2</m> from <m>(0,2,2)</m> to <m>(2,0,2)</m>, and the line segment from <m>(2,0,2)</m> to <m>(2,0,-2)</m>.
-            </li>
-            <li>
-              <md>
-                <mrow> \vr(t) \amp = \langle  2\cos(t),2\sin(t),-2 \rangle </mrow>
-                <mrow> \vr(t) \amp = \langle  2,0,4-t \rangle </mrow>
-                <mrow> \vr(t) \amp = \langle  2\cos(-t),2\sin(-t),2 \rangle </mrow>
-                <mrow> \vr(t) \amp = \langle  2,0,-2+t \rangle </mrow>
-              </md>
-              with the first and third having <m>t\in[0,\pi/2]</m> and the second and fourth having <m>t\in[0,4]</m>.
-            </li>
-            <li>yes</li>
-          </ol>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <ol>
-            <li>
-              The boundary is given by the curve <m>C</m> consisting of (given in order of the orientation) the quarter-circle of radius <m>2</m> centered at <m>(2,0,-2)</m> in the plane <m>z=-2</m> from <m>(2,0,-2)</m> to <m>(0,2,-2)</m>, the line segment from <m>(0,2,-2)</m> to <m>(0,2,2)</m>, the quarter-circle of radius <m>2</m> centered at <m>(0,0,2)</m> in the plane <m>z=2</m> from <m>(0,2,2)</m> to <m>(2,0,2)</m>, and the line segment from <m>(2,0,2)</m> to <m>(2,0,-2)</m>.
-            </li>
-            <li>
-              <md>
-                <mrow> \vr(t) \amp = \langle  2\cos(t),2\sin(t),-2 \rangle </mrow>
-                <mrow> \vr(t) \amp = \langle  2,0,4-t \rangle </mrow>
-                <mrow> \vr(t) \amp = \langle  2\cos(-t),2\sin(-t),2 \rangle </mrow>
-                <mrow> \vr(t) \amp = \langle  2,0,-2+t \rangle </mrow>
-              </md>
-              with the first and third having <m>t\in[0,\pi/2]</m> and the second and fourth having <m>t\in[0,4]</m>. 
-            </li>
-            <li>Using the right hand rule on this orientation will show that the circulation on the boundary will be measured in the radially outward direction (away from the z-axis</li>
-          </ol>
-        </p>
-      </solution> 
-    </task>
-  </activity>
- 
-   
-  <activity workspace="1.5in" xml:id="act_Vector_StokesThm_surface">
-    <introduction>
-      <p>In some sense, this activity considers the reverse problem of that considered in <xref ref="act_Vector_StokesThm_boundary"/>. Here, each part of the activity gives you an oriented simple closed curve <m>C</m> in <m>\R^3</m>, and your task is to find
-      <ul>
-        <li>a surface <m>S</m> so that <m>C</m> is the boundary of <m>S</m> and</li>
-        <li>a normal vector for the <m>S</m> so that a person walking along <m>C</m> in the direction of the given orientation with head pointing in the direction of your chosen normal vector would have their left hand over <m>S</m>.</li>
-      </ul>
-      You are encouraged to think about multiple possible answers, since as we saw in <xref ref="PA_Vector_StokesThm" text="type-global"/>, there may be more than one reasonable choice of a surface with a particular boundary.</p>
-    </introduction>
-    <task xml:id="task_Vector_StokesThm_surface_triangle">
-      <statement>
-        <p>
-          The curve <m>C</m> is the triangle with vertices <m>(1,0,0)</m>, <m>(0,1,0)</m>, and <m>(0,0,1)</m> with orientation corresponding to the order the points are listed here. 
-        </p>
-      </statement>
-      <answer>
-        <p>
-          <m>x+y+z=1</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          A surface with given boundary could be <m>x+y+z=1</m> and the normal vector would be <m>1/\sqrt{3} \langle 1,1,1 \rangle </m>.
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task_Vector_StokesThm_surface_circle">
-      <statement>
-        <p>
-	        The curve <m>C</m> is the circle parameterized as <m>\vr(t) =\langle \sqrt{2}\cos(t), \sqrt{2}\cos(t), 2\sin(t)\rangle</m> for <m>0\leq t\leq 2\pi</m>.
-        </p>
-      </statement>
-      <answer>
-        <p>
-          <m>x^2+y^2+z^2=4</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          A surface with given boundary could be <m>x^2+y^2+z^2=4</m> (for <m>\pi/4 \leq \theta \leq 5\pi/4</m>) the normal vector would be radially outward from the origin.
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task_Vector_StokesThm_surface_cylinder">
-      <statement>
-        <p>
-	        The curve <m>C</m> consists of (given in order of the	orientation)
+          In some sense, this activity considers the reverse problem of that considered in <xref ref="act_Vector_StokesThm_boundary"/>. Here, each part of the activity gives you an oriented simple closed curve <m>C</m> in <m>\R^3</m>, and your task is to find
           <ul>
-            <li>the quarter-circle <m>C_1</m>of radius <m>2</m> centered at the origin in the <m>xy</m>-plane from <m>(2,0,0)</m> to <m>(0,2,0)</m>,</li>
-            <li>the line segment <m>C_2</m> from <m>(0,2,0)</m> to <m>(0,2,2)</m>,</li>
-            <li>the quarter-circle <m>C_3</m> of radius <m>2</m> centered at <m>(0,0,2)</m> in the plane <m>z=2</m> from <m>(0,2,2)</m> to <m>(2,0,2)</m>, and</li>
-            <li>the line segment <m>C_4</m> from <m>(2,0,2)</m> to <m>(2,0,0)</m>. </li>
+            <li>a surface <m>S</m> so that <m>C</m> is the boundary of <m>S</m> and</li>
+            <li>a normal vector for the <m>S</m> so that a person walking along <m>C</m> in the direction of the given orientation with head pointing in the direction of your chosen normal vector would have their left hand over <m>S</m>.</li>
           </ul>
+          You are encouraged to think about multiple possible answers, since as we saw in <xref ref="PA_Vector_StokesThm" text="type-global"/>, there may be more than one reasonable choice of a surface with a particular boundary.
         </p>
-      </statement>
-      <answer>
-        <p>
-          <m>x^2+y^2=4</m> for <m>-2\leq z \leq 2</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <m>x^2+y^2=4</m> for <m>-2\leq z \leq 2</m> with normal vector pointing away from the z-axis.
-        </p>
-      </solution>
-    </task>
-  </activity>
- 
-</subsection>
-<outcomes>
+      </introduction>
+      <task xml:id="task_Vector_StokesThm_surface_triangle">
+        <statement>
+          <p>
+            The curve <m>C</m> is the triangle with vertices <m>(1,0,0)</m>, <m>(0,1,0)</m>, and <m>(0,0,1)</m> with orientation corresponding to the order the points are listed here.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <m>x+y+z=1</m>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            A surface with given boundary could be <m>x+y+z=1</m> and the normal vector would be <m>1/\sqrt{3} \langle 1,1,1 \rangle </m>.
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_Vector_StokesThm_surface_circle">
+        <statement>
+          <p>
+            The curve <m>C</m> is the circle parameterized as <m>\vr(t) =\langle \sqrt{2}\cos(t), \sqrt{2}\cos(t), 2\sin(t)\rangle</m> for <m>0\leq t\leq 2\pi</m>.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <m>x^2+y^2+z^2=4</m>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            A surface with given boundary could be <m>x^2+y^2+z^2=4</m> (for <m>\pi/4 \leq \theta \leq 5\pi/4</m>) the normal vector would be radially outward from the origin.
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_Vector_StokesThm_surface_cylinder">
+        <statement>
+          <p>
+            The curve <m>C</m> consists of (given in order of the orientation)
+            <ul>
+              <li>the quarter-circle <m>C_1</m>of radius <m>2</m> centered at the origin in the <m>xy</m>-plane from <m>(2,0,0)</m> to <m>(0,2,0)</m>,</li>
+              <li>the line segment <m>C_2</m> from <m>(0,2,0)</m> to <m>(0,2,2)</m>,</li>
+              <li>the quarter-circle <m>C_3</m> of radius <m>2</m> centered at <m>(0,0,2)</m> in the plane <m>z=2</m> from <m>(0,2,2)</m> to <m>(2,0,2)</m>, and</li>
+              <li>the line segment <m>C_4</m> from <m>(2,0,2)</m> to <m>(2,0,0)</m>.</li>
+            </ul>
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <m>x^2+y^2=4</m> for <m>-2\leq z \leq 2</m>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <m>x^2+y^2=4</m> for <m>-2\leq z \leq 2</m> with normal vector pointing away from the z-axis.
+          </p>
+        </solution>
+      </task>
+    </activity>
+  </subsection>
+  <outcomes>
     <ul>
-	    <li>
-         <p>
-          <xref ref="thm_Stokes" text="title"/> tells us that we can calculate the circulation of a smooth vector field along a simple closed curve in <m>\R^3</m> that bounds a surface (with normal vector) on which the vector field is also smooth by calculating the flux of the curl of the vector field through the surface.
-        </p>
-	    </li>
       <li>
         <p>
-	        Given two surfaces <m>S_1</m> and <m>S_2</m> with the same boundary <m>C</m> (and assuming normal vectors that give the same orientation on <m>C</m>), the flux of <m>\curl(\vF)</m> through <m>S_1</m> and through <m>S_2</m> is the same because <xref ref="thm_Stokes" text="title"/> tells us that this flux is equal to the circulation of <m>\vF</m> along <m>C</m>.
+          <xref ref="thm_Stokes" text="title"/> tells us that we can calculate the circulation of a smooth vector field along a simple closed curve in <m>\R^3</m> that bounds a surface (with normal vector) on which the vector field is also smooth by calculating the flux of the curl of the vector field through the surface.
         </p>
-	    </li>
+      </li>
+      <li>
+        <p>
+          Given two surfaces <m>S_1</m> and <m>S_2</m> with the same boundary <m>C</m> (and assuming normal vectors that give the same orientation on <m>C</m>), the flux of <m>\curl(\vF)</m> through <m>S_1</m> and through <m>S_2</m> is the same because <xref ref="thm_Stokes" text="title"/> tells us that this flux is equal to the circulation of <m>\vF</m> along <m>C</m>.
+        </p>
+      </li>
     </ul>
-</outcomes>
-
-<xi:include href="exercises/ez-S_Vector_StokesTheorem.ptx"/>
-
+  </outcomes>
+  <xi:include href="exercises/ez-S_Vector_StokesTheorem.ptx"/>
 </section>
