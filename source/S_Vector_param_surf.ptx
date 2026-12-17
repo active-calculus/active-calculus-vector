@@ -440,7 +440,7 @@
       <task>
         <statement>
           <p component="online">
-            Use <xref ref="param-plot3d"/> to verify that your parameterization for the previous part plots the sphere of radius 3 centered at the origin. Remember to adjust the upper and lower bounds of <m>s</m> and <m>t</m> to match your parameterization.
+            Use <xref ref="param-plot3d"/> to verify that your parameterization for the previous part plots the sphere of radius 3 centered at the origin. Remember to adjust the upper and lower bounds of <m>s</m> and <m>t</m> to match your parameterization and ensure you are not plotting some parts of the sphere more than once.
           </p>
           <figure xml:id="param-plot3d" component="online">
             <caption>An interactive plot where readers can input their parameterization and bounds</caption>
@@ -464,7 +464,7 @@
                   #c1 is surface color     o1 is surface opacity
                   #c2 and o2 are for constant t value traces
                   #c3 and o3 are for constant s value traces
-                  c1="lightblue"; c2="gray"; c3="gray"; o1=0.9; o2=0.5; o3=0.5;
+                  c1="lightblue"; c2="gray"; c3="gray"; o1=0.8; o2=0.5; o3=0.5;
                   plot1+=parametric_plot3d(param(s,t),(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
                   for i in range(n+1):
                     sv=a1+i/n*(a2-a1)
@@ -588,21 +588,16 @@
     </p>
     <figure xml:id="fig-surface-param-traces">
       <caption>A three-dimensional plot of a parametric surface with traces corresponding to constant <m>s</m> values highlighted in yellow and constant <m>t</m> values highlighted in magenta. The tangent vector corresponding to <m>\frac{d \vr}{dt} (a,t)</m> is shown with the yellow arrow and the tangent vector corresponding to <m>\frac{d \vr}{ds} (s,b)</m> is shown with the red arrow.</caption>
-      <interactive label="sage_surface-param-traces" platform="sage" width="100%" aspect="1:1.10">
-        <description>
-          <p>
-            An interactive three-dimensional plot of a curved surface that is parabolic in one coordinate direction and cubic in the other. A grid of magenta and yellow traces along the surface are drawn. Two sliders at the top of the figure allow the user to change the location of a highlighted point on the surface. At the highlighted point, a vector is shown in magenta that is tilted to be tangent to the magenta trace through the highlighted point. A yellow vector is also drawn tangent to the yellow trace through the highlighted point. A yellow parallelogram is drawn with sides given by the magenta and yellow vectors.
-          </p>
-        </description>
-        <slate surface="sage">
+      <image width="60%">
+        <description><p>An interactive three-dimensional plot of a curved surface that is parabolic in one coordinate direction and cubic in the other. A grid of magenta and yellow traces along the surface are drawn. Two sliders at the top of the figure allow the user to change the location of a highlighted point on the surface. At the highlighted point, a vector is shown in magenta that is tilted to be tangent to the magenta trace through the highlighted point. A yellow vector is also drawn tangent to the yellow trace through the highlighted point. A yellow parallelogram is drawn with sides given by the magenta and yellow vectors. </p></description>
+        <sageplot variant="3d" label="sage_surface-param-traces">
           var('t,s,u,v,z,y,z')
           f=-x^2/2-3*y^3/3
-          @interact
-          def _(a=slider(-1,1,.5,0,label="s value",display_value=False),b=slider(-1,1,.5,.5,label="t value",display_value=False)):
-            plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3)+sphere((a,b,f(x=a,y=b)),size=.05,color="black")
+          def maketanplane(a,b):
+            plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.4,color="lightblue")+sphere((a,b,f(x=a,y=b)),size=.05,color="black")
             for i in range(0,5):
-              plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="#D81B60")
-              plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="#FFC107")
+              plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="#D81B60",opacity=0.7)
+              plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="#FFC107",opacity=0.7)
             f_val=f(x=a,y=b)
             pos=(a,b,f_val)
             fx=diff(f,x)(x=a,y=b)
@@ -613,11 +608,17 @@
             vectt=arrow3d(pos,vt,color="#D81B60")
             vects=arrow3d(pos,vs,color="#FFC107")
             plot1+=vectt+vects
-            plot1+=parametric_plot3d((a+t/2,b+s/2,f_val+t/2*fx+s/2*fy),(t,0,1),(s,0,1),color="orange",opacity=.6)
+            plot1+=parametric_plot3d((a+t/2,b+s/2,f_val+t/2*fx+s/2*fy),(t,0,1),(s,0,1),color="orange",opacity=.6,plot_points=2,mesh=True)
             plot1+=arrow3d(pos,cr,color="#004D40")
-            show(plot1)
-        </slate>
-      </interactive>
+            return plot1
+          frames1=[]
+          for i in range(-2,2):
+            for j in range(-2,2):
+              frames1.append(maketanplane(i/2,j/2))
+          plot123=animate(frames1).interactive(delay=50,auto_play=False)
+          plot123
+        </sageplot>
+      </image>
     </figure>
     <p>
       The red and yellow tangent vectors at the highlighted point allow us to describe the tangent plane at that point. A piece of the tangent plane is shown as an orange parallelogram. Note that the orange parallelogram moves and tilts to approximate the curved surface near the highlighted point. Using the properties of the cross product allows us both to compute a vector that is orthogonal to the curved surface at the highlighted point <em>and</em> to find the area of the orange parallelogram. (Refer to <xref ref="crossdirection"/> and <xref ref="crosslength"/> for the original introduction of these ideas.)
@@ -657,26 +658,21 @@
       </p>
       <figure xml:id="torus-properties">
         <caption>A torus along with tangent vectors to the traces in the <m>s</m>- and <m>t</m>-directions at the point determined by the sliders. Also shown at that point are are a vector orthogonal to the torus and a parallelogram-shaped patch of the tangent plane.</caption>
-        <interactive label="interactive-torus-properties" platform="sage" width="100%" aspect="1:1.10">
-          <description>
-            <p>
-              A torus along with tangent vectors to the traces in the <m>s</m>- and <m>t</m>-directions at the point determined by the sliders. Also shown at that point are are a vector orthogonal to the torus and a parallelogram-shaped patch of the tangent plane.
-            </p>
-          </description>
-          <slate surface="sage">
-            var('t,s,u,v,z,y,z')
+        <image width="60%">
+          <description><p>A torus along with tangent vectors to the traces in the <m>s</m>- and <m>t</m>-directions at the point determined by the sliders. Also shown at that point are are a vector orthogonal to the torus and a parallelogram-shaped patch of the tangent plane. </p></description>
+          <sageplot variant="3d" label="interactive-torus-properties">
             import numpy as np
-            @interact
-            def _(a=slider(0,2*pi,pi/6,default=pi/3,label="s value"),b=slider(0,2*pi,pi/6,default=pi/3,label="t value")):
+            def donutplanes(a,b):
+              var('t,s,u,v,z,y,z')
               from sage.plot.plot3d.plot3d import axes
-              scale=4
-              plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+              scale=3
+              plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
               a1=1; b1=2;sc=2*pi/3; tc=pi/4
               param(s,t)=((b1+a1*cos(s))*cos(t), (b1+a1*cos(s))*sin(t), a1*sin(s))
-              plot1+=parametric_plot3d(param(s,t),(s,0,2*pi),(t,0,2*pi),frame=False,opacity=.3)+sphere(param(a,b),size=.05,color="black")
+              plot1+=parametric_plot3d(param(s,t),(s,0,2*pi),(t,0,2*pi),frame=False,opacity=.3,color="lightblue")+sphere(param(a,b),size=.05,color="black")
               for i in range(0,12):
-                plot1+=parametric_plot3d(param(s,2*pi*i/12),(s,0,2*pi),color="#D81B60",opacity=0.5)
-                plot1+=parametric_plot3d(param(2*pi*i/12,s),(s,0,2*pi),color="#FFC107",opacity=0.5)
+                plot1+=parametric_plot3d(param(s,2*pi*i/12),(s,0,2*pi),color="#D81B60",opacity=0.3)
+                plot1+=parametric_plot3d(param(2*pi*i/12,s),(s,0,2*pi),color="#FFC107",opacity=0.3)
               pos=param(a,b)
               rs=diff(param,s)(s=a,t=b)*pi/6
               rt=diff(param,t)(s=a,t=b)*pi/6
@@ -685,11 +681,18 @@
               vects=arrow3d(pos,rt+pos,color="#FFC107")
               plot1+=vectt+vects
               tp(s,t)=t*rt+s*rs+pos
-              plot1+=parametric_plot3d(tp,(t,0,1),(s,0,1),color="orange",opacity=.8)
+              plot1+=parametric_plot3d(tp,(t,0,1),(s,0,1),color="orange",opacity=.8,plot_points=2,mesh=True)
               plot1+=arrow3d(pos,cr+pos,color="#004D40")
-              show(plot1)              
-          </slate>
-        </interactive>
+              return plot1
+            frames1=[]
+            for i in range(2,14):
+              frames1.append(donutplanes(i*pi/6,pi/3))
+            for i in range(2,14):
+              frames1.append(donutplanes(pi/3,i*pi/6))
+            plot123=animate(frames1).interactive(delay=30,auto_play=False)
+            plot123 
+          </sageplot>
+        </image>
       </figure>
       <p>
         <ul>

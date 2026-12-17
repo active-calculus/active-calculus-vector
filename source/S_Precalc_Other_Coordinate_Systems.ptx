@@ -355,7 +355,7 @@
               plot7+=text("2",(-0.2,1),color="red",fontsize=20)
               plot7+=parametric_plot((0.5*cos(t),0.5*sin(t)),(t,0,pi/2),color="blue")+arrow((0.5*cos(pi/2-.1),0.5*sin(pi/2-.1)),(0,0.5),color="blue")
               plot7+=text("$\\theta$",(0.5,0.5),color="blue",fontsize=20)
-              plot7+=point((0,1.25),color="black",size=50)+text("$P:(r,\\theta)=(2,\\pi/2)$",(0.65,1.3),fontsize=20,color="black",xmin=-0.5,xmax=1.5,ymin=-0.5,ymax=1.5,aspect_ratio=1)
+              plot7+=point((0,1.25),color="black",size=50)+text("$P:(r,\\theta)=(2,\\pi/2)$",(0.65,1.3),fontsize=20,color="black",aspect_ratio=1)
               plot7
             </sageplot>
           </image>
@@ -378,7 +378,7 @@
             </description>
             <sageplot label="img-plarex4">
               plot5=arrow((0,0),(1,0),color="black",axes=True,axes_labels=["$x$","$y$"],ticks=[[],[]])
-              plot5+=text("Face this way",(1,0.25),fontsize=20,color="black",xmin=-0.5,xmax=1.5,ymin=-1.15,ymax=1.5,aspect_ratio=1)
+              plot5+=text("Face this way",(1,0.25),fontsize=20,color="black",xmin=-0.5,xmax=2,ymin=-1.15,ymax=1.5,aspect_ratio=1)
               plot5
             </sageplot>
           </image>
@@ -394,9 +394,9 @@
             <sageplot label="img-polarex5">
               var('t')
               plot6=arrow((0,0),(0,-1),color="black",axes=True,axes_labels=["$x$","$y$"],ticks=[[],[]])
-              plot6+=text("Rotate to this direction",(0.25,-1.1),fontsize=20,color="black")
+              plot6+=text("Rotate",(0.25,-1.1),fontsize=20,color="black")
               plot6+=parametric_plot((0.5*cos(t),-0.5*sin(t)),(t,0,pi/2),color="blue")
-              plot6+=arrow((0.5*cos(pi/2-.1),-0.5*sin(pi/2-.1)),(0,-0.5),color="blue",xmin=-0.5,xmax=1,ymin=-1.15,ymax=1.5,aspect_ratio=1)
+              plot6+=arrow((0.5*cos(pi/2-.1),-0.5*sin(pi/2-.1)),(0,-0.5),color="blue",xmin=-0.5,xmax=2,ymin=-1.15,ymax=1.5,aspect_ratio=1)
               plot6
             </sageplot>
           </image>
@@ -2437,10 +2437,12 @@
             from sage.plot.plot3d.plot3d import axes
             var('s,t')
             scale=3
-            plot24=axes(scale+0.25,1.5,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-            plot24+=Box([3,1.5,3],color="yellow",opacity=0.25).translate((0,1.5,0))+text3d("0 \u2264 \u03B8 \u2264 \u03C0",(0,2,4),color="black",fontsize=25) 
-            plot24+=parametric_plot3d((s,0,t),(s,0,scale),(t,-scale,scale),color="blue",opacity=0.5,plot_points=2,mesh=True)+text3d("\u03B8 = 0",(3.5,-0.75,1.25),color="blue",fontsize=20)
-            plot24+=parametric_plot3d((s,0,t),(s,-scale,0),(t,-scale,scale),color="magenta",opacity=0.5,plot_points=2,mesh=True)+text3d("\u03B8 = \u03C0",(-3.5,-0.75,0.25),color="magenta",fontsize=20,viewpoint=[[0.8499,0.2985,0.4342],77.92],camera_position=[8.216,-8.8812,5.5437])
+            plot24=axes(scale+0.5,1,color="black",frame=False)+text3d("x",(scale+0.75,0,0),fontsize=30)+text3d("y",(0,scale+0.75,0),fontsize=30)+text3d("z",(0,0,scale+0.75),fontsize=30)
+            plot24+=Box([3,1.5,3],color="yellow",opacity=0.45).translate((0,1.5,0))+text3d("0 \u2264 \u03C6 \u2264 \u03C0",(0,2,4),color="black",fontsize=25,viewpoint=[[-0.3442,-0.5618,-0.7523],130.5]) 
+            plot24+=parametric_plot3d((s,0,t),(s,0,scale),(t,-scale,scale),color="blue",opacity=0.5,plot_points=2,mesh=True)+text3d("\u03B8 = 0",(3.5,-0.75,1.25),color="blue",fontsize=25)
+            plot24+=parametric_plot3d((s,0,t),(s,-scale,0),(t,-scale,scale),color="magenta",opacity=0.5,plot_points=2,mesh=True)+text3d("\u03B8 = \u03C0",(-3.5,-0.75,0.25),color="magenta",fontsize=25)
+            plot24+=line([(3,0,3),(3,3,3)],color="gray")+line([(-3,0,3),(-3,3,3)],color="gray")+line([(3,0,-3),(3,3,-3)],color="gray")+line([(-3,0,-3),(-3,3,-3)],color="gray")
+            plot24+=line([(3,3,3),(3,3,-3)],color="gray")+line([(-3,3,3),(-3,3,-3)],color="gray")+line([(3,3,-3),(-3,3,-3)],color="gray")+line([(-3,3,3),(3,3,3)],color="gray")
             plot24
           </sageplot>
         </image>
@@ -2457,15 +2459,72 @@
             </p>
           </description>
           <sageplot variant="3d" label="interactive-sphex15">
-            from sage.plot.plot3d.shapes import *
             from sage.plot.plot3d.plot3d import axes
             var('s,t')
             scale=3
             plot25=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-            plot25+=parametric_plot3d((cos(t)*sin(s),sin(t)*sin(s),cos(s)),(s,0,pi),(t,0,pi),color="gray",opacity=.55,viewpoint=[[-0.8195,-0.3319,-0.4671],81.86])
-            plot25+=parametric_plot3d((2*cos(t)*sin(s),2*sin(t)*sin(s),2*cos(s)),(s,0,pi),(t,0,pi),color="yellow",opacity=.35)
-            plot25+=parametric_plot3d((s*sin(t),0,s*cos(t)),(s,1,2),(t,0,pi),color="green",opacity=0.4)+text3d("\u03B8=0",(2,-0.75,0),color="green",fontsize=25)
-            plot25+=parametric_plot3d((-s*sin(t),0,s*cos(t)),(s,1,2),(t,0,pi),color="red",opacity=0.4)+text3d("\u03B8=\u03C0",(-4,-0.75,0.25),color="red",fontsize=25)
+            plot25+=text3d("\u03B8=0",(1,-0.75,2.25),color="green",fontsize=25)
+            plot25+=text3d("\u03B8=\u03C0",(-1,-0.75,2.25),color="red",fontsize=25)
+            param(s,t)=(cos(t)*sin(s),sin(t)*sin(s),cos(s))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=6;m=6;a1=0;a2=pi;b1=0;b2=pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="gray"; c2="gray"; c3="gray"; o1=0.9; o2=0.5; o3=0.5;
+            plot25+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot25+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot25+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            param(s,t)=(2*cos(t)*sin(s),2*sin(t)*sin(s),2*cos(s))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=6;m=6;a1=0;a2=pi;b1=0;b2=pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="yellow"; c2="gray"; c3="gray"; o1=0.4; o2=0.4; o3=0.4;
+            plot25+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot25+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot25+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            param(s,t)=(s*sin(t),0,s*cos(t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=3;m=6;a1=1;a2=2;b1=0;b2=pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="green"; c2="gray"; c3="gray"; o1=0.4; o2=0.4; o3=0.4;
+            plot25+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot25+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot25+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            param(s,t)=(-s*sin(t),0,s*cos(t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=3;m=6;a1=1;a2=2;b1=0;b2=pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="red"; c2="gray"; c3="gray"; o1=0.4; o2=0.4; o3=0.4;
+            plot25+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.1452,-0.5148,-0.845],153.19])
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot25+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot25+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
             plot25
           </sageplot>
         </image>
@@ -2482,17 +2541,89 @@
             </p>
           </description>
           <sageplot variant="3d" label="interactive-sphex16">
-            from sage.plot.plot3d.shapes import *
             from sage.plot.plot3d.plot3d import axes
             var('s,t')
             scale=3
-            plot26=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-            plot26+=parametric_plot3d((cos(t)*sin(s),sin(t)*sin(s),cos(s)),(s,pi/4,pi),(t,0,pi),color="gray",opacity=.55)
-            plot26+=parametric_plot3d((2*cos(t)*sin(s),2*sin(t)*sin(s),2*cos(s)),(s,pi/4,pi),(t,0,pi),color="yellow",opacity=.35)
-            plot26+=parametric_plot3d((s*sin(t),0,s*cos(t)),(s,1,2),(t,pi/4,pi),color="green",opacity=0.4)+text3d("\u03B8=0",(3,-0.5,0),color="green",fontsize=25)
-            plot26+=parametric_plot3d((-s*sin(t),0,s*cos(t)),(s,1,2),(t,pi/4,pi),color="red",opacity=0.4)+text3d("\u03B8=\u03C0",(-2,-0.75,0),color="red",fontsize=25)
-            plot26+=parametric_plot3d((s*cos(t)*sqrt(2)/2,s*sin(t)*sqrt(2)/2,s*sqrt(2)/2),(s,1,2),(t,0,pi),color="blue",opacity=0.4)+text3d("\u03C6=\u03C0/4",(0,1,2),color="blue",fontsize=25,viewpoint=[[-0.8195,-0.3319,-0.4671],81.86],camera_position=[8.3609,-6.4789,4.5585])
-            plot26
+            plot25=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+            plot25+=text3d("\u03B8=0",(3,-0.5,0.5),color="green",fontsize=20)
+            plot25+=text3d("\u03B8=\u03C0",(-3,-0.5,0.5),color="red",fontsize=20)
+            plot25+=text3d("\u03C6=\u03C0/4",(0,1,2),color="blue",fontsize=20)
+            param(s,t)=(cos(t)*sin(s),sin(t)*sin(s),cos(s))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=6;m=6;a1=pi/4;a2=pi;b1=0;b2=pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="gray"; c2="gray"; c3="gray"; o1=0.9; o2=0.5; o3=0.5;
+            plot25+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot25+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot25+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            param(s,t)=(2*cos(t)*sin(s),2*sin(t)*sin(s),2*cos(s))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=6;m=6;a1=pi/4;a2=pi;b1=0;b2=pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="yellow"; c2="gray"; c3="gray"; o1=0.5; o2=0.4; o3=0.4;
+            plot25+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot25+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot25+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            param(s,t)=(s*sin(t),0,s*cos(t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=3;m=6;a1=1;a2=2;b1=pi/4;b2=pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="green"; c2="gray"; c3="gray"; o1=0.6; o2=0.4; o3=0.4;
+            plot25+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot25+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot25+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            param(s,t)=(-s*sin(t),0,s*cos(t))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=3;m=6;a1=1;a2=2;b1=pi/4;b2=pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="red"; c2="gray"; c3="gray"; o1=0.6; o2=0.4; o3=0.4;
+            plot25+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.1452,-0.5148,-0.845],153.19])
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot25+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot25+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            param(s,t)=(s*cos(t)*sqrt(2)/2,s*sin(t)*sqrt(2)/2,s*sqrt(2)/2)
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=3;m=6;a1=1;a2=2;b1=0;b2=pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="blue"; c2="gray"; c3="gray"; o1=0.6; o2=0.4; o3=0.4;
+            plot25+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.868,-0.3125,-0.3858],86.03])
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot25+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot25+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3) 
+            plot25
           </sageplot>
         </image>
       </figure>

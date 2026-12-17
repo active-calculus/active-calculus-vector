@@ -46,36 +46,37 @@
     </p>
     <figure xml:id="fig_Vector_FluxInt_ParaPic">
       <caption>A three-dimensional plot showing how a parallelogram can be used to approximate a section of a curved surface</caption>
-      <interactive platform="sage" label="int_Vector_FluxInt_ParaPic">
-        <description>
-          <p>
-            An interactive three-dimensional plot of a curved surface that is parabolic in one coordinate direction and cubic in the other. A grid of magenta and yellow traces along the surface are drawn. Two sliders at the top of the figure allow the user to change the location of a highlighted point on the surface. At the highlighted point, a vector is shown in magenta that is tilted to be tangent to the magenta trace through the highlighted point. A yellow vector is also drawn tangent to the yellow trace through the highlighted point. A yellow parallelogram is drawn with sides given by the magenta and yellow vectors.
-          </p>
-        </description>
-        <slate surface="sage">
-        var('t,s,u,v,z,y,z')
-        f=-x^2/2-3*y^3/3
-        @interact
-        def _(a=slider(-1,1,.5,0,label="s value",display_value=False),b=slider(-1,1,.5,.5,label="t value",display_value=False)):
-          plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3)+sphere((a,b,f(x=a,y=b)),size=.05,color="black")
-          for i in range(0,5):
-            plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="#D81B60")
-            plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="#FFC107")
-          f_val=f(x=a,y=b)
-          pos=(a,b,f_val)
-          fx=diff(f,x)(x=a,y=b)
-          fy=diff(f,y)(x=a,y=b)
-          vt=(1/2+a,b,1/2*fx+f_val)
-          vs=(a,b+1/2,1/2*fy+f_val)
-          cr=(a-fx/2,b-fy/2,1/2+f_val)
-          vectt=arrow3d(pos,vt,color="#D81B60")
-          vects=arrow3d(pos,vs,color="#FFC107")
-          plot1+=vectt+vects
-          plot1+=parametric_plot3d((a+t/2,b+s/2,f_val+t/2*fx+s/2*fy),(t,0,1),(s,0,1),color="orange",opacity=.6)
-          plot1+=arrow3d(pos,cr,color="#004D40")
-          show(plot1)
-        </slate>
-      </interactive>
+      <image width="60%">
+        <description><p>An interactive three-dimensional plot of a curved surface that is parabolic in one coordinate direction and cubic in the other. A grid of magenta and yellow traces along the surface are drawn. Two sliders at the top of the figure allow the user to change the location of a highlighted point on the surface. At the highlighted point, a vector is shown in magenta that is tilted to be tangent to the magenta trace through the highlighted point. A yellow vector is also drawn tangent to the yellow trace through the highlighted point. A yellow parallelogram is drawn with sides given by the magenta and yellow vectors. </p></description>
+        <sageplot variant="3d" label="int_Vector_FluxInt_ParaPic">
+          var('t,s,u,v,z,y,z')
+          f=-x^2/2-3*y^3/3
+          def maketanplane(a,b):
+            plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.4,color="lightblue")+sphere((a,b,f(x=a,y=b)),size=.05,color="black")
+            for i in range(0,5):
+              plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="#D81B60",opacity=0.7)
+              plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="#FFC107",opacity=0.7)
+            f_val=f(x=a,y=b)
+            pos=(a,b,f_val)
+            fx=diff(f,x)(x=a,y=b)
+            fy=diff(f,y)(x=a,y=b)
+            vt=(1/2+a,b,1/2*fx+f_val)
+            vs=(a,b+1/2,1/2*fy+f_val)
+            cr=(a-fx/2,b-fy/2,1/2+f_val)
+            vectt=arrow3d(pos,vt,color="#D81B60")
+            vects=arrow3d(pos,vs,color="#FFC107")
+            plot1+=vectt+vects
+            plot1+=parametric_plot3d((a+t/2,b+s/2,f_val+t/2*fx+s/2*fy),(t,0,1),(s,0,1),color="orange",opacity=.6,plot_points=2,mesh=True)
+            plot1+=arrow3d(pos,cr,color="#004D40")
+            return plot1
+          frames1=[]
+          for i in range(-2,2):
+            for j in range(-2,2):
+              frames1.append(maketanplane(i/2,j/2))
+          plot123=animate(frames1).interactive(delay=50,auto_play=False)
+          plot123
+        </sageplot>
+      </image>
     </figure>
     <p>
       From <xref ref="S-Precalc-CrossProduct"/>, we also know that <m>\vr_s\times \vr_t</m> (plotted in green) will be orthogonal to both <m>\vr_s</m> and <m>\vr_t</m> and its magnitude will be given by the area of the parallelogram.
@@ -386,7 +387,7 @@
       <title>Visualizing flux through a surface</title>
       <statement>
         <p>
-          In this activity, you will compare the net flow of different vector fields through our sample surface. In <xref ref="fig_Vector_FluxInt_FieldPicker"/> you can select between five different vector fields. Once you select a vector field, the vector field for a set of points on the surface will be plotted in blue. Each blue vector will also be split into its normal component (in green) and its tangential component (in magenta). The yellow vector defines the direction for positive flow through the surface.
+          In this activity, you will compare the net flow of different vector fields through our sample surface. In <xref ref="fig_Vector_FluxInt_FieldPicker"/> you can select between five different vector fields. Once you select a vector field, the vector field for a set of points on the surface will be plotted in blue. Each blue vector will also be split into its normal component (in green) and its tangential component (in magenta). The yellow vector defines the direction for positive flow through the surface. Each plot is animated so that you can isolate just the component of the vector field that is normal to the surface at each point.
         </p>
         <p>
           Look at each vector field and order the vector fields from greatest net flow through the surface to least net flow through the surface. Remember that a negative net flow through the surface should be lower in your rankings than any positive net flow.
@@ -635,61 +636,6 @@
               </figure>
             </sidebyside>
           </sbsgroup>
-          <!-- <interactive label="int_Vector_FluxInt_FieldPicker" platform="sage">
-            <description>
-              <p>
-                An interactive plot of a curved surface and a vector field. At the top of the figure, a dropdown box allows the user to select between five different options of vector fields. For each different option of the vector fields, an array of blue arrows is plotted along the surface. At each blue vector, magenta and yellow vectors are shown for the decomposition the amount along the surface and the amount perpendicular to the surface.
-              </p>
-            </description>
-            <slate surface="sage">
-            var('t,s,u,v,z,y,z')
-            f=-x^2/5-3*y^3/8
-            @interact
-            def _(sb=selector(['Vector Field 1','Vector Field 2','Vector Field 3','Vector Field 4','Vector Field 5'],label="Vector Field:")):
-              plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
-              for i in range(0,5):
-                plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
-                plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
-              if sb=='Vector Field 1':
-                  Fx=x
-                  Fy=y
-                  Fz=z-x
-              if sb=='Vector Field 2':
-                  Fx=(y-z)*x
-                  Fy=sin(x*z)
-                  Fz=-abs(y)+x*z+.2
-              if sb=='Vector Field 3':
-                  Fx=x
-                  Fy=y+x*z
-                  Fz=-y-(x*z)/2
-              if sb=='Vector Field 4':
-                  Fx=cos(z)
-                  Fy=sin(x*y)
-                  Fz=-cos(y+x)
-              if sb=='Vector Field 5':
-                  Fx=abs(x)-x*y
-                  Fy=x-y
-                  Fz=1.5-x*z
-              for i in range(0,5):
-                for j in range (0,5):
-                  posx=-1+i/2
-                  posy=-1+j/2
-                  posz=f(x=posx,y=posy)
-                  F1=Fx(x=posx,y=posy,z=posz)
-                  F2=Fy(x=posx,y=posy,z=posz)
-                  F3=Fz(x=posx,y=posy,z=posz)
-                  plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5")
-                  N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
-                  Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
-                  FNx=Nfrac*N[0]
-                  FNy=Nfrac*N[1]
-                  FNz=Nfrac*N[2]
-                  plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
-                  plot1+=arrow3d((posx+FNx,posy+FNy,posz+FNz),(posx+F1,posy+F2,posz+F3),color="#D81B60")
-                  plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
-              show(plot1)
-            </slate>
-          </interactive> -->
         </figure>
       </statement>
       <answer>
