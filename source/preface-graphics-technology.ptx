@@ -1,4 +1,4 @@
-<preface xml:id="graphtech">
+<preface xml:id="graphtech" xmlns:xi="http://www.w3.org/2001/XInclude">
   <title>Graphics and Technology</title>
   <p>
     As much as possible, we strive to demonstrate key fundamental ideas visually, and to encourage students to do the same. Throughout the text, we use full-color graphics to exemplify and magnify key ideas, and to use this graphical perspective alongside both numerical and algebraic representations of calculus. Because so much of vector calculus relies upon visualizing things in three dimensions, we elected to produce almost all of the 3D graphics using SageMath. This allows for a degree of consistency between the two-dimensional graphics, which are typically static, and the three-dimensional graphics, which are almost always interactive. Thus, you can grab a three-dimensional plot, rotate it, zoom in on it, etc.
@@ -13,64 +13,53 @@
   </p>
   <figure xml:id="testplot3d">
     <caption>An interactible three dimensional plot</caption>
-    <interactive label="interactive-testplot3d" platform="sage" width="100%" aspect="1:1.0">
-      <description><p>An interactible three dimensional plot</p>
-    </description><slate surface="sage">
-        from sage.plot.plot3d.plot3d import axes
-        var('x,y,z,t,s')
-        scale=5;
-        plot13=axes(scale,2,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-        param(s,t)=(2*s,3*sqrt(s^2-1)*cos(t),sqrt(s^2-1)*sin(t));s1=1;s2=2;t1=0;t2=2*pi;
-        param2(s,t)=(-2*s,3*sqrt(s^2-1)*cos(t),sqrt(s^2-1)*sin(t));
-        #set up grid      n is number of steps in s    m is number of steps in t  
-        #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-        n=9;m=11;a1=s1;a2=s2;b1=t1;b2=t2; 
-        #c1 is surface color     o1 is surface opacity
-        #c2 and o2 are for constant t value traces
-        #c3 and o3 are for constant s value traces
-        c1="lightblue"; c2="gray"; c3="gray"; o1=0.8; o2=0.8; o3=0.8;
-        plot13+=parametric_plot3d(param,(s,s1,s2),(t,t1,t2),color="lightblue",opacity=o1)
-        plot13+=parametric_plot3d(param2,(s,s1,s2),(t,t1,t2),color="lightblue",opacity=o1)
-        for i in range(n+1):
-          sv=a1+i/n*(a2-a1)
-          plot13+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-          plot13+=parametric_plot3d(param2(sv,t),(t,b1,b2),color=c2,opacity=o2)
-        for i in range(m+1):
-          tv=b1+i/m*(b2-b1)
-          plot13+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-          plot13+=parametric_plot3d(param2(s,tv),(s,a1,a2),color=c3,opacity=o3)
-        plot13+=parametric_plot3d(param(s,0),(s,s1,s2),color="red",thickness=3)
-        plot13+=parametric_plot3d(param(s,pi),(s,s1,s2),color="red",thickness=3)
-        plot13+=parametric_plot3d(param2(s,0),(s,s1,s2),color="red",thickness=3)
-        plot13+=parametric_plot3d(param2(s,pi),(s,s1,s2),color="red",thickness=3)
-        plot13+=parametric_plot3d(param(s,pi/2),(s,s1,s2),color="green",thickness=3)
-        plot13+=parametric_plot3d(param(s,3*pi/2),(s,s1,s2),color="green",thickness=3)
-        plot13+=parametric_plot3d(param2(s,pi/2),(s,s1,s2),color="green",thickness=3)
-        plot13+=parametric_plot3d(param2(s,3*pi/2),(s,s1,s2),color="green",thickness=3)
-        show(plot13)       		
-      </slate>
-    </interactive>
+    <image width="60%">
+      <description><p>An interactible three dimensional plot of a two bowl shaped surfaces separated along the x axis.</p></description>
+        <sageplot variant="3d" label="interactive-testplot3d">
+          from sage.plot.plot3d.plot3d import axes
+          var('x,y,z,t,s')
+          scale=5;
+          plot13=axes(scale,2,color="black",frame=False,aspect_ratio=1)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+          param(s,t)=(2*s,3*sqrt(s^2-1)*cos(t),sqrt(s^2-1)*sin(t));s1=1;s2=2;t1=0;t2=2*pi;
+          param2(s,t)=(-2*s,3*sqrt(s^2-1)*cos(t),sqrt(s^2-1)*sin(t));
+          #set up grid      n is number of steps in s    m is number of steps in t  
+          #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+          n=9;m=11;a1=s1;a2=s2;b1=t1;b2=t2; 
+          #c1 is surface color     o1 is surface opacity
+          #c2 and o2 are for constant t value traces
+          #c3 and o3 are for constant s value traces
+          c1="lightblue"; c2="gray"; c3="gray"; o1=0.8; o2=0.8; o3=0.8;
+          plot13+=parametric_plot3d(param,(s,s1,s2),(t,t1,t2),color="lightblue",opacity=o1)
+          plot13+=parametric_plot3d(param2,(s,s1,s2),(t,t1,t2),color="lightblue",opacity=o1)
+          for i in range(n+1):
+            sv=a1+i/n*(a2-a1)
+            plot13+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            plot13+=parametric_plot3d(param2(sv,t),(t,b1,b2),color=c2,opacity=o2)
+          for i in range(m+1):
+            tv=b1+i/m*(b2-b1)
+            plot13+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            plot13+=parametric_plot3d(param2(s,tv),(s,a1,a2),color=c3,opacity=o3)
+          plot13+=parametric_plot3d(param(s,0),(s,s1,s2),color="red",thickness=3)
+          plot13+=parametric_plot3d(param(s,pi),(s,s1,s2),color="red",thickness=3)
+          plot13+=parametric_plot3d(param2(s,0),(s,s1,s2),color="red",thickness=3)
+          plot13+=parametric_plot3d(param2(s,pi),(s,s1,s2),color="red",thickness=3)
+          plot13+=parametric_plot3d(param(s,pi/2),(s,s1,s2),color="green",thickness=3)
+          plot13+=parametric_plot3d(param(s,3*pi/2),(s,s1,s2),color="green",thickness=3)
+          plot13+=parametric_plot3d(param2(s,pi/2),(s,s1,s2),color="green",thickness=3)
+          plot13+=parametric_plot3d(param2(s,3*pi/2),(s,s1,s2),color="green",thickness=3)
+          plot13
+        </sageplot>
+      </image>
   </figure>
   <p>
-    Some 2D and 3D plots will use other ways of allowing the user to change aspects of the figure or interact in different ways, such as allowing the user to specify thier own function, zoom in or out on different features, or add a new aspect to the plot. We try to explain in the context of the example or activity how to use these other features. We will most often use sliders and toggles to change features in plots. For instance, we use the following plot to allow users to explore the idea of locally linear functions using slider to change the location on the function we are investigating and another slider to control how closely we examine around the choosen point. Note that this plot will update when you change and release either of the sliders at a new value. A few plots will use and update button to allow the user to specify inputs before replotting.
+    Some 2D and 3D plots will use other ways of allowing the user to change aspects of the figure or interact in different ways, such as allowing the user to specify thier own function, zoom in or out on different features, or add a new aspect to the plot. We try to explain in the context of the example or activity how to use these other features. We will most often use sliders and toggles to change features in plots. For instance, we use the following plot, created in Doenet, allows users to explore the idea of locally linear functions using slider to change the location on the function we are investigating and another slider to control how closely we examine around the choosen point. Note that this plot will update when you change and release either of the sliders at a new value. A few plots will use and update button to allow the user to specify inputs before replotting.
   </p>
   <figure xml:id="LLex">
     <caption>A plot with the ability to zoom in on a point of <m>y=f(x)</m>, where <m>f</m> is a nonlinear, differentiable function</caption>
-    <interactive label="interactive-LLex" platform="sage" width="100%" aspect="1:1.1">
-      <description><p>A plot with the ability to zoom in on a point of <m>y=f(x)</m>, where <m>f</m> is a nonlinear, differentiable function</p>
-    </description><slate surface="sage">
-        @interact
-        def LLline(zoom=slider(0,8,1,default=0,label="Zoom"),val=slider(0,2,0.05,default=1.00,label="Location")):
-          var('x')
-          f(x)=x*cos(pi*x)
-          fv=f(val)
-          if(zoom==0):
-            xtop=4;xbottom=-4;
-          else:
-            xbottom=val-2^(-zoom+1);xtop=val+2^(-zoom+1);
-          plot1=plot(f(x),(x,xbottom,xtop),color="black",gridlines=True,thickness=2)
-          plot1+=point((val,fv),color="black",size=40)
-          show(plot1)
+    <interactive label="interactive-LLex" platform="doenetml" >
+      <description><p>A plot with the ability to zoom in on a point of <m>y=f(x)</m>, where <m>f</m> is a nonlinear, differentiable function</p></description>
+      <slate surface="doenetml">
+        <xi:include parse="text" href="./interacts/DN-LL.txt"/>
       </slate>
     </interactive>
   </figure>
@@ -79,14 +68,24 @@
   </p>
   <figure xml:id="critvalsact2">
     <caption>Plots of <m>z=f(x,y)</m> around each of the critical inputs</caption>
-    <interactive label="interactive-critvalsact2" platform="sage" width="100%" aspect="1:1.25">
-      <description><p>Plots of <m>z=f(x,y)</m> around each of the critical inputs</p>
-    </description><slate surface="sage">
+    <interactive label="interactive-critvalsact2" platform="sage">
+      <description><p>Plots of <m>z=f(x,y)</m> around each of the critical inputs</p></description>
+      <slate surface="sage">
         var('x,y,z')
-        d=0.25
+        fn_options=["part (a)","part (b)","part (c)","part (d)","part (e)"]
         @interact
-        def critvalcheck(p=input_grid(1,2,default=[[0,0]],label="\\( (a,b)= \\)"),func=input_box(default=1-x^2+2*y^2,label="\\(f(x,y)=\\)"),auto_update=False):
+        def critvalcheck(p=input_grid(1,2,default=[[1/2,-1/2]],label="\\( (a,b)= \\)"),funcs=selector(fn_options,label="Select Function")):
           a=p[0][0];b=p[0][1];
+          if(funcs=="part (a)"):
+            func=2+x^2+y^2; disp_fn="\\text{A plot of }"+LatexExpr("f(x,y)= 2+x^2+y^2")+"\\text{ around the input }"+str((a,b)); ar=(1,1,1); d=0.3
+          elif(funcs=="part (b)"):
+            func=2+x^2-y^2; disp_fn="\\text{A plot of }"+LatexExpr("f(x,y)= 2+x^2-y^2")+"\\text{ around the input }"+str((a,b)); ar=(1,1,0.5); d=0.5
+          elif(funcs=="part (c)"):
+            func=2*x-x^2-1/4*y^2; disp_fn="\\text{A plot of }"+LatexExpr("f(x,y)= 2x-x^2-\\frac{1}{4}y^2")+"\\text{ around the input }"+str((a,b)); ar=(1,1,2); d=0.5
+          elif(funcs=="part (d)"):
+            func=abs(x)+abs(y); disp_fn="\\text{A plot of }"+LatexExpr("f(x,y)= |x| +|y|")+"\\text{ around the input }"+str((a,b)); ar=(1,1,1); d=0.3
+          elif(funcs=="part (e)"):
+            func=2*x*y-4*x+2*y-3; disp_fn="\\text{A plot of }"+LatexExpr("f(x,y)= 2xy-4x+2y-3")+"\\text{ around the input }"+str((a,b)); ar=(1,1,1); d=0.25
           f(x,y)=func
           #plot1=plot3d(f(x,y),(x,a-d,a+d),(y,b-d,b+d),color="blue",opacity=0.6,plot_points=31,mesh=True)
           param(s,t)=(s,t,f(s,t))
@@ -103,13 +102,112 @@
             tv=b1+i/m*(b2-b1)
             plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
           plot1+=point3d((a,b,f(x=a,y=b)),size=10,color="black")
-          show(plot1)
+          show(disp_fn)
+          show(plot1,aspect_ratio=ar)
       </slate>
     </interactive>
   </figure>
   <p>
+    Another feature we have used throughout this text is to animate elements of our three dimensional plots. Sometimes the animate moves a highlighted point or measurement along a surface and other times features of a plot are changed or removed. The animation controls are shown by the blue symbols at the top of the 3d plot and allow the user to play/pause the animation, move the animation forward or backward by a step, increase or decrease the speed of the animation, and toggle whether the animation will be looped. Below are two novel examples of how animations can be used in explorations.
+  </p>
+  <figure xml:id="anim-examples3d">
+    <sidebyside widths="45% 45%">
+      <image>
+	      <description><p>Animated 3D plot showing a cross sectional area of a volume in space and its relationship to an iterated integral </p></description>
+          <sageplot variant="3d" label="anim-examples3d1">
+            var('s,t,x,y,z')
+            def projdblint2(a):
+              xscale=2.5;yscale=2.5;zscale=10
+              plot2=arrow((0,0,0),(xscale,0,0),color="black",opacity=0.5,width=1)+text3d("x",(xscale+0.5,0,0),fontsize=20)+text3d("y",(0,yscale+0.5,0),fontsize=20)+text3d("z",(0,0,zscale+0.5),fontsize=20)
+              plot2+=arrow((0,0,0),(0,yscale,0),color="black",opacity=0.5,width=1)+arrow((0,0,0),(0,0,zscale),color="black",opacity=0.5,width=1)
+              f(x,y)=x^2*y
+              param(s,t)=(s,t*3/2*s,f(s,t*3/2*s))
+              #set up grid      n is number of steps in s    m is number of steps in t  
+              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+              n=7;m=7;a1=0;a2=2;b1=0;b2=1;
+              #c1 is surface color     o1 is surface opacity
+              #c2 and o2 are for constant t value traces
+              #c3 and o3 are for constant s value traces
+              c1="lightblue"; c2="black"; c3="black"; o1=0.5; o2=0.6; o3=0.6;
+              plot2+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,frame=False)
+              for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot2+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+              for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot2+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+              plot2+=parametric_plot3d(param(s,t=0),(s,a1,a2),color="black",thickness=3)
+              plot2+=polygon([(0,0,0),(2,0,0),(2,3,0)],color="pink",opacity=0.8,edgecolor="black")
+              plot2+=parametric_plot3d((2,t,s*f(2,t)),(s,0,1),(t,0,3),color="pink",opacity=0.4)
+              plot2+=parametric_plot3d((2/3*t,t,s*f(2/3*t,t)),(s,0,1),(t,0,3),color="pink",opacity=0.4)
+              plot2+=parametric_plot3d((t,a,s*f(t,a)),(s,0,1),(t,2/3*a,2),color="blue",opacity=0.9,aspect_ratio=(1,1,0.3),viewpoint=[[-0.9313,0.2548,0.2602],92.87],camera_position=[-3.1671,-6.8964,2.9945])
+              h(x)=9/8*x^4;g(y)=8/3*y-8/81*y^4; d=4;
+              #plot1+=parametric_plot3d((s,d,t),(s,0,xscale),(t,0,zscale),opacity=0.1,color="gray",mesh=True,plot_points=6)
+              n=7;m=7;a1=0;a2=3.5;b1=0;b2=zscale;
+              param2(s,t)=(d,s,t);
+              #c1 is surface color     o1 is surface opacity
+              #c2 and o2 are for constant t value traces
+              #c3 and o3 are for constant s value traces
+              c1="gray"; c2="black"; c3="black"; o1=0.1; o2=0.5; o3=0.5;
+              plot2+=parametric_plot3d(param2(s,t),(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,frame=False)
+              for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot2+=parametric_plot3d(param2(sv,t),(t,b1,b2),color=c2,opacity=o2)
+              for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot2+=parametric_plot3d(param2(s,tv),(s,a1,a2),color=c3,opacity=o3)
+              plot2+=parametric_plot3d((d,s,g(s)),(s,0,3),color="red",thickness=2,opacity=0.9)
+              plot2+=parametric_plot3d((d,s,g(s)*t),(s,0,3),(t,0,1),color="orange",opacity=0.7)
+              plot2+=point((d,a,g(a)),color="blue",size=40,zorder=5)
+              plot2+=line([(d,a,g(a)),(d,a,0)],color="blue",thickness=2)
+              return plot2
+            frames=[projdblint2(a/10) for a in range(1,30)]
+            plot123=animate(frames).interactive(auto_play=False,delay=30)
+            plot123
+          </sageplot>
+      </image>
+      <image>
+	      <description><p>A 3D plot of a vector field through a surface whose animation will remove all but the component orthogonal to the surface </p></description>
+          <sageplot variant="3d" label="anim-examples3d2">
+            def makevf(op):
+              var('t,s,u,v,z,y,z')
+              f=-x^2/5-3*y^3/8
+              Fx=x^2
+              Fy=y
+              Fz=(x+y+z)/3+1
+              plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+              for i in range(0,5):
+                plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+              for i in range(0,5):
+                for j in range (0,5):
+                  posx=-1+i/2
+                  posy=-1+j/2
+                  posz=f(x=posx,y=posy)
+                  F1=Fx(x=posx,y=posy)
+                  F2=Fy(x=posx,y=posy)
+                  F3=Fz(x=posx,y=posy,z=posz)
+                  plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=op)
+                  N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                  Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                  FNx=Nfrac*N[0]
+                  FNy=Nfrac*N[1]
+                  FNz=Nfrac*N[2]
+                  plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                  plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                  plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+              return plot1
+            frames1=[makevf(1-op/5) for op in range(0,6)]
+            plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+            plot123
+          </sageplot>
+      </image>
+    </sidebyside>
+  </figure>
+  <p>
     Many of the ideas of multivariable calculus are best understood dynamically, and we encourage readers to make frequent use of technology to analyze graphs and data (maybe not on exams, though). Since technology changes so often, we refrain from indicating specific programs to use in the text. However, aside from computer algebra systems like <em>Sage</em> or <em>Mathematica</em>, there are many free graphing tools available for drawing three-dimensional surfaces or curves. These programs can be used by instructors and students to assist in the investigations and demonstrations. The use of these freely available tools is in accord with our philosophy that no one should be required to purchase materials to learn calculus. We are indebted to everyone who allows their expertise to be openly shared. Below is a list of a few of the technological tools that are available (links active at the writing of this edition). Of course, you can find your own by searching the web. 
   </p>
+
   <p>
     <ul>
       <li>

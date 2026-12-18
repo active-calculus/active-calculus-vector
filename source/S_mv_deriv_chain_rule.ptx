@@ -15,33 +15,32 @@
 <section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="S_mv_deriv-chain_rule">
   <title>The Multivariable Chain Rule</title>
   <objectives>
-      <ul>
-        <li>
-          <p>
-            How can we take derivatives involving compositions of multivariable functions?
-          </p>
-        </li>
-
-        <li>
-          <p>
-            For locally linear functions, how can a partial derivative of a composition of multivariable functions separate into dependence on the input variables?
-          </p>
-        </li>
-      </ul>
+    <ul>
+      <li>
+        <p>
+          How can we take derivatives involving compositions of multivariable functions?
+        </p>
+      </li>
+      <li>
+        <p>
+          For locally linear functions, how can a partial derivative of a composition of multivariable functions separate into dependence on the input variables?
+        </p>
+      </li>
+    </ul>
   </objectives>
   <introduction component="instructor">
     <assemblage>
       <title>Notes to the Instructor and Dependencies</title>
-    <p>
-      This section use the ideas of partial derivatives and provides an algebraic description for the chain rule (which is used in <xref ref="S-mv_deriv-directional"/>). Some instructors will do a cursory coverage this material, but we relate the concept and development of the chain rule to our tools of linearization from <xref ref="S-mv_deriv-linearization"/>. We have relegated the use of tree diagrams to a couple of exercises. Most motivation and execution of the chain rule comes from our description of change as a linear combination of the change through each independent variable. 
-    </p>
+      <p>
+        This section use the ideas of partial derivatives and provides an algebraic description for the chain rule (which is used in <xref ref="S-mv_deriv-directional"/>). Some instructors will do a cursory coverage this material, but we relate the concept and development of the chain rule to our tools of linearization from <xref ref="S-mv_deriv-linearization"/>. We have relegated the use of tree diagrams to a couple of exercises. Most motivation and execution of the chain rule comes from our description of change as a linear combination of the change through each independent variable.
+      </p>
     </assemblage>
   </introduction>
   <subsection>
     <title>Introduction</title>
     <p>
       In single-variable calculus, we encountered situations in which some quantity was related through a composition of related quantities. For instance, suppose <m>P</m> is the price of a product and <m>P</m> depends on the wages <m>x</m> of people making the product. The wages of people making the product will also change over time because of seasonal availability and other factors. So a change in the value of time <m>t</m> produces a change in the value of <m>x</m>, which produces a change in the value of <m>P</m>. This means that we can write <m>P</m> as a function of <m>x</m> and <m>x</m> as a function of <m>t</m>; thus we can express <m>P</m>'s dependence on <m>t</m> by a composition of functions: <m>(P\circ x)(t) = P(x(t))</m>.
-    </p> 
+    </p>
     <!-- If restoring this image, there are two lines in the image that need fixing since they broke XML comments.
     <figure xml:id="compositionoffns">
       <caption>Composition of <m>P(x)</m> and <m>x(t)</m> </caption>
@@ -68,24 +67,29 @@
       <md>
         \frac{dP}{dt} = P'(x(t))x'(t)
       </md>.
-      However, this form of the chain rule is only useful when we have algebraic expressions for <m>P(x)</m> and <m>x(t)</m>. It may be that we know about the rate of change of <m>P</m> with respect to <m>x</m> at a specific value <m>x_0</m> and the rate of change of <m>x</m> with respect to <m>t</m> at a specific value <m>t_0</m> for which we have <m>x(t_0)=x_0</m>. Using the language of differentials and local linearity we can express these changes as follows.  For a small change in <m>x</m>, the change in the price of the product is approximately proportional to the change in <m>x</m>:
-      <md> dP = \frac{dP}{dx}\restrict{x=x_0}{} dx  </md>,
+      However, this form of the chain rule is only useful when we have algebraic expressions for <m>P(x)</m> and <m>x(t)</m>. It may be that we know about the rate of change of <m>P</m> with respect to <m>x</m> at a specific value <m>x_0</m> and the rate of change of <m>x</m> with respect to <m>t</m> at a specific value <m>t_0</m> for which we have <m>x(t_0)=x_0</m>. Using the language of differentials and local linearity we can express these changes as follows. For a small change in <m>x</m>, the change in the price of the product is approximately proportional to the change in <m>x</m>:
+      <md>
+        dP = \frac{dP}{dx}\restrict{x=x_0}{} dx
+      </md>,
       where <m>\frac{dP}{dx}\restrict{x=x_0}{}</m> denotes the instantaneous rate of change in the product price per unit of labor cost at <m>x=x_0</m>. Similarly, a small change in the value of <m>t</m> will also cause a proportional change in the value of <m>x</m>:
-      <md> dx = \frac{dx}{dt}\restrict{t=t_0}{} dt</md>.
+      <md>
+        dx = \frac{dx}{dt}\restrict{t=t_0}{} dt
+      </md>.
     </p>
     <p>
       We can combine these relationships to express how a change in <m>t</m> produces a change in <m>P</m>:
-      <md>dP=\frac{dP}{dx}\restrict{x=x_0}{} dx =  \left( \frac{dP}{dx}\restrict{x=x_0}{} \right)\left( \frac{dx}{dt}\restrict{t=t_0}{} \right) dt</md>
-      We should interpret this as telling us that the change in the price of the product is approximately the current instantaneous rate of change of the price per step in <m>x</m> times the current rate of change in the price of labor times the step in time. 
+      <md>
+        dP=\frac{dP}{dx}\restrict{x=x_0}{} dx =  \left( \frac{dP}{dx}\restrict{x=x_0}{} \right)\left( \frac{dx}{dt}\restrict{t=t_0}{} \right) dt
+      </md>
+      We should interpret this as telling us that the change in the price of the product is approximately the current instantaneous rate of change of the price per step in <m>x</m> times the current rate of change in the price of labor times the step in time.
     </p>
     <p>
       As we look at functions of two (or more) variables in this text, we will encounter a situation where <m>z = f(x,y)</m> and both <m>x</m> and <m>y</m> depend on another variable <m>t</m>. A change in <m>t</m> then produces changes in <em>both</em> <m>x</m> and <m>y</m>, which then causes <m>z</m> to change. In this section, we will see how to describe the change in <m>z</m> that is caused by a change in <m>t</m>, leading us to multivariable versions of the chain rule involving both regular and partial derivatives.
     </p>
-     
     <exploration workspace="1.5in" xml:id="PA-chain">
       <introduction>
         <p>
-          Your self-driving car company, <em>Steer Clear</em>, is doing well and almost ready to launch its first car. Some of your engineers have reported that the car has problems when the air intake encounters a large quantity of large particulate matter (sand, dust, large pollen, smog, etc.) in the air. To fix this issue, you have created a new type of filter that uses a sophisticated mesh and gravity to filter out large particulate matter. However, this new type of filter gets clogged if exposed to too much large particulate matter too quickly. To determine the viability of this filter, you must measure the rate at which your car's intake will be exposed to large particulate matter per unit time. 
+          Your self-driving car company, <em>Steer Clear</em>, is doing well and almost ready to launch its first car. Some of your engineers have reported that the car has problems when the air intake encounters a large quantity of large particulate matter (sand, dust, large pollen, smog, etc.) in the air. To fix this issue, you have created a new type of filter that uses a sophisticated mesh and gravity to filter out large particulate matter. However, this new type of filter gets clogged if exposed to too much large particulate matter too quickly. To determine the viability of this filter, you must measure the rate at which your car's intake will be exposed to large particulate matter per unit time.
         </p>
         <p>
           You consult a friend Alex who does atmospheric modeling of large particulate matter in your area. Alex created a function that describes the amount of large particulate matter in the air in terms of location relative to her lab. This function is expressed algebraically as <m>P(x,y)=10-\frac{1}{2} x^2-\frac{1}{5}y^2</m>. Here <m>x</m> is the distance east/west from Alex's lab and <m>y</m> is the distance north/south from her lab. Both distances are measured in kilometers and <m>P</m> is measured in parts per million.
@@ -95,13 +99,13 @@
           <md>
             \vr(t) = \langle x(t), y(t) \rangle = \langle 2-t^2, t^3 + 1\rangle
           </md>,
-          where the <m>x</m> and <m>y</m> coordinates are the same as measured by Alex's function and <m>t</m> is measured in minutes. 
+          where the <m>x</m> and <m>y</m> coordinates are the same as measured by Alex's function and <m>t</m> is measured in minutes.
         </p>
       </introduction>
       <task xml:id="PA-chain-t1">
         <statement>
           <p>
-            Substitute the path component functions <m>x(t)</m> and <m>y(t)</m> into the expression for <m>P(x,y)</m> but <alert>do not simplify</alert> the resulting expression for <m>P(t)</m>. This gives a one-variable function that describes the amount of large particulate matter encountered at each location on your test course as a function of <em>time</em>. 
+            Substitute the path component functions <m>x(t)</m> and <m>y(t)</m> into the expression for <m>P(x,y)</m> but <alert>do not simplify</alert> the resulting expression for <m>P(t)</m>. This gives a one-variable function that describes the amount of large particulate matter encountered at each location on your test course as a function of <em>time</em>.
           </p>
         </statement>
         <solution>
@@ -113,7 +117,7 @@
       <task xml:id="PA-chain-t2">
         <statement>
           <p>
-            Use derivative rules from single-variable calculus to find <m>P'(t)=\frac{dP}{dt}</m>. <alert>Do not simplify this expression.</alert> Note that this is <em>not</em> a partial derivative because <m>P(t)</m> only has <em>one</em> dependent variable. 
+            Use derivative rules from single-variable calculus to find <m>P'(t)=\frac{dP}{dt}</m>. <alert>Do not simplify this expression.</alert> Note that this is <em>not</em> a partial derivative because <m>P(t)</m> only has <em>one</em> dependent variable.
           </p>
         </statement>
         <solution>
@@ -129,18 +133,22 @@
           </p>
           <p>
             Alex suggests that you measure <m>\frac{dP}{dt}</m> at a location <m>(x,y)=(a,b)</m> by taking the derivative of the linearization for <m>P</m> at <m>(a,b)</m>. The linearization of <m>P</m> at <m>(a,b)</m> is given by
-            <md> L(x,y)=P(a,b)+P_x(a,b)(x-a)+P_y(a,b)(y-b)</md>
+            <md>
+              L(x,y)=P(a,b)+P_x(a,b)(x-a)+P_y(a,b)(y-b)
+            </md>
             Remember that <m>x=x(t)</m> and <m>y=y(t)</m> are being considered as functions of time in this scenario.
           </p>
           <p>
-            Write a couple of sentences to explain why 
-            <md number="yes" xml:id="dLinear">\frac{dP}{dt}\approx\frac{dL}{dt} = 0 + P_x(a,b) \frac{dx}{dt}+P_y(a,b) \frac{dy}{dt}</md> 
-            and how <m>P_x(a,b) \frac{dx}{dt}</m> and <m>P_y(a,b) \frac{dy}{dt}</m> measure the rates of change in pollution coming from tree pollen and industrial pollution, respectively. 
+            Write a couple of sentences to explain why
+            <md number="yes" xml:id="dLinear">
+              \frac{dP}{dt}\approx\frac{dL}{dt} = 0 + P_x(a,b) \frac{dx}{dt}+P_y(a,b) \frac{dy}{dt}
+            </md>
+            and how <m>P_x(a,b) \frac{dx}{dt}</m> and <m>P_y(a,b) \frac{dy}{dt}</m> measure the rates of change in pollution coming from tree pollen and industrial pollution, respectively.
           </p>
         </statement>
         <solution>
           <p>
-            Since <m>L</m> approximates <m>P</m> near the input <m>(a,b)</m>, <m>\frac{dP}{dt}\approx\frac{dL}{dt}</m> and applying the chain rule to <m>L(x(t),y(t))</m> will give <m>0 + P_x(a,b) \frac{dx}{dt}+P_y(a,b) \frac{dy}{dt}</m>. This is similar to a related rates problem or implicit differentiation from single variable calculus. 
+            Since <m>L</m> approximates <m>P</m> near the input <m>(a,b)</m>, <m>\frac{dP}{dt}\approx\frac{dL}{dt}</m> and applying the chain rule to <m>L(x(t),y(t))</m> will give <m>0 + P_x(a,b) \frac{dx}{dt}+P_y(a,b) \frac{dy}{dt}</m>. This is similar to a related rates problem or implicit differentiation from single variable calculus.
           </p>
         </solution>
       </task>
@@ -148,13 +156,17 @@
         <statement>
           <p>
             Use the formulas provided at the beginning of the Preview Activity for <m>P(x,y)</m>, <m>x(t)</m>, and <m>y(t)</m> to compute each of the following. Then substitute your expressions into Alex's approximation given in equation <xref ref="dLinear"/>. <alert>Do not simplify this expression.</alert>
-            <md>P_x(a,b)\qquad \qquad P_y(a,b) \qquad \qquad \frac{dx}{dt} \qquad \qquad \frac{dy}{dt}  </md>
+            <md>
+              P_x(a,b)\qquad \qquad P_y(a,b) \qquad \qquad \frac{dx}{dt} \qquad \qquad \frac{dy}{dt}
+            </md>
           </p>
         </statement>
         <solution>
           <p>
-            <m>P_x(a,b)= -\frac{1}{2}(2 x),  P_y(a,b)= -\frac{1}{5} (2y), \frac{dx}{dt}=-2t, \frac{dy}{dt}=3t^2</m> which will give 
-            <md> -\frac{1}{2}(2 x) ( -\frac{1}{5} (2y))+ (-2t)(3t^2)</md>
+            <m>P_x(a,b)= -\frac{1}{2}(2 x),  P_y(a,b)= -\frac{1}{5} (2y), \frac{dx}{dt}=-2t, \frac{dy}{dt}=3t^2</m> which will give
+            <md>
+              -\frac{1}{2}(2 x) ( -\frac{1}{5} (2y))+ (-2t)(3t^2)
+            </md>
           </p>
         </solution>
       </task>
@@ -171,7 +183,6 @@
         </solution>
       </task>
     </exploration>
-   
   </subsection>
   <subsection>
     <title>The Chain Rule</title>
@@ -190,10 +201,8 @@
     <p>
       It is important to note the differences among the derivatives in <xref ref="eqn_chain_rule"/>. Since <m>z</m> is a function of the two variables <m>x</m> and <m>y</m>, the derivatives in the chain rule for <m>z</m> with respect to <m>x</m> and <m>y</m> are <em>partial</em> derivatives. However, since <m>x = x(t)</m> and <m>y = y(t)</m> are functions of the single variable <m>t</m>, their derivatives are the standard derivatives of functions of one variable. When we compose <m>z</m> with <m>x(t)</m> and <m>y(t)</m>, <m>z</m> is represented as a function of the single variable <m>t</m>. Therefore, the derivative of <m>z</m> with respect to <m>t</m> is a derivative from single-variable calculus as well.
     </p>
-
     <p>
-      To understand why this chain rule works in general, suppose that <m>z</m> depends on <m>x</m> and <m>y</m> so
-      that we can express the change in <m>z</m> in terms of the differential as
+      To understand why this chain rule works in general, suppose that <m>z</m> depends on <m>x</m> and <m>y</m> so that we can express the change in <m>z</m> in terms of the differential as
       <md number="yes" xml:id="eqn_chain_rule_differential1">
         dz = \frac{\partial z}{\partial x} dx + \frac{\partial z}{\partial
             y} dy
@@ -207,7 +216,6 @@
           dy = \frac{dy}{dt}~dt
       </md>.
     </p>
-
     <p>
       Combining equations <xref ref="eqn_chain_rule_differential1"/> and <xref ref="eqn_chain_rule_differential2"/>, we find that
       <md>
@@ -217,262 +225,267 @@
       which is the chain rule in this particular context, as expressed in <xref ref="eqn_chain_rule">equation</xref>.
     </p>
     <p>
-      This approach to understanding the change in <m>z</m> using the differential or linearization also separates how much of the change in <m>z</m> is coming through each of the intermediate variables <m>x</m> and <m>y</m>. In the context of the <xref ref="PA-chain">Preview Activity</xref> where <m>P</m> is the amount of the large particulate matter in the air as function of location <m>(x,y)</m> and location is changing according to time along the path <m>\vr(t)=\langle x(t),y(t)\rangle </m>, the chain rule expresses the rate of change in <m>P</m> as a function of time as 
-      <md>\frac{dP}{dt} =  \frac{\partial P}{\partial x} \frac{dx}{dt}+ \frac{\partial P}{\partial y} \frac{dy}{dt}</md>.
+      This approach to understanding the change in <m>z</m> using the differential or linearization also separates how much of the change in <m>z</m> is coming through each of the intermediate variables <m>x</m> and <m>y</m>. In the context of the <xref ref="PA-chain">Preview Activity</xref> where <m>P</m> is the amount of the large particulate matter in the air as function of location <m>(x,y)</m> and location is changing according to time along the path <m>\vr(t)=\langle x(t),y(t)\rangle </m>, the chain rule expresses the rate of change in <m>P</m> as a function of time as
+      <md>
+        \frac{dP}{dt} =  \frac{\partial P}{\partial x} \frac{dx}{dt}+ \frac{\partial P}{\partial y} \frac{dy}{dt}
+      </md>.
     </p>
     <p>
-      Because the amount of large particulate matter in terms of the <m>x</m>-coordinate is governed by tree pollen, the term <m>\frac{\partial P}{\partial x} \frac{dx}{dt}</m> describes the rate of change in the large particulate matter per unit time along our drive attributable to tree pollen. Similarly, the amount of large particulate matter in terms of the <m>y</m>-coordinate is governed by industrial pollution. Hence, the second term <m>\frac{\partial P}{\partial y} \frac{dy}{dt}</m> describes the rate of change in the large particulate matter per unit time along our drive attributable to industrial pollution. Because this function is locally linear, the total rate of change in large particulate matter is the sum of these individual rates of change. 
+      Because the amount of large particulate matter in terms of the <m>x</m>-coordinate is governed by tree pollen, the term <m>\frac{\partial P}{\partial x} \frac{dx}{dt}</m> describes the rate of change in the large particulate matter per unit time along our drive attributable to tree pollen. Similarly, the amount of large particulate matter in terms of the <m>y</m>-coordinate is governed by industrial pollution. Hence, the second term <m>\frac{\partial P}{\partial y} \frac{dy}{dt}</m> describes the rate of change in the large particulate matter per unit time along our drive attributable to industrial pollution. Because this function is locally linear, the total rate of change in large particulate matter is the sum of these individual rates of change.
     </p>
-
-     
-  <activity workspace="1.5in" xml:id="act-mv_deriv-chain_rule">
-    <introduction>
+    <activity workspace="1.5in" xml:id="act-mv_deriv-chain_rule">
+      <introduction>
+        <p>
+          In the following questions, we apply the chain rule in several different contexts.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Suppose <m>z(x,y) = x^2+xy^3</m>. In addition, suppose that <m>x</m> and <m>y</m> are restricted to points that move around the plane by following a circle of radius <m>2</m> centered at the origin that is parameterized by
+            <md>
+              x(t) = 2\cos(t), \  \mbox{ and } \  y(t) = 2\sin(t)
+            </md>.
+            <ol marker="i.">
+              <li>
+                <p>
+                  Use the chain rule to find the instantaneous rate of change <m>\frac{dz}{dt}</m>.
+                </p>
+              </li>
+              <li>
+                <p>
+                  Substitute <m>x(t)</m> for <m>x</m> and <m>y(t)</m> for <m>y</m> in the rule for <m>z</m> to write <m>z</m> in terms of <m>t</m> and calculate <m>\frac{dz}{dt}</m> using only techniques from single-variable calculus.
+                </p>
+              </li>
+              <li>
+                <p>
+                  Write a couple of sentences comparing your answers above.
+                </p>
+              </li>
+            </ol>
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <ol marker="i.">
+              <li>
+                <p>
+                  <md>
+                    \frac{dz}{dt} = (4\cos(t) + 8\sin^3(t))(-2\sin(t)) + 48 \cos^2(t)\sin^2(t)
+                  </md>
+                </p>
+              </li>
+              <li>
+                <p>
+                  <md>
+                    \frac{dz}{dt} = 8 \cos(t) (-\sin(t)) + 16 \left [ (\cos(t)) (3\sin^2(t)\cos(t)) - \sin^4(t) \right]
+                  </md>
+                </p>
+              </li>
+              <li>
+                <p>
+                  They are equal.
+                </p>
+              </li>
+            </ol>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <ol marker="i.">
+              <li>
+                <p>
+                  According to the chain rule we have
+                  <md>
+                    \frac{dz}{dt} = (4\cos(t) + 8\sin^3(t))(-2\sin(t)) + 48 \cos^2(t)\sin^2(t)
+                  </md>.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <md>
+                    \frac{dz}{dt} = 8 \cos(t) (-\sin(t)) + 16 \left [ (\cos(t)) (3\sin^2(t)\cos(t)) - \sin^4(t) \right]
+                  </md>
+                </p>
+              </li>
+              <li>
+                <p>
+                  This is the same as the derivative above.
+                </p>
+              </li>
+            </ol>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Suppose that the temperature on a metal plate is given by the function <m>T</m> with
+            <md>
+              T(x,y) = 100-(x^2 + 4y^2)
+            </md>
+            where the temperature is measured in degrees Fahrenheit and <m>x</m> and <m>y</m> are each measured in feet.
+            <ol marker="i.">
+              <li>
+                <p>
+                  Find <m>T_x</m> and <m>T_y</m>. What are the units on these partial derivatives?
+                </p>
+              </li>
+              <li>
+                <p>
+                  Suppose an ant is walking along the <m>x</m>-axis at the rate of 2 feet per minute toward the origin. When the ant is at the point <m>(2,0)</m>, what is the instantaneous rate of change in the temperature <m>dT/dt</m> that the ant experiences. Include units on your response.
+                </p>
+              </li>
+              <li>
+                <p>
+                  Suppose instead that the ant walks along the ellipse <m>\vr(t) = \langle  6\cos(t), 3\sin(t)\rangle</m>, where <m>t</m> is measured in minutes. Use the multivariable chain rule to find <m>\frac{dT}{dt}</m>. What does this tell you about the path along which the ant is walking?
+                </p>
+              </li>
+            </ol>
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <ol marker="i.">
+              <li>
+                <p>
+                  <md>
+                    <mrow>T_x(x,y) \amp = -2x</mrow>
+                    <mrow>T_y(x,y) \amp = -8y</mrow>
+                  </md>,
+                  both measured in units of degrees Fahrenheit per foot.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <md>
+                    \frac{dT}{dt}\restrict{(2,0)}{} = -8 \frac{^{\circ}F}{\text{ min } }
+                  </md>
+                </p>
+              </li>
+              <li>
+                <p>
+                  <m>\frac{dT}{dt} = 0</m>, so on the path the ant is walking the temperature is constant.
+                </p>
+              </li>
+            </ol>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <ol marker="i.">
+              <li>
+                <p>
+                  <md>
+                    <mrow>T_x(x,y) \amp = -2x</mrow>
+                    <mrow>T_y(x,y) \amp = -8y</mrow>
+                  </md>,
+                  both measured in units of degrees Fahrenheit per foot.
+                </p>
+              </li>
+              <li>
+                <p>
+                  <md>
+                    \frac{dT}{dt}\mid_{(2,0)} = -8 \frac{^{\circ}F}{\text{ min } }
+                  </md>
+                </p>
+              </li>
+              <li>
+                <p>
+                  In this case we have
+                  <md>
+                    <mrow>\frac{dT}{dt} \amp = \frac{\partial T}{\partial x} \frac{dx}{dt} + \frac{\partial T}{\partial y} \frac{dy}{dt}</mrow>
+                    <mrow>\amp = (-2x)(-6\sin(t)) - (8y)(3\cos(t))</mrow>
+                    <mrow>\amp = 72\cos(t)\sin(t) - 72 \sin(t)\cos(t)</mrow>
+                    <mrow>\amp = 0</mrow>
+                  </md>.
+                  The fact that <m>\frac{dT}{dt} = 0</m> means that <m>T</m> is not changing, so on the path the ant is walking the temperature is constant. Note that
+                  <md>
+                    T(6\cos(t), 3\sin(t)) = 100 - (36\cos^2(t) + 36\sin^2(t)) = 100-36 = 64
+                  </md>,
+                  so the ant is walking along a path of constant temperature <m>64^{\circ}F</m>.
+                </p>
+              </li>
+            </ol>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Suppose that you are walking along a surface whose elevation is given by a function <m>f</m>. Some contours of <m>f</m> are as shown in the image below. Furthermore, suppose that if you consider how your location corresponds to points in the <m>xy</m>-plane, you know that when you pass the point <m>(2,1)</m>, your velocity vector is <m>\vecv=\langle -1,2\rangle</m>. Estimate the rate of change <m>df/dt</m> when you pass through <m>(2,1)</m>.
+          </p>
+          <image width="50%" source="fig_10_3_activity_contour">
+            <description>
+              <p>
+                A two dimensional plot with the horizontal coordinate labeled <m>x</m> going from -1 to 5 and the vertical coordinate labeled <m>y</m> going from -1 to 5. A point is highlighted at (2,1) and five curves are drawn in blue. These curves do not intersect each other and all move from the from the lower left of the region to the upper right. These curves are labeled 1 through 5 from top to bottom. The curve labeled 3 goes through the highlighted point.
+              </p>
+            </description>
+          </image>
+        </statement>
+        <answer>
+          <p>
+            <md>
+              \frac{df}{dt}\restict{(2,1)} \approx 4.05
+            </md>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            Since
+            <md>
+              \frac{df}{dt}= \frac{\partial f}{\partial x} \frac{dx}{dt} + \frac{\partial f}{\partial y} \frac{dy}{dt}
+            </md>,
+            we need to estimate <m>\frac{\partial f}{\partial x}</m> and <m>\frac{\partial f}{\partial y}</m> at <m>(2,1)</m>. Now
+            <md>
+              <mrow>f_x(2,1) \amp \approx \frac{f(3,1) - f(1,1)}{2} \approx \frac{1.9-4.8}{2} = -1.45</mrow>
+              <mrow>f_y(2,1) \amp \approx \frac{f(2,2) - f(2,0)}{2} \approx \frac{4.4-1.8}{2} = 1.3</mrow>
+            </md>.
+            The velocity vector at the point <m>(2,1)</m> tells us <m>\frac{dx}{dt}</m> and <m>\frac{dy}{dt}</m> at the point <m>(2,1)</m>, so
+            <md>
+              \frac{df}{dt}\restrict{(2,1)}{} \approx -1.45(-1) + 1.3(2) = 4.05
+            </md>.
+          </p>
+        </solution>
+      </task>
+    </activity>
+    <p>
+      The previous activity and discussion have all dealt with a multivariable function where each input of the function depends on a single variable <m>t</m>. The next example generalizes the concept of the chain rule for multivariable functions. We show how the multivariable chain rule can be applied to functions with more than two input variables as well as the situation where the input variables depend on more than one other variable.
+    </p>
+    <example>
       <p>
-         In the following questions, we apply the chain rule in several different contexts.
+        Let <m>C</m> be the cost to manufacture flibertygibbits. The cost to produce flibertygibbits depends on the costs of two parts, which we will call <m>p</m> and <m>q</m>, and the cost of labor to construct the flibertygibbits, which we will call <m>L</m>. This means that <m>C</m> is a multivariable function of <m>p</m>, <m>q</m>, and <m>L</m>, which we will denote <m>C(p,q,L)</m>. The part costs and the labor costs each depend on the distance <m>s</m> to nearby suppliers and cities and time <m>t</m>. This means that <m>p</m>, <m>q</m>, and <m>L</m> are themselves multivariable functions of <m>s</m> and <m>t</m>. In other words, we need to consider <m>p(s,t)</m>, <m>q(s,t)</m>, and <m>L(s,t)</m>.
       </p>
-    </introduction>
-    <task>
-      <statement>
-        <p>
-          Suppose <m>z(x,y) = x^2+xy^3</m>.  In addition, suppose that <m>x</m> and <m>y</m> are restricted to points that move around the plane by following a circle of radius <m>2</m> centered at the origin that is parameterized by
-          <md> x(t) = 2\cos(t), \  \mbox{ and } \  y(t) = 2\sin(t) </md>.
-          <ol marker="i.">
-            <li>
-              <p>
-                Use the chain rule to find the instantaneous rate of change <m>\frac{dz}{dt}</m>.
-              </p>
-            </li>
-            <li>
-              <p>
-                Substitute <m>x(t)</m> for <m>x</m> and <m>y(t)</m> for <m>y</m> in the rule for <m>z</m> to write <m>z</m> in terms of <m>t</m> and calculate <m>\frac{dz}{dt}</m> using only techniques from single-variable calculus. 
-              </p>
-            </li>
-            <li>
-              <p>
-                Write a couple of sentences comparing your answers above.
-              </p>
-            </li>
-          </ol>
-        </p>
-      </statement>
-      <answer>
-        <p>
-          <ol marker="i.">
-            <li>
-              <p>
-                <md>
-                  \frac{dz}{dt} = (4\cos(t) + 8\sin^3(t))(-2\sin(t)) + 48 \cos^2(t)\sin^2(t)
-                </md>
-              </p>
-            </li>
-            <li>
-              <p>
-                <md>
-                  \frac{dz}{dt} = 8 \cos(t) (-\sin(t)) + 16 \left [ (\cos(t)) (3\sin^2(t)\cos(t)) - \sin^4(t) \right]
-                </md>
-                
-              </p>
-            </li>
-            <li>
-              <p>
-                They are equal.
-              </p>
-            </li>
-          </ol>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <ol marker="i.">
-            <li>
-              <p>
-                According to the chain rule we have
-                <md>
-                  \frac{dz}{dt} = (4\cos(t) + 8\sin^3(t))(-2\sin(t)) + 48 \cos^2(t)\sin^2(t)
-                </md>.
-              </p>
-            </li>
-            <li>
-              <p>
-                <md>
-                  \frac{dz}{dt} = 8 \cos(t) (-\sin(t)) + 16 \left [ (\cos(t)) (3\sin^2(t)\cos(t)) - \sin^4(t) \right]
-                </md>
-                
-              </p>
-            </li>
-            <li>
-              <p>
-                This is the same as the derivative above.
-              </p>
-            </li>
-          </ol>
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-        <p>
-          Suppose that the temperature on a metal plate is given by the function <m>T</m> with
-          <md> T(x,y) = 100-(x^2 + 4y^2)  </md>
-          where the temperature is measured in degrees Fahrenheit and <m>x</m> and <m>y</m> are each measured in feet.
-          <ol marker="i.">
-            <li>
-              <p>
-                Find <m>T_x</m> and <m>T_y</m>.  What are the units on these partial derivatives?
-              </p>
-            </li>
-            <li>
-              <p>
-                Suppose an ant is walking along the <m>x</m>-axis at the rate of 2 feet per minute toward the origin.  When the ant is at the point <m>(2,0)</m>, what is the instantaneous rate of change in the temperature <m>dT/dt</m> that the ant experiences. Include units on your response.
-              </p>
-            </li>
-            <li>
-              <p>
-                Suppose instead that the ant walks along the ellipse <m>\vr(t) = \langle  6\cos(t), 3\sin(t)\rangle</m>, where <m>t</m> is measured in minutes. Use the multivariable chain rule to find <m>\frac{dT}{dt}</m>. What does this tell you about the path along which the ant is walking?
-              </p>
-            </li>
-          </ol>
-        </p>
-      </statement>
-      <answer>
-        <p>
-          <ol marker="i.">
-            <li>
-              <p>
-                <md>
-                  <mrow>T_x(x,y) \amp = -2x</mrow>
-                  <mrow>T_y(x,y) \amp = -8y</mrow>
-                </md>,
-                both measured in units of degrees Fahrenheit per foot.
-              </p>
-            </li>
-            <li>
-              <p>
-                <md>
-                  \frac{dT}{dt}\restrict{(2,0)}{} = -8 \frac{^{\circ}F}{\text{ min } }
-                </md>
-              </p>
-            </li>
-            <li>
-              <p>
-                <m>\frac{dT}{dt} = 0</m>, so on the path the ant is walking the temperature is constant.
-              </p>
-            </li>
-          </ol>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <ol marker="i.">
-            <li>
-              <p>
-                <md>
-                  <mrow>T_x(x,y) \amp = -2x</mrow>
-                  <mrow>T_y(x,y) \amp = -8y</mrow>
-                </md>,
-                both measured in units of degrees Fahrenheit per foot.
-              </p>
-            </li>
-            <li>
-              <p>
-                <md>
-                  \frac{dT}{dt}\mid_{(2,0)} = -8 \frac{^{\circ}F}{\text{ min } }
-                </md>
-              </p>
-            </li>
-            <li>
-              <p>
-                In this case we have
-                <md>
-                  <mrow>\frac{dT}{dt} \amp = \frac{\partial T}{\partial x} \frac{dx}{dt} + \frac{\partial T}{\partial y} \frac{dy}{dt}</mrow>
-                  <mrow>\amp = (-2x)(-6\sin(t)) - (8y)(3\cos(t))</mrow>
-                  <mrow>\amp = 72\cos(t)\sin(t) - 72 \sin(t)\cos(t)</mrow>
-                  <mrow>\amp = 0</mrow>
-                </md>.
-                The fact that <m>\frac{dT}{dt} = 0</m> means that <m>T</m> is not changing, so on the path the ant is walking the temperature is constant. Note that
-                <md>
-                  T(6\cos(t), 3\sin(t)) = 100 - (36\cos^2(t) + 36\sin^2(t)) = 100-36 = 64
-                </md>,
-                so the ant is walking along a path of constant temperature <m>64^{\circ}F</m>.
-              </p>
-            </li>
-          </ol>
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-        <p>
-          Suppose that you are walking along a surface whose elevation is given by a function <m>f</m>. Some contours of <m>f</m> are as shown in the image below. Furthermore, suppose that if you consider how your location corresponds to points in the <m>xy</m>-plane, you know that when you pass the point <m>(2,1)</m>, your velocity vector is <m>\vecv=\langle -1,2\rangle</m>.  Estimate the rate of change <m>df/dt</m> when you pass through <m>(2,1)</m>.
-        </p>
-        <image width="50%" source="fig_10_3_activity_contour">
-          <description><p>A two dimensional plot with the horizontal coordinate labeled <m>x</m> going from -1 to 5 and the vertical coordinate labeled <m>y</m> going from -1 to 5. A point is highlighted at (2,1) and five curves are drawn in blue. These curves do not intersect each other and all move from the from the lower left of the region to the upper right. These curves are labeled 1 through 5 from top to bottom. The curve labeled 3 goes through the highlighted point.</p></description>
-        </image>
-      </statement>
-      <answer>
-        <p>
-          <md>
-            \frac{df}{dt}\restict{(2,1)} \approx 4.05
-          </md>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          Since
-          <md>
-            \frac{df}{dt}= \frac{\partial f}{\partial x} \frac{dx}{dt} + \frac{\partial f}{\partial y} \frac{dy}{dt}
-          </md>,
-          we need to estimate <m>\frac{\partial f}{\partial x}</m> and <m>\frac{\partial f}{\partial y}</m> at <m>(2,1)</m>.
-          Now
-          <md>
-            <mrow>f_x(2,1) \amp \approx \frac{f(3,1) - f(1,1)}{2} \approx \frac{1.9-4.8}{2} = -1.45</mrow>
-            <mrow>f_y(2,1) \amp \approx \frac{f(2,2) - f(2,0)}{2} \approx \frac{4.4-1.8}{2} = 1.3</mrow>
-          </md>.
-          The velocity vector at the point <m>(2,1)</m> tells us <m>\frac{dx}{dt}</m> and
-          <m>\frac{dy}{dt}</m> at the point <m>(2,1)</m>, so
-          <md>
-            \frac{df}{dt}\restrict{(2,1)}{} \approx -1.45(-1) + 1.3(2) = 4.05
-          </md>.
-        </p>
-      </solution>
-    </task>  
-  </activity>
- 
-  <p>
-    The previous activity and discussion have all dealt with a multivariable function where each input of the function depends on a single variable <m>t</m>. The next example generalizes the concept of the chain rule for multivariable functions. We show how the multivariable chain rule can be applied to functions with more than two input variables as well as the situation where the input variables depend on more than one other variable.
-  </p>
-  <example>
+      <p>
+        To find how the cost to produce flibertygibbits depends on changes in <m>s</m> or <m>t</m>, we can use the chain rule. We can look at the differential of <m>C</m> to determine how these dependencies affect each other. This differential can be expressed as
+        <md>
+          dC = \frac{\partial C}{\partial p} dp + \frac{\partial C}{\partial q} dq + \frac{\partial C}{\partial L} dL
+        </md>,
+        and it describes how a change in <m>C</m> depends on changes in each variable <m>p</m>, <m>q</m>, and <m>L</m>.
+      </p>
+      <p>
+        We can look at how this change in <m>C</m> depends on either <m>s</m> or <m>t</m> considering the differentials <m>dC</m>, <m>dp</m>, <m>dq</m>, and <m>dL</m> via the appropriate partial derivatives with respect to <m>s</m> or <m>t</m>. In particular, we have
+        <md>
+          \frac{\partial C}{\partial s} = \frac{\partial C}{\partial p} \frac{\partial p}{\partial s} + \frac{\partial C}{\partial q} \frac{\partial q}{\partial s} + \frac{\partial C}{\partial L} \frac{\partial L}{\partial s}
+        </md>
+        and
+        <md>
+          \frac{\partial C}{\partial t} = \frac{\partial C}{\partial p} \frac{\partial p}{\partial t} + \frac{\partial C}{\partial q} \frac{\partial q}{\partial t} + \frac{\partial C}{\partial L} \frac{\partial L}{\partial t}
+        </md>.
+      </p>
+      <p>
+        These chain rule expressions have the same separation of intermediate variables as in our earlier discussion. For instance, the term <m>\frac{\partial C}{\partial q} \frac{\partial q}{\partial s} </m> describes the rate of change in the cost of making flibertygibbits per unit of distance from other cities that depends on the cost of part <m>q</m>. The term <m>\frac{\partial C}{\partial L} \frac{\partial L}{\partial t} </m> describes the rate of change in the cost of making flibertygibbits per unit time that depends on the cost of labor <m>L</m>. In both cases, the partial derivatives of <m>C</m> with respect to <m>s</m> and <m>t</m> are a linear combination of the changes through each of the intermediate variables <m>p</m>, <m>q</m>, and <m>L</m>.
+      </p>
+    </example>
     <p>
-      Let <m>C</m> be the cost to manufacture flibertygibbits. The cost to produce flibertygibbits depends on the costs of two parts, which we will call <m>p</m> and <m>q</m>, and the cost of labor to construct the flibertygibbits, which we will call <m>L</m>. This means that <m>C</m> is a multivariable function of <m>p</m>, <m>q</m>, and <m>L</m>, which we will denote <m>C(p,q,L)</m>. The part costs and the labor costs each depend on the distance <m>s</m> to nearby suppliers and cities and time <m>t</m>. This means that <m>p</m>, <m>q</m>, and <m>L</m> are themselves multivariable functions of <m>s</m> and <m>t</m>. In other words, we need to consider <m>p(s,t)</m>, <m>q(s,t)</m>, and <m>L(s,t)</m>.
+      The chain rule and local linearity are related, conceptually-significant ideas. Every version of the chain rule we have seen, including the chain rule from single-variable calculus, ultimately states that the change in an output variable is a linear combination of the instantaneous rates of change of each input variable and the step size of that variable. The chain rule is an algebraic statement of this linear combination. Recall from the previous section that when a function is locally linear, the instantaneous rate of change of the function is the same as the corresponding measurement of change along the linearization/tangent plane.
     </p>
-    <p>
-      To find how the cost to produce flibertygibbits depends on changes in <m>s</m> or <m>t</m>, we can use the chain rule. We can look at the differential of <m>C</m> to determine how these dependencies affect each other. This differential can be expressed as
-      <md>dC = \frac{\partial C}{\partial p} dp + \frac{\partial C}{\partial q} dq + \frac{\partial C}{\partial L} dL</md>,
-      and it describes how a change in <m>C</m> depends on changes in each variable <m>p</m>, <m>q</m>, and <m>L</m>.
-    </p>
-    <p>
-       We can look at how this change in <m>C</m> depends on either <m>s</m> or <m>t</m> considering the differentials <m>dC</m>, <m>dp</m>, <m>dq</m>, and <m>dL</m> via the appropriate partial derivatives with respect to <m>s</m> or <m>t</m>. In particular, we have
-       <md>\frac{\partial C}{\partial s} = \frac{\partial C}{\partial p} \frac{\partial p}{\partial s} + \frac{\partial C}{\partial q} \frac{\partial q}{\partial s} + \frac{\partial C}{\partial L} \frac{\partial L}{\partial s} </md> 
-       and 
-       <md>\frac{\partial C}{\partial t} = \frac{\partial C}{\partial p} \frac{\partial p}{\partial t} + \frac{\partial C}{\partial q} \frac{\partial q}{\partial t} + \frac{\partial C}{\partial L} \frac{\partial L}{\partial t} </md>.
-    </p>
-    <p>
-      These chain rule expressions have the same separation of intermediate variables as in our earlier discussion. For instance, the term <m>\frac{\partial C}{\partial q} \frac{\partial q}{\partial s} </m> describes the rate of change in the cost of making flibertygibbits per unit of distance from other cities that depends on the cost of part <m>q</m>. The term <m>\frac{\partial C}{\partial L} \frac{\partial L}{\partial t} </m> describes the rate of change in the cost of making flibertygibbits per unit time that depends on the cost of labor <m>L</m>. In both cases, the partial derivatives of <m>C</m> with respect to <m>s</m> and <m>t</m> are a linear combination of the changes through each of the intermediate variables <m>p</m>, <m>q</m>, and <m>L</m>.
-    </p>
-  </example>
-  <p>
-    The chain rule and local linearity are related, conceptually-significant ideas. Every version of the chain rule we have seen, including the chain rule from single-variable calculus, ultimately states that the change in an output variable is a linear combination of the instantaneous rates of change of each input variable and the step size of that variable. The chain rule is an algebraic statement of this linear combination. Recall from the previous section that when a function is locally linear, the instantaneous rate of change of the function is the same as the corresponding measurement of change along the linearization/tangent plane.
-  </p>
   </subsection>
-
-
-  
-
-<outcomes>
+  <outcomes>
     <ul>
       <li>
         <p>
-          The Chain Rule is a tool for differentiating composite functions.  In its simplest form, it says that if <m>f(x,y)</m> is a function of two variables and <m>x(t)</m> and <m>y(t)</m> depend on <m>t</m>, then
+          The Chain Rule is a tool for differentiating composite functions. In its simplest form, it says that if <m>f(x,y)</m> is a function of two variables and <m>x(t)</m> and <m>y(t)</m> depend on <m>t</m>, then
           <md>
             \frac{df}{dt} = \frac{\partial f}{\partial x}\frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt}.
           </md>
@@ -480,29 +493,20 @@
       </li>
       <li>
         <p>
-          The Chain Rule generalizes to functions of more than two variables and functions with more than one independent variable. If <m>g(x,y,z)</m> is a function of three variables and each of <m>x</m>, <m>y</m>, and <m>z</m> depend on <m>s</m> and <m>t</m>, then 
-          <md>\frac{\partial g}{\partial s} = \frac{\partial g}{\partial x} \frac{\partial x}{\partial s} + \frac{\partial g}{\partial y} \frac{\partial y}{\partial s} + \frac{\partial g}{\partial z} \frac{\partial a}{\partial s} </md> 
-          and 
-          <md>\frac{\partial g}{\partial t} = \frac{\partial g}{\partial x} \frac{\partial x}{\partial t} + \frac{\partial g}{\partial y} \frac{\partial y}{\partial t} + \frac{\partial g}{\partial z} \frac{\partial z}{\partial t} </md>
+          The Chain Rule generalizes to functions of more than two variables and functions with more than one independent variable. If <m>g(x,y,z)</m> is a function of three variables and each of <m>x</m>, <m>y</m>, and <m>z</m> depend on <m>s</m> and <m>t</m>, then
+          <md>
+            \frac{\partial g}{\partial s} = \frac{\partial g}{\partial x} \frac{\partial x}{\partial s} + \frac{\partial g}{\partial y} \frac{\partial y}{\partial s} + \frac{\partial g}{\partial z} \frac{\partial a}{\partial s}
+          </md>
+          and
+          <md>
+            \frac{\partial g}{\partial t} = \frac{\partial g}{\partial x} \frac{\partial x}{\partial t} + \frac{\partial g}{\partial y} \frac{\partial y}{\partial t} + \frac{\partial g}{\partial z} \frac{\partial z}{\partial t}
+          </md>
         </p>
       </li>
-
-      <!-- <li>
-        <p>
-          A tree diagram can be used to represent the dependence of variables on other variables. By following the links in the tree diagram, we can form chains of partial derivatives or derivatives that can be combined to give a desired partial derivative.
-        </p>
-      </li> -->
     </ul>
-
   </outcomes>
-
-
-    <xi:include href="exercises/ez-S_mv_chainrule.ptx"/>
-
-
-
-
-    <!-- <subsection>
+  <xi:include href="exercises/ez-S_mv_chainrule.ptx"/>
+  <!-- <subsection>
     <title>Tree Diagrams</title>
     <p>
       Up to this point, we have applied the Chain Rule to situations where

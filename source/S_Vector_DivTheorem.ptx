@@ -14,54 +14,53 @@
 <!-- **********************************************************************-->
 <section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="S_Vector_DivThm">
   <title>The Divergence Theorem</title>
-<objectives>
-  <ul>
-    <li>
+  <objectives>
+    <ul>
+      <li>
+        <p>
+          What is a closed surface in <m>\R^3</m>?
+        </p>
+      </li>
+      <li>
+        <p>
+          How can we efficiently calculate the flux through a closed surface in <m>\R^3</m> when that surface must be parametrized in several pieces?
+        </p>
+      </li>
+    </ul>
+  </objectives>
+  <introduction component="instructor">
+    <assemblage>
+      <title>Notes to the Instructor and Dependencies</title>
       <p>
-	      What is a closed surface in <m>\R^3</m>?
+        This section relies heavily on understanding flux integrals <xref ref="S_Vector_FluxInt"/> as well as the meaning of the divergence of a vector field from <xref ref="S_Vector_Div"/> and triple integrals from <xref ref="sec-mult_ints-triple"/>.
       </p>
-    </li>
-    <li>
-      <p>
-        How can we efficiently calculate the flux through a closed surface in <m>\R^3</m> when that surface must be parametrized in several pieces?
-      </p>
-    </li>
-    <!--<li>
-      <p>
-        What types of problems does the Divergence Theorem allow trade between?
-      </p>
-    </li>-->
-  </ul>
-</objectives>
-<introduction component="instructor">
-  <assemblage>
-    <title>Notes to the Instructor and Dependencies</title>
-  <p>
-    This section relies heavily on understanding flux integrals <xref ref="S_Vector_FluxInt"/> as well as the meaning of the divergence of a vector field from <xref ref="S_Vector_Div"/> and triple integrals from <xref ref="sec-mult_ints-triple"/>. 
-  </p>
-  </assemblage>
-</introduction>
+    </assemblage>
+  </introduction>
   <subsection>
-  <title>Introduction</title>
-  <p>
-    In <xref ref="S_Vector_Div"/> we examined vector fields to consider how the strength of a vector field changes in different regions. In particular, we developed the <xref ref="defn_Div" text="custom">divergence</xref> of a vector field as a local measurement (based on density) of how the strength of the vector field changes. In particular, we did this by looking at the flux of the vector field through a closed path in two dimensions and then generalized these ideas to higher dimensions.
-  </p>
-  <p>
-    In <xref ref="S_Vector_FluxInt"/>, we measured how much of a vector field flowed through a section of a surface in three dimensions as a generalization of our argument from <xref ref="S_Vector_Div"/>. In this section, we will connect the ideas of flux of a vector field through a closed surface in three dimensions and the divergence of that vector field.
-  </p>
-  <p>
-    Recalling the surfaces we studied in <xref ref="S_Vector_StokesThm"/>, where we applied <xref ref="thm_Stokes" text="title"/>, notice that all of these surfaces had the property that they had a <term>boundary</term> along which we calculated circulation. It turns out that giving a precise definition for boundary is challenging. For our purposes, however, you might think of a boundary curve of a surface as being a curve along which you could walk with your arms stretched out on either side with one arm lying over the surface and the other arm not lying over the surface as you walk. In this section, we will study <term>closed</term> surfaces in three dimensions, which are those surfaces without boundary. In <xref ref="S_Vector_StokesThm"/>, <em>none</em> of the surfaces were closed, because each had a boundary curve. On the other hand, in <xref ref="fig_Vector_DivThm_NotClosedSurfaces"/>, we show two more surfaces that are <em>not</em> closed, as demonstrated by the magenta curves marking the edge where the surface ends.
-  </p>
+    <title>Introduction</title>
+    <p>
+      In <xref ref="S_Vector_Div"/> we examined vector fields to consider how the strength of a vector field changes in different regions. In particular, we developed the <xref ref="defn_Div" text="custom">divergence</xref> of a vector field as a local measurement (based on density) of how the strength of the vector field changes. In particular, we did this by looking at the flux of the vector field through a closed path in two dimensions and then generalized these ideas to higher dimensions.
+    </p>
+    <p>
+      In <xref ref="S_Vector_FluxInt"/>, we measured how much of a vector field flowed through a section of a surface in three dimensions as a generalization of our argument from <xref ref="S_Vector_Div"/>. In this section, we will connect the ideas of flux of a vector field through a closed surface in three dimensions and the divergence of that vector field.
+    </p>
+    <p>
+      Recalling the surfaces we studied in <xref ref="S_Vector_StokesThm"/>, where we applied <xref ref="thm_Stokes" text="title"/>, notice that all of these surfaces had the property that they had a <term>boundary</term> along which we calculated circulation. It turns out that giving a precise definition for boundary is challenging. For our purposes, however, you might think of a boundary curve of a surface as being a curve along which you could walk with your arms stretched out on either side with one arm lying over the surface and the other arm not lying over the surface as you walk. In this section, we will study <term>closed</term> surfaces in three dimensions, which are those surfaces without boundary. In <xref ref="S_Vector_StokesThm"/>, <em>none</em> of the surfaces were closed, because each had a boundary curve. On the other hand, in <xref ref="fig_Vector_DivThm_NotClosedSurfaces"/>, we show two more surfaces that are <em>not</em> closed, as demonstrated by the magenta curves marking the edge where the surface ends.
+    </p>
     <figure xml:id="fig_Vector_DivThm_NotClosedSurfaces">
       <caption>Two surfaces that are <em>not</em> closed</caption>
       <sidebyside>
         <image>
-          <description><p>The first surface is a bulbous blue surface with heart shaped opening on the xy-plane. The heart shaped opening is highlighted with a red curve. </p></description>
+          <description>
+            <p>
+              The first surface is a bulbous blue surface with heart shaped opening on the xy-plane. The heart shaped opening is highlighted with a red curve.
+            </p>
+          </description>
           <sageplot variant="3d" label="int_Vector_DivThm_NotClosedSurfaces1">
             var('x,y,z,s,t')
             from sage.plot.plot3d.plot3d import axes
             scale=2.5
-            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
             r=2*cos(s^2/2)+s*e^(-10*(t/2/pi-1/2)^2)
             param(s,t)=(r*sin(s)*cos(t),r*sin(s)*sin(t),r*cos(s))
             #set up grid      n is number of steps in s    m is number of steps in t  
@@ -83,12 +82,16 @@
           </sageplot>
         </image>
         <image>
-          <description><p>The second plot shows a right circular cylinder surface in yellow. The top and bottow of this cylinder is highlighted with red circles.  </p></description>
+          <description>
+            <p>
+              The second plot shows a right circular cylinder surface in yellow. The top and bottow of this cylinder is highlighted with red circles.
+            </p>
+          </description>
           <sageplot variant="3d" label="int_Vector_DivThm_NotClosedSurfaces2">
             var('x,y,z,s,t')
             from sage.plot.plot3d.plot3d import axes
             scale=2.5
-            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
             param(s,t)=(2*cos(t),2*sin(t),s)
             #set up grid      n is number of steps in s    m is number of steps in t  
             #a1 is min s    a2 is max s   b1 is min t    b2 is max t
@@ -118,12 +121,16 @@
       <caption>Two closed surfaces</caption>
       <sidebyside>
         <image>
-          <description><p>A sphere centered at the origin is drawn in magenta </p></description>
+          <description>
+            <p>
+              A sphere centered at the origin is drawn in magenta
+            </p>
+          </description>
           <sageplot variant="3d" label="int_Vector_DivThm_ClosedSurfaces1">
             var('x,y,z,s,t')
             from sage.plot.plot3d.plot3d import axes
             scale=2.5
-            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
             param(s,t)=(2*sin(s)*cos(t),2*sin(s)*sin(t),2*cos(s))
             #set up grid      n is number of steps in s    m is number of steps in t  
             #a1 is min s    a2 is max s   b1 is min t    b2 is max t
@@ -143,12 +150,16 @@
           </sageplot>
         </image>
         <image width="60%">
-          <description><p>The second plot is a right circular cylinder shown in yellow with top closed by a green disk and bottom covered by a blue disk. </p></description>
+          <description>
+            <p>
+              The second plot is a right circular cylinder shown in yellow with top closed by a green disk and bottom covered by a blue disk.
+            </p>
+          </description>
           <sageplot variant="3d" label="int_Vector_DivThm_ClosedSurfaces2">
             var('x,y,z,s,t')
             from sage.plot.plot3d.plot3d import axes
             scale=2.5
-            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
             param(s,t)=(2*cos(t),2*sin(t),s)
             #set up grid      n is number of steps in s    m is number of steps in t  
             #a1 is min s    a2 is max s   b1 is min t    b2 is max t
@@ -199,263 +210,280 @@
         </image>
       </sidebyside>
     </figure>
-  <p>
-    Closed surfaces can be used to define the boundary of a volume in space. If we have the top and bottom on our cylinder, we have a well-defined volume of space, in that we know which points are <q>inside</q> the volume and which are <q>outside</q> of the volume. With different top and bottom surfaces, the enclosed volume would be different. <xref ref="fig_Vector_DivThm_TopsAndBottoms"/> illustrates three different ways to complete the cylindrical surface into a closed surface.
-  </p>
-  <figure xml:id="fig_Vector_DivThm_TopsAndBottoms">
-    <caption>Two more ways to close a cylindrical surface by adding a top and bottom</caption>
-    <sidebyside>
-      <image width="60%">
-        <description><p>An interactive three dimensional plot that shows how to close a yellow cylindrical surface with hemispheres close on top and bottom of the yellow right circular cylinder surface. </p></description>
-        <sageplot variant="3d" label="int_Vector_DivThm_TopsAndBottoms1">
-          var('x,y,z,s,t')
-          from sage.plot.plot3d.plot3d import axes
-          scale=3
-          plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-          param(s,t)=(2*cos(t),2*sin(t),s)
-          #set up grid      n is number of steps in s    m is number of steps in t  
-          #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-          n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
-          #c1 is surface color     o1 is surface opacity
-          #c2 and o2 are for constant t value traces
-          #c3 and o3 are for constant s value traces
-          c1="#FFC107"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
-          plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
-          for i in range(n+1):
-              sv=a1+i/n*(a2-a1)
-              plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-          for i in range(m+1):
-              tv=b1+i/m*(b2-b1)
-              plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              
-          param(s,t)=(2*cos(t)*sin(s),2*sin(t)*sin(s),2*cos(s)+2)
-          #set up grid      n is number of steps in s    m is number of steps in t  
-          #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-          n=6;m=9;a1=0;a2=pi/2;b1=0;b2=2*pi; 
-          #c1 is surface color     o1 is surface opacity
-          #c2 and o2 are for constant t value traces
-          #c3 and o3 are for constant s value traces
-          c1="#004D40"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
-          plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
-          for i in range(n+1):
-              sv=a1+i/n*(a2-a1)
-              plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-          for i in range(m+1):
-              tv=b1+i/m*(b2-b1)
-              plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              
-          param(s,t)=(2*cos(t)*sin(s),2*sin(t)*sin(s),-2*cos(s))
-          #set up grid      n is number of steps in s    m is number of steps in t  
-          #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-          n=6;m=9;a1=0;a2=pi/2;b1=0;b2=2*pi; 
-          #c1 is surface color     o1 is surface opacity
-          #c2 and o2 are for constant t value traces
-          #c3 and o3 are for constant s value traces
-          c1="green"; c2="gray"; c3="gray"; o1=0.8; o2=0.7; o3=0.7;
-          plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
-          for i in range(n+1):
-              sv=a1+i/n*(a2-a1)
-              plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-          for i in range(m+1):
-              tv=b1+i/m*(b2-b1)
-              plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-          plot1
-        </sageplot>
-      </image>
-      <image width="60%">
-        <description><p>An interactive three dimensional plot that shows three ways to close a yellow cylindrical surface with a top given by a blue, circular paraboloid that curves inside of cylinder and bottom given by a gray, circular paraboloid that curves inside the cylinder. </p></description>
-        <sageplot variant="3d" label="int_Vector_DivThm_TopsAndBottoms2">
-          var('x,y,z,s,t')
-          from sage.plot.plot3d.plot3d import axes
-          scale=3
-          plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-          param(s,t)=(2*cos(t),2*sin(t),s)
-          #set up grid      n is number of steps in s    m is number of steps in t  
-          #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-          n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
-          #c1 is surface color     o1 is surface opacity
-          #c2 and o2 are for constant t value traces
-          #c3 and o3 are for constant s value traces
-          c1="#FFC107"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
-          plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
-          for i in range(n+1):
-              sv=a1+i/n*(a2-a1)
-              plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-          for i in range(m+1):
-              tv=b1+i/m*(b2-b1)
-              plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              
-          param(s,t)=(s*cos(t),s*sin(t),(1-s^2/4))
-          #set up grid      n is number of steps in s    m is number of steps in t  
-          #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-          n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
-          #c1 is surface color     o1 is surface opacity
-          #c2 and o2 are for constant t value traces
-          #c3 and o3 are for constant s value traces
-          c1="#004D40"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
-          plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
-          for i in range(n+1):
-              sv=a1+i/n*(a2-a1)
-              plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-          for i in range(m+1):
-              tv=b1+i/m*(b2-b1)
-              plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-              
-          param(s,t)=(s*cos(t),s*sin(t),(3/4)*(1+s^2/4)+1/2)
-          #set up grid      n is number of steps in s    m is number of steps in t  
-          #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-          n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
-          #c1 is surface color     o1 is surface opacity
-          #c2 and o2 are for constant t value traces
-          #c3 and o3 are for constant s value traces
-          c1="green"; c2="gray"; c3="gray"; o1=0.8; o2=0.7; o3=0.7;
-          plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.1407,-0.5861,-0.7979],158.31])
-          for i in range(n+1):
-              sv=a1+i/n*(a2-a1)
-              plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-          for i in range(m+1):
-              tv=b1+i/m*(b2-b1)
-              plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-          plot1
-        </sageplot>
-      </image>
-    </sidebyside>
-  </figure>
- 
-  <exploration workspace="1.5in" xml:id="PA_Vector_Divthm">
-  <title>Locating sources of a poisonous gas</title>
-  <introduction>
-  <p>
-    We will use three different surfaces to examine the flux through closed surfaces. Let <m>S_{\text{top}}</m> be the top half of the unit sphere centered at the origin (graphed in magenta in the figures below). Let <m>S_{\text{bottom}}</m> be the bottom half of the unit sphere centered at the origin (graphed in yellow). Finally, let <m>S_{\text{mid}}</m> be the unit disk centered at the origin in the <m>xy</m>-plane (graphed in blue). With these definitions, <m>S_{\text{top}}</m> and <m>S_{\text{bottom}}</m> will make a closed surface given by the unit sphere. The surfaces <m>S_{\text{top}}</m> and <m>S_{\text{mid}}</m> will enclose the top half of the unit ball, while <m>S_{\text{bottom}}</m> and <m>S_{\text{mid}}</m> will enclose the bottom half of the unit ball.
-  </p>
-  <p>
-    In this problem we will be using the surfaces defined above and the flux integrals of a poisonous gas through these surfaces to try to determine whether different regions of space are emitting or absorbing the poisonous gas.
-  </p>
-  </introduction>
-  <task>
-    <statement>
-      <p>
-        In this part, we will consider the unit ball shown in <xref ref="fig_Vector_DivThm_Poisongas1"/>, with boundary and normal vectors as shown in the plot. If the flux integral of a poisonous gas through <m>S_{\text{top}}</m> is <m>15</m> and the flux integral of the poison gas through <m>S_{\text{bottom}}</m> is <m>-3</m>, is the interior of the sphere emitting or absorbing poisonous gas? Explain your reasoning.
-      </p>
-      <figure xml:id="fig_Vector_DivThm_Poisongas1">
-        <caption>Unit ball with boundary given by the combination of <m>S_{\text{top}}</m> and <m>S_{\text{bottom}}</m></caption>
-        <image width="60%">
-          <description><p>A sphere with top half drawn in magenta and bottom half in yellow. The magenta half has a magenta vector pointing up, perpendicular to the surface. The yellow half has a yellow vector pointing down, perpendicular to the surface. </p></description>
-          <sageplot variant="3d" label="int_Vector_DivThm_Poisongas1">
-            var('t,s,x,y,z')
-            plot1=parametric_plot3d((cos(t)*sin(s),sin(t)*sin(s),cos(s)),(t,0,2*pi),(s,0,pi/2),color="#DC267F",opacity=.5)
-            plot1+=arrow((0,0,.8),(0,0,1.5),color="#DC267F")
-            plot1+=parametric_plot3d((cos(t)*sin(s),sin(t)*sin(s),cos(s)),(t,0,2*pi),(s,pi/2,pi),color="#FFB000",opacity=.5)
-            plot1+=arrow((0,0,-.8),(0,0,-1.5),color="#FFB000")
-            plot1
-          </sageplot>
-        </image>
-      </figure>
-    </statement>
-    <answer>
-      <p>
-        12
-      </p>
-    </answer>
-    <solution>
-      <p>
-        Because the flux through the sphere can be calculated as the flux through the top plus the flux through the bottom, <m>15+(-3)=12</m>. Thus the sphere is emitting overall. 
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        In this part, we will consider the top half of the unit ball shown in <xref ref="fig_Vector_DivThm_Poisongas2"/>, with boundary and normal vectors as shown in the plot. If the flux integral of a poisonous gas through <m>S_{\text{top}}</m> is <m>15</m> and the flux integral of the poison gas through <m>S_{\text{mid}}</m> is <m>-20</m>, is the top half of the unit ball emitting or absorbing poisonous gas? Explain your reasoning.
-      </p>
-      <figure xml:id="fig_Vector_DivThm_Poisongas2">
-        <caption>Upper half of the unit ball with boundaries given by <m>S_{\text{top}}</m> and <m>S_{\text{mid}}</m></caption>
-        <image width="60%">
-          <description><p>A magenta hemisphere with upward pointing normal vector shown in magenta. The bottom of the hemisphere is closed by a blue disk with outward pointing vector shown in blue as well.  </p></description>
-          <sageplot variant="3d" label="int_Vector_DivThm_Poisongas2">
-            var('t,s,x,y,z')
-            plot1=parametric_plot3d((cos(t)*sin(s),sin(t)*sin(s),cos(s)),(t,0,2*pi),(s,0,pi/2),color="#DC267F",opacity=.5)
-            plot1+=arrow((0,0,.8),(0,0,1.5),color="#DC267F")
-            plot1+=parametric_plot3d((s*cos(t),s*sin(t),0),(t,0,2*pi),(s,0,1),color="#648FFF",opacity=.6)
-            plot1+=arrow((0,0,.25),(0,0,-.25),color="#648FFF")
-            plot1
-          </sageplot>
-        </image>
-      </figure>
-    </statement>
-    <answer>
-      <p>
-        absorbing
-      </p>
-    </answer>
-    <solution>
-      <p>
-        Because the total flux through the top and the middle surfaces is -5, there is more of the gas entering this volume than is leaving the volume. Thus this volume is absorbing poison gas.
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement> 
-      <p>
-        In this part, we will consider the bottom half of the unit ball shown in <xref ref="fig_Vector_DivThm_Poisongas3"/>, with boundary and normal vectors as shown in the plot. Based on the information given in the previous two parts, what will the flux integrals of the poison gas be for <m>S_{\text{bottom}}</m> and <m>S_{\text{mid}}</m> be in this case? Be sure to pay attention to the orientation of what we consider positive flow. Explain your reasoning.
-      </p>
-      <figure xml:id="fig_Vector_DivThm_Poisongas3">
-        <caption>Lower half of the unit ball with boundaries given by <m>S_{\text{mid}}</m> and <m>S_{\text{bottom}}</m></caption>
-        <image width="60%">
-          <description><p>A yellow hemisphere with downward pointing normal vector shown in yellow. The top of the hemisphere is closed by a blue disk with outward pointing vector shown in blue as well. </p></description>
-          <sageplot variant="3d" label="fig_Vector_DivThm_Poisongas3">
-            var('t,s,x,y,z')
-            plot2=parametric_plot3d((cos(t)*sin(s),sin(t)*sin(s),cos(s)),(t,0,2*pi),(s,pi/2,pi),color="#FFB000",opacity=.5)
-            plot2+=arrow((0,0,-.8),(0,0,-1.5),color="#FFB000")
-            plot2+=parametric_plot3d((s*cos(t),s*sin(t),0),(t,0,2*pi),(s,0,1),color="#648FFF",opacity=.6)
-            plot2+=arrow((0,0,-.25),(0,0,.25),color="#648FFF")
-            plot2
-          </sageplot>
-        </image>
-      </figure>
-    </statement>
-    <answer>
-      <p>
-        17
-      </p>
-    </answer>
-    <solution>
-      <p>
-        The flux through the bottom hemisphere and the middle disk will be the sum of the flux through the bottom surface and the flux through the middle disk. We know the flux through the middle disk is -20 when considering the outward pointing normal having a negative z-component, so the outward flux for this part will be (positive) 20. Thus the total flux will be <m> -1+20=17</m>.
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement> 
-      <p>
-      Using your answer from the previous part, is the bottom half of the unit ball emitting or absorbing poisonous gas? Explain your reasoning.
+    <p>
+      Closed surfaces can be used to define the boundary of a volume in space. If we have the top and bottom on our cylinder, we have a well-defined volume of space, in that we know which points are <q>inside</q> the volume and which are <q>outside</q> of the volume. With different top and bottom surfaces, the enclosed volume would be different. <xref ref="fig_Vector_DivThm_TopsAndBottoms"/> illustrates three different ways to complete the cylindrical surface into a closed surface.
     </p>
-    </statement>
-    <answer>
-      <p>
-        emitting
-      </p>
-    </answer>
-    <solution>
-      <p>
-        Because there is a net flux going out of the region, the region is emitting poison gas.
-      </p>
-    </solution>
-  </task>
-</exploration>
- 
-  <p>
-    The preview activity showed how the flux through a closed surface can be subdivided into the flux through surfaces which combine to be the closed surface (with orientation switches corresponding to additive inverse). The net flux through the closed surface measures the net amount of the vector field that is created or destroyed on the interior of the closed surface.
-  </p>
-</subsection>
-<subsection xml:id="SS_Vector_DivThm_Verify">
-  <title>The Divergence Theorem</title>
-  <p>
-    The divergence of a vector field was developed as a measurement of the density with which the strength of vector field is changing. In three dimensions, the divergence measures the density per unit volume in which the vector field is being created or destroyed. This means that if we integrate the divergence of a vector field over a volume of space, we will get the net amount of the vector field that is created or destroyed in that particular volume of space. Since the net amount of a vector field that is created or destroyed in a volume of space is the same as the net flux of the vector field through the closed surface that is the boundary of that volume, we have a correspondence between a triple integral of the divergence of a vector field on the interior of a closed surface and the flux integral of the vector field over the closed surface.
-  </p>
-
-  <theorem xml:id="thm_Div">
-    <title>Divergence Theorem</title>
+    <figure xml:id="fig_Vector_DivThm_TopsAndBottoms">
+      <caption>Two more ways to close a cylindrical surface by adding a top and bottom</caption>
+      <sidebyside>
+        <image width="60%">
+          <description>
+            <p>
+              An interactive three dimensional plot that shows how to close a yellow cylindrical surface with hemispheres close on top and bottom of the yellow right circular cylinder surface.
+            </p>
+          </description>
+          <sageplot variant="3d" label="int_Vector_DivThm_TopsAndBottoms1">
+            var('x,y,z,s,t')
+            from sage.plot.plot3d.plot3d import axes
+            scale=3
+            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+            param(s,t)=(2*cos(t),2*sin(t),s)
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="#FFC107"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
+            plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                
+            param(s,t)=(2*cos(t)*sin(s),2*sin(t)*sin(s),2*cos(s)+2)
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=6;m=9;a1=0;a2=pi/2;b1=0;b2=2*pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="#004D40"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
+            plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                
+            param(s,t)=(2*cos(t)*sin(s),2*sin(t)*sin(s),-2*cos(s))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=6;m=9;a1=0;a2=pi/2;b1=0;b2=2*pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="green"; c2="gray"; c3="gray"; o1=0.8; o2=0.7; o3=0.7;
+            plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            plot1
+          </sageplot>
+        </image>
+        <image width="60%">
+          <description>
+            <p>
+              An interactive three dimensional plot that shows three ways to close a yellow cylindrical surface with a top given by a blue, circular paraboloid that curves inside of cylinder and bottom given by a gray, circular paraboloid that curves inside the cylinder.
+            </p>
+          </description>
+          <sageplot variant="3d" label="int_Vector_DivThm_TopsAndBottoms2">
+            var('x,y,z,s,t')
+            from sage.plot.plot3d.plot3d import axes
+            scale=3
+            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+            param(s,t)=(2*cos(t),2*sin(t),s)
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="#FFC107"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
+            plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                
+            param(s,t)=(s*cos(t),s*sin(t),(1-s^2/4))
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="#004D40"; c2="gray"; c3="gray"; o1=0.5; o2=0.5; o3=0.5;
+            plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                
+            param(s,t)=(s*cos(t),s*sin(t),(3/4)*(1+s^2/4)+1/2)
+            #set up grid      n is number of steps in s    m is number of steps in t  
+            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+            n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
+            #c1 is surface color     o1 is surface opacity
+            #c2 and o2 are for constant t value traces
+            #c3 and o3 are for constant s value traces
+            c1="green"; c2="gray"; c3="gray"; o1=0.8; o2=0.7; o3=0.7;
+            plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.1407,-0.5861,-0.7979],158.31])
+            for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+            for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+            plot1
+          </sageplot>
+        </image>
+      </sidebyside>
+    </figure>
+    <exploration workspace="1.5in" xml:id="PA_Vector_Divthm">
+      <title>Locating sources of a poisonous gas</title>
+      <introduction>
+        <p>
+          We will use three different surfaces to examine the flux through closed surfaces. Let <m>S_{\text{top}}</m> be the top half of the unit sphere centered at the origin (graphed in magenta in the figures below). Let <m>S_{\text{bottom}}</m> be the bottom half of the unit sphere centered at the origin (graphed in yellow). Finally, let <m>S_{\text{mid}}</m> be the unit disk centered at the origin in the <m>xy</m>-plane (graphed in blue). With these definitions, <m>S_{\text{top}}</m> and <m>S_{\text{bottom}}</m> will make a closed surface given by the unit sphere. The surfaces <m>S_{\text{top}}</m> and <m>S_{\text{mid}}</m> will enclose the top half of the unit ball, while <m>S_{\text{bottom}}</m> and <m>S_{\text{mid}}</m> will enclose the bottom half of the unit ball.
+        </p>
+        <p>
+          In this problem we will be using the surfaces defined above and the flux integrals of a poisonous gas through these surfaces to try to determine whether different regions of space are emitting or absorbing the poisonous gas.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            In this part, we will consider the unit ball shown in <xref ref="fig_Vector_DivThm_Poisongas1"/>, with boundary and normal vectors as shown in the plot. If the flux integral of a poisonous gas through <m>S_{\text{top}}</m> is <m>15</m> and the flux integral of the poison gas through <m>S_{\text{bottom}}</m> is <m>-3</m>, is the interior of the sphere emitting or absorbing poisonous gas? Explain your reasoning.
+          </p>
+          <figure xml:id="fig_Vector_DivThm_Poisongas1">
+            <caption>Unit ball with boundary given by the combination of <m>S_{\text{top}}</m> and <m>S_{\text{bottom}}</m></caption>
+            <image width="60%">
+              <description>
+                <p>
+                  A sphere with top half drawn in magenta and bottom half in yellow. The magenta half has a magenta vector pointing up, perpendicular to the surface. The yellow half has a yellow vector pointing down, perpendicular to the surface.
+                </p>
+              </description>
+              <sageplot variant="3d" label="int_Vector_DivThm_Poisongas1">
+                var('t,s,x,y,z')
+                plot1=parametric_plot3d((cos(t)*sin(s),sin(t)*sin(s),cos(s)),(t,0,2*pi),(s,0,pi/2),color="#DC267F",opacity=.5)
+                plot1+=arrow((0,0,.8),(0,0,1.5),color="#DC267F")
+                plot1+=parametric_plot3d((cos(t)*sin(s),sin(t)*sin(s),cos(s)),(t,0,2*pi),(s,pi/2,pi),color="#FFB000",opacity=.5)
+                plot1+=arrow((0,0,-.8),(0,0,-1.5),color="#FFB000")
+                plot1
+              </sageplot>
+            </image>
+          </figure>
+        </statement>
+        <answer>
+          <p>
+            12
+          </p>
+        </answer>
+        <solution>
+          <p>
+            Because the flux through the sphere can be calculated as the flux through the top plus the flux through the bottom, <m>15+(-3)=12</m>. Thus the sphere is emitting overall.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            In this part, we will consider the top half of the unit ball shown in <xref ref="fig_Vector_DivThm_Poisongas2"/>, with boundary and normal vectors as shown in the plot. If the flux integral of a poisonous gas through <m>S_{\text{top}}</m> is <m>15</m> and the flux integral of the poison gas through <m>S_{\text{mid}}</m> is <m>-20</m>, is the top half of the unit ball emitting or absorbing poisonous gas? Explain your reasoning.
+          </p>
+          <figure xml:id="fig_Vector_DivThm_Poisongas2">
+            <caption>Upper half of the unit ball with boundaries given by <m>S_{\text{top}}</m> and <m>S_{\text{mid}}</m></caption>
+            <image width="60%">
+              <description>
+                <p>
+                  A magenta hemisphere with upward pointing normal vector shown in magenta. The bottom of the hemisphere is closed by a blue disk with outward pointing vector shown in blue as well.
+                </p>
+              </description>
+              <sageplot variant="3d" label="int_Vector_DivThm_Poisongas2">
+                var('t,s,x,y,z')
+                plot1=parametric_plot3d((cos(t)*sin(s),sin(t)*sin(s),cos(s)),(t,0,2*pi),(s,0,pi/2),color="#DC267F",opacity=.5)
+                plot1+=arrow((0,0,.8),(0,0,1.5),color="#DC267F")
+                plot1+=parametric_plot3d((s*cos(t),s*sin(t),0),(t,0,2*pi),(s,0,1),color="#648FFF",opacity=.6)
+                plot1+=arrow((0,0,.25),(0,0,-.25),color="#648FFF")
+                plot1
+              </sageplot>
+            </image>
+          </figure>
+        </statement>
+        <answer>
+          <p>
+            absorbing
+          </p>
+        </answer>
+        <solution>
+          <p>
+            Because the total flux through the top and the middle surfaces is -5, there is more of the gas entering this volume than is leaving the volume. Thus this volume is absorbing poison gas.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            In this part, we will consider the bottom half of the unit ball shown in <xref ref="fig_Vector_DivThm_Poisongas3"/>, with boundary and normal vectors as shown in the plot. Based on the information given in the previous two parts, what will the flux integrals of the poison gas be for <m>S_{\text{bottom}}</m> and <m>S_{\text{mid}}</m> be in this case? Be sure to pay attention to the orientation of what we consider positive flow. Explain your reasoning.
+          </p>
+          <figure xml:id="fig_Vector_DivThm_Poisongas3">
+            <caption>Lower half of the unit ball with boundaries given by <m>S_{\text{mid}}</m> and <m>S_{\text{bottom}}</m></caption>
+            <image width="60%">
+              <description>
+                <p>
+                  A yellow hemisphere with downward pointing normal vector shown in yellow. The top of the hemisphere is closed by a blue disk with outward pointing vector shown in blue as well.
+                </p>
+              </description>
+              <sageplot variant="3d" label="fig_Vector_DivThm_Poisongas3">
+                var('t,s,x,y,z')
+                plot2=parametric_plot3d((cos(t)*sin(s),sin(t)*sin(s),cos(s)),(t,0,2*pi),(s,pi/2,pi),color="#FFB000",opacity=.5)
+                plot2+=arrow((0,0,-.8),(0,0,-1.5),color="#FFB000")
+                plot2+=parametric_plot3d((s*cos(t),s*sin(t),0),(t,0,2*pi),(s,0,1),color="#648FFF",opacity=.6)
+                plot2+=arrow((0,0,-.25),(0,0,.25),color="#648FFF")
+                plot2
+              </sageplot>
+            </image>
+          </figure>
+        </statement>
+        <answer>
+          <p>
+            17
+          </p>
+        </answer>
+        <solution>
+          <p>
+            The flux through the bottom hemisphere and the middle disk will be the sum of the flux through the bottom surface and the flux through the middle disk. We know the flux through the middle disk is -20 when considering the outward pointing normal having a negative z-component, so the outward flux for this part will be (positive) 20. Thus the total flux will be <m> -1+20=17</m>.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Using your answer from the previous part, is the bottom half of the unit ball emitting or absorbing poisonous gas? Explain your reasoning.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            emitting
+          </p>
+        </answer>
+        <solution>
+          <p>
+            Because there is a net flux going out of the region, the region is emitting poison gas.
+          </p>
+        </solution>
+      </task>
+    </exploration>
+    <p>
+      The preview activity showed how the flux through a closed surface can be subdivided into the flux through surfaces which combine to be the closed surface (with orientation switches corresponding to additive inverse). The net flux through the closed surface measures the net amount of the vector field that is created or destroyed on the interior of the closed surface.
+    </p>
+  </subsection>
+  <subsection xml:id="SS_Vector_DivThm_Verify">
+    <title>The Divergence Theorem</title>
+    <p>
+      The divergence of a vector field was developed as a measurement of the density with which the strength of vector field is changing. In three dimensions, the divergence measures the density per unit volume in which the vector field is being created or destroyed. This means that if we integrate the divergence of a vector field over a volume of space, we will get the net amount of the vector field that is created or destroyed in that particular volume of space. Since the net amount of a vector field that is created or destroyed in a volume of space is the same as the net flux of the vector field through the closed surface that is the boundary of that volume, we have a correspondence between a triple integral of the divergence of a vector field on the interior of a closed surface and the flux integral of the vector field over the closed surface.
+    </p>
+    <theorem xml:id="thm_Div">
+      <title>Divergence Theorem</title>
       <statement>
         <p>
           Let <m>S</m> be a closed surface in three dimensional space and let <m>Q</m> be the volume bounded by <m>S</m>. If <m>\vF</m> is a vector field that has continuous first partial derivatives on <m>Q</m> and <m>S</m>, then
@@ -465,52 +493,55 @@
           where the integral on the left measures the flux through <m>S</m> in terms of the outward pointing normal vector.
         </p>
       </statement>
-  </theorem>
-
-  <p>
-    The preview activity and the discussion before the statement of the <xref ref="thm_Div" text="title"/> have hopefully given you some intuition as to why the theorem is true. The ideas should also seem similar to the manner in which we approached <xref ref="thm_Green" text="title"/> and <xref ref="thm_Stokes" text="title"/>. In the next example, we will verify the Divergence Theorem for a particular case.
-  </p>
-  <example>
-    <introduction>
-      <p>
-        In this example we will apply the <xref ref="thm_Div" text="title"/> to the vector field <m>\vF=\langle xy-z, yz+e^x,z(x-y) \rangle </m> and the region in the first octant bounded above by <m>z=1-x-y</m>. We will go through the calculations of the flux integral on the right side and the triple integral on the left side. 
-      </p>
-    </introduction>
-    <task>
-      <p>
-        We first calculate the left side of the Divergence Theorem using four flux integrals (one for each of the four boundary surfaces) as illustrated in <xref ref="verifyDiv_part1"/>. We will need to parametrize each of the four faces which we will call <m>S_1</m> (in magenta), <m>S_2</m> (in yellow), <m>S_3</m> (in blue), and <m>S_4</m> (in green). 
-        <md>
-          <mrow>\vr_1(s,t)\amp= \langle 0,s,t \rangle</mrow>
-          <mrow>\vr_2(s,t)\amp= \langle s,0,t \rangle</mrow>
-          <mrow>\vr_3(s,t)\amp= \langle s,t,0 \rangle</mrow>
-          <mrow>\vr_4(s,t)\amp= \langle s,t,1-s-t \rangle</mrow>
-        </md>
-        where all of these parameterization use <m>0\leq s \leq 1</m> and <m>0 \leq t \leq 1-s</m>. These parameterizations have the corresponding normal vectors:
-        <md>
-          <mrow>\vn_1 \amp = \langle 1,0,0 \rangle</mrow>
-          <mrow>\vn_2 \amp = \langle 0,-1,0 \rangle</mrow>
-          <mrow>\vn_3 \amp = \langle 0,0,1 \rangle</mrow>
-          <mrow>\vn_4 \amp = \langle 1,1,1 \rangle</mrow>
-        </md>
-        Notice that <m>\vn_1</m> and <m>\vn_3</m> point into <m>Q</m> while <m>\vn_2</m> and <m>\vn_4</m> point out of <m>Q</m>. We will take into account the idea that we will need to calculate the flow out of <m>Q</m> when we sum our flux integrals later.
-      </p>
-      <figure xml:id="verifyDiv_part1">
-        <caption>The region of integration <m>Q</m> with each of the four faces in a different color.</caption>
-        <image width="60%">
-          <description><p>A tetrahedral volume with vertices (0,0,0), (1,0,0), (0,1,0), and (0,0,1) shown with faces in green, yellow, blue, and magenta.  </p></description>
-          <sageplot variant="3d" label="int_verifyDiv_part1">
-            var('x,y,z,s,t')
-            from sage.plot.plot3d.plot3d import axes
-            scale=1.5
-            plot6=axes(scale,0.75,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-            plot6+=parametric_plot3d((s,t*(1-s),0),(t,0,1),(s,0,1),color='#1E88E5',opacity=0.6,aspect_ratio=1)
-            plot6+=parametric_plot3d((0,s,t*(1-s)),(t,0,1),(s,0,1),color='#D81B60',opacity=0.6)
-            plot6+=parametric_plot3d((s,0,t*(1-s)),(t,0,1),(s,0,1),color='#FFC107',opacity=0.6)
-            plot6+=parametric_plot3d((s,t*(1-s),1-t*(1-s)-s),(t,0,1),(s,0,1),color='#004D40',opacity=0.6)
-            plot6
-          </sageplot>
-        </image>
-      </figure>
+    </theorem>
+    <p>
+      The preview activity and the discussion before the statement of the <xref ref="thm_Div" text="title"/> have hopefully given you some intuition as to why the theorem is true. The ideas should also seem similar to the manner in which we approached <xref ref="thm_Green" text="title"/> and <xref ref="thm_Stokes" text="title"/>. In the next example, we will verify the Divergence Theorem for a particular case.
+    </p>
+    <example>
+      <introduction>
+        <p>
+          In this example we will apply the <xref ref="thm_Div" text="title"/> to the vector field <m>\vF=\langle xy-z, yz+e^x,z(x-y) \rangle </m> and the region in the first octant bounded above by <m>z=1-x-y</m>. We will go through the calculations of the flux integral on the right side and the triple integral on the left side.
+        </p>
+      </introduction>
+      <task>
+        <p>
+          We first calculate the left side of the Divergence Theorem using four flux integrals (one for each of the four boundary surfaces) as illustrated in <xref ref="verifyDiv_part1"/>. We will need to parametrize each of the four faces which we will call <m>S_1</m> (in magenta), <m>S_2</m> (in yellow), <m>S_3</m> (in blue), and <m>S_4</m> (in green).
+          <md>
+            <mrow>\vr_1(s,t)\amp= \langle 0,s,t \rangle</mrow>
+            <mrow>\vr_2(s,t)\amp= \langle s,0,t \rangle</mrow>
+            <mrow>\vr_3(s,t)\amp= \langle s,t,0 \rangle</mrow>
+            <mrow>\vr_4(s,t)\amp= \langle s,t,1-s-t \rangle</mrow>
+          </md>
+          where all of these parameterization use <m>0\leq s \leq 1</m> and <m>0 \leq t \leq 1-s</m>. These parameterizations have the corresponding normal vectors:
+          <md>
+            <mrow>\vn_1 \amp = \langle 1,0,0 \rangle</mrow>
+            <mrow>\vn_2 \amp = \langle 0,-1,0 \rangle</mrow>
+            <mrow>\vn_3 \amp = \langle 0,0,1 \rangle</mrow>
+            <mrow>\vn_4 \amp = \langle 1,1,1 \rangle</mrow>
+          </md>
+          Notice that <m>\vn_1</m> and <m>\vn_3</m> point into <m>Q</m> while <m>\vn_2</m> and <m>\vn_4</m> point out of <m>Q</m>. We will take into account the idea that we will need to calculate the flow out of <m>Q</m> when we sum our flux integrals later.
+        </p>
+        <figure xml:id="verifyDiv_part1">
+          <caption>The region of integration <m>Q</m> with each of the four faces in a different color.</caption>
+          <image width="60%">
+            <description>
+              <p>
+                A tetrahedral volume with vertices (0,0,0), (1,0,0), (0,1,0), and (0,0,1) shown with faces in green, yellow, blue, and magenta.
+              </p>
+            </description>
+            <sageplot variant="3d" label="int_verifyDiv_part1">
+              var('x,y,z,s,t')
+              from sage.plot.plot3d.plot3d import axes
+              scale=1.5
+              plot6=axes(scale,0.75,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+              plot6+=parametric_plot3d((s,t*(1-s),0),(t,0,1),(s,0,1),color='#1E88E5',opacity=0.6,aspect_ratio=1)
+              plot6+=parametric_plot3d((0,s,t*(1-s)),(t,0,1),(s,0,1),color='#D81B60',opacity=0.6)
+              plot6+=parametric_plot3d((s,0,t*(1-s)),(t,0,1),(s,0,1),color='#FFC107',opacity=0.6)
+              plot6+=parametric_plot3d((s,t*(1-s),1-t*(1-s)-s),(t,0,1),(s,0,1),color='#004D40',opacity=0.6)
+              plot6
+            </sageplot>
+          </image>
+        </figure>
         <p>
           We set up and evaluate each of these flux integrals using <xref ref="thm_flux_int_calc"/>:
           <md>
@@ -528,306 +559,412 @@
             <mrow>S_4\amp : \int_0^{1} \int_0^{1-s} -1+2s+t+e^s-s^2 \, dt\, ds</mrow>
           </md>
           Combining these we have:
-            <md>
-              <mrow> S_4-S_1+S_2-S_3: \amp \quad \int_0^{1} \int_0^{1-s} -1+2s+2t-s^2 \, dt\, ds</mrow>
-              <mrow>  \amp \int_0^1 (s-1)^2 s \, ds</mrow>
-            </md>  
+          <md>
+            <mrow> S_4-S_1+S_2-S_3: \amp \quad \int_0^{1} \int_0^{1-s} -1+2s+2t-s^2 \, dt\, ds</mrow>
+            <mrow>  \amp \int_0^1 (s-1)^2 s \, ds</mrow>
+          </md>
           which evaluates to <m>\frac{1}{12}</m>.
         </p>
-    </task>
-    <task>
-      <p>
-        Next, we calculate the triple integral on the right side of the Divergence Theorem for our example. Since <m>\vF=\langle xy-z, yz+e^x,z(x-y) \rangle </m>, we can calculate
-        <md>
-          <mrow>\divg(\vF) \amp = \dfrac{\partial}{\partial x}(xy-z)+\dfrac{\partial}{\partial y}(yz-e^x)+\dfrac{\partial}{\partial z}(z(x-y)) </mrow>
-          <mrow> \amp = y+z+(x-y) =z+x </mrow>
-        </md>
-        The region <m>Q</m> can be described by the bounds <m>0\leq x\leq 1</m>, <m>0\leq y\leq 1-x</m>, and <m>0\leq z\leq 1-x-y</m>. Thus, our triple integral <m>I</m> will be set up and evaluated as
-        <md>
-          <mrow> I \amp = \int_0^1 \int_0^{1-x} \int_0^{1-x-y} z+x \, dz \, dy \, dx </mrow>
-          <mrow> \amp = \int_0^1 \int_0^{1-x} 1/2(1-x-y)+x(1-x-y)  \, dy \, dx </mrow>
-          <mrow> \amp =\int_0^1 \frac{1}{12} (\frac{x^3}{3}) \, dx </mrow>
-        </md>
-        This evaluates to <m>\frac{1}{12}</m>, which matches with the flux calculations we did in the previous step to verify the Divergence Theorem for our example. 
-      </p>
-    </task>
-  </example>
-  <p>
-    The next activity walks you through evaluating both the flux integrals necessary to calculate the flux directly and the triple integral given in the <xref ref="thm_Div" text="title"/> for a specific vector field and closed surface. 
-  </p>
-   
-  <activity workspace="1.5in" xml:id="act_Vector_DivThm_Verify">
-    <introduction>
-      <p>
-        In this activity, we will look at calculating both sides of a non-trivial example of the <xref ref="thm_Div" text="title"/>. We will look at the region inside the right circular cylinder shown in <xref ref="fig_Vector_DivThm_Cylinder"/>. Let <m>S</m> be the closed surface formed by combining <m>S_{\text{top}}</m> (in yellow), <m>S_{\text{sides}}</m> (in blue), and <m>S_{\text{bottom}}</m> (in magenta). The solid volume <m>Q</m> is the volume bounded by <m>S</m>. The region shown has radius <m>2</m>, and its height is <m>1</m>. The vector field we consider in this activity is given by <md>\vF=\langle xy-2z,y^2-yz,3x+z^2\rangle</md>.
-      </p>
-      <figure xml:id="fig_Vector_DivThm_Cylinder">
-      <caption>A closed cylindrical surface</caption>
-      <image width="60%">
-        <description><p>A three dimensional plot with axes labeled x, y, and z. A right circular cylinder surface around the z-axis is shown in blue. An outward pointing vector is shown in blue. The top of the cylinder is covered by a yellow disk with upward pointing yellow vector. The bottom of the cylinder is covered by a magenta disk with downward pointing magenta vector plotted. </p></description>
-        <sageplot variant="3d" label="int_Vector_DivThm_Cylinder">
-          var('t,s')
-          plot5=parametric_plot3d((2*cos(t),2*sin(t),s),(s,0,1),(t,0,2*pi),frame=False,color='#648FFF',opacity=.5)
-          plot5+=parametric_plot3d((s*cos(t),s*sin(t),0),(s,0,2),(t,0,2*pi),frame=False,color='#DC267F',opacity=.5)
-          plot5+=parametric_plot3d((s*cos(t),s*sin(t),1),(s,0,2),(t,0,2*pi),frame=False,color='#FFB000',opacity=.5)
-          plot5+=parametric_plot3d((t,0,0),(t,-2.5,2.5),color="black")+parametric_plot3d((0,t,0),(t,-2.5,2.5),color="black")
-          plot5+=parametric_plot3d((0,0,t),(t,-2.5,2.5),color="black")
-          plot5+=text3d("x",(2.75,0,0),fontweight='bold')+text3d("y",(0,2.75,0),fontweight='bold')+text3d("z",(0,0,2.75),fontweight='bold')
-          plot5+=arrow((.1,.1,.75),(.1,.1,1.50),color="#FFB000")+arrow((.1,.1,.25),(.1,.1,-0.50),color="#DC267F")
-          plot5+=arrow((1.25,1.25,.5),(1.75,1.75,.5),color="#648FFF")
-          plot5
-        </sageplot>
-      </image>
-    </figure>
-    </introduction>
-    <task xml:id="task_act_Vector_DivThm_Verify_Sign">
-      <statement>
+      </task>
+      <task>
         <p>
-          <xref ref="fig_act_Vector_DivThm_Verify_Field"/> shows the vector field <m>\vF</m> on a region around <m>S</m>. Without doing any computations, write a couple of sentences to explain if you think the flux of <m>\vF</m> through <m>S</m> will be positive, negative, or zero.
+          Next, we calculate the triple integral on the right side of the Divergence Theorem for our example. Since <m>\vF=\langle xy-z, yz+e^x,z(x-y) \rangle </m>, we can calculate
+          <md>
+            <mrow>\divg(\vF) \amp = \dfrac{\partial}{\partial x}(xy-z)+\dfrac{\partial}{\partial y}(yz-e^x)+\dfrac{\partial}{\partial z}(z(x-y)) </mrow>
+            <mrow> \amp = y+z+(x-y) =z+x </mrow>
+          </md>
+          The region <m>Q</m> can be described by the bounds <m>0\leq x\leq 1</m>, <m>0\leq y\leq 1-x</m>, and <m>0\leq z\leq 1-x-y</m>. Thus, our triple integral <m>I</m> will be set up and evaluated as
+          <md>
+            <mrow> I \amp = \int_0^1 \int_0^{1-x} \int_0^{1-x-y} z+x \, dz \, dy \, dx </mrow>
+            <mrow> \amp = \int_0^1 \int_0^{1-x} 1/2(1-x-y)+x(1-x-y)  \, dy \, dx </mrow>
+            <mrow> \amp =\int_0^1 \frac{1}{12} (\frac{x^3}{3}) \, dx </mrow>
+          </md>
+          This evaluates to <m>\frac{1}{12}</m>, which matches with the flux calculations we did in the previous step to verify the Divergence Theorem for our example.
         </p>
-        <figure xml:id="fig_act_Vector_DivThm_Verify_Field">
-          <caption>The vector field <m>\vF=\langle xy-2z,y^2-yz,3x+z^2\rangle</m> in the region near <m>Q</m></caption>
+      </task>
+    </example>
+    <p>
+      The next activity walks you through evaluating both the flux integrals necessary to calculate the flux directly and the triple integral given in the <xref ref="thm_Div" text="title"/> for a specific vector field and closed surface.
+    </p>
+    <activity workspace="1.5in" xml:id="act_Vector_DivThm_Verify">
+      <introduction>
+        <p>
+          In this activity, we will look at calculating both sides of a non-trivial example of the <xref ref="thm_Div" text="title"/>. We will look at the region inside the right circular cylinder shown in <xref ref="fig_Vector_DivThm_Cylinder"/>. Let <m>S</m> be the closed surface formed by combining <m>S_{\text{top}}</m> (in yellow), <m>S_{\text{sides}}</m> (in blue), and <m>S_{\text{bottom}}</m> (in magenta). The solid volume <m>Q</m> is the volume bounded by <m>S</m>. The region shown has radius <m>2</m>, and its height is <m>1</m>. The vector field we consider in this activity is given by
+          <md>
+            \vF=\langle xy-2z,y^2-yz,3x+z^2\rangle
+          </md>.
+        </p>
+        <figure xml:id="fig_Vector_DivThm_Cylinder">
+          <caption>A closed cylindrical surface</caption>
           <image width="60%">
-            <description><p>A three dimensional plot with axes labeled x, y, and z. A right circular cylinder surface around the z-axis is shown in blue. The top of the cylinder is covered by a yellow disk and the bottom of the cylinder is covered by a magenta disk. An array of vectors pointing in different directions is shown in the region of these surfaces. </p></description>
-            <sageplot variant="3d" label="int_act_Vector_DivThm_Verify_Field">
-              var('t,s,x,y,z')
-              plot5=parametric_plot3d((2*cos(t),2*sin(t),s),(s,0,1),(t,0,2*pi),frame=False,color='#648FFF',opacity=.5)
-              plot5+=parametric_plot3d((s*cos(t),s*sin(t),0),(s,0,2),(t,0,2*pi),frame=False,color='#DC267F',opacity=.5)
-              plot5+=parametric_plot3d((s*cos(t),s*sin(t),1),(s,0,2),(t,0,2*pi),frame=False,color='#FFB000',opacity=.5)
-              plot5+=parametric_plot3d((t,0,0),(t,-2.5,2.5),color="black")+parametric_plot3d((0,t,0),(t,-2.5,2.5),color="black")+parametric_plot3d((0,0,t),(t,-2.5,2.5),color="black")
-              plot5+=text3d("x",(2.75,0,0),fontweight='bold')+text3d("y",(0,2.75,0),fontweight='bold')+text3d("z",(0,0,2.75),fontweight='bold')
-              plot5+=plot_vector_field3d((x*y-2*z,y^2-y*z,3*x+z^2),(x,-2.2,2.2),(y,-2.2,2.2),(z,-0.5,1.5))
-              plot5
+            <description>
+              <p>
+                A three dimensional plot with axes labeled x, y, and z. A right circular cylinder surface around the z-axis is shown in blue. An outward pointing vector is shown in blue. The top of the cylinder is covered by a yellow disk with upward pointing yellow vector. The bottom of the cylinder is covered by a magenta disk with downward pointing magenta vector plotted.
+              </p>
+            </description>
+            <sageplot variant="3d" label="int_Vector_DivThm_Cylinder">
+              var('x,y,z,s,t')
+              from sage.plot.plot3d.plot3d import axes
+              scale=2.25
+              plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+              param(s,t)=(2*cos(t),2*sin(t),s)
+              #set up grid      n is number of steps in s    m is number of steps in t  
+              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+              n=6;m=9;a1=0;a2=1;b1=0;b2=2*pi; 
+              #c1 is surface color     o1 is surface opacity
+              #c2 and o2 are for constant t value traces
+              #c3 and o3 are for constant s value traces
+              c1="#648FFF"; c2="gray"; c3="gray"; o1=0.7; o2=0.7; o3=0.7;
+              plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+              for i in range(n+1):
+                  sv=a1+i/n*(a2-a1)
+                  plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+              for i in range(m+1):
+                  tv=b1+i/m*(b2-b1)
+                  plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+
+                
+              param(s,t)=(s*cos(t),s*sin(t),0)
+              #set up grid      n is number of steps in s    m is number of steps in t  
+              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+              n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
+              #c1 is surface color     o1 is surface opacity
+              #c2 and o2 are for constant t value traces
+              #c3 and o3 are for constant s value traces
+              c1="#DC267F"; c2="gray"; c3="gray"; o1=0.7; o2=0.7; o3=0.7;
+              plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+              for i in range(n+1):
+                  sv=a1+i/n*(a2-a1)
+                  plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+              for i in range(m+1):
+                  tv=b1+i/m*(b2-b1)
+                  plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+
+              param(s,t)=(s*cos(t),s*sin(t),1)
+              #set up grid      n is number of steps in s    m is number of steps in t  
+              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+              n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
+              #c1 is surface color     o1 is surface opacity
+              #c2 and o2 are for constant t value traces
+              #c3 and o3 are for constant s value traces
+              c1="#FFB000"; c2="gray"; c3="gray"; o1=0.7; o2=0.7; o3=0.7;
+              plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+              for i in range(n+1):
+                  sv=a1+i/n*(a2-a1)
+                  plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+              for i in range(m+1):
+                  tv=b1+i/m*(b2-b1)
+                  plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+              plot1+=arrow((.1,.1,.75),(.1,.1,1.50),color="#FFB000",arrowsize=4,width=2)+arrow((.1,.1,.25),(.1,.1,-0.50),color="#DC267F",arrowsize=4,width=2)
+              plot1+=arrow((1.25,1.25,.5),(1.75,1.75,.5),color="#648FFF",arrowsize=4,width=2)
+              plot1
             </sageplot>
           </image>
         </figure>
-      </statement>
-      <answer>
-        <p>
-          positive
-        </p>
-      </answer>
-      <solution>
-        <p>
-          There appears to be more of the vector field going out of the top surface than is going into the bottom. There appears to be the same amount of flow into the side as out of the side surface.
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-        <p>Parametrize each of the surfaces <m>S_{\text{top}}</m>, <m>S_{\text{sides}}</m>, and <m>S_{\text{bottom}}</m>. Be sure to give bounds for each of your parametrization.</p>
-      </statement>
-      <answer>
-        <p>
-          <ul>
-            <li>
-             <m>\vr_{top} (s,t)=\langle s \cos(t),s \sin(t),1 \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m>
-            </li>
-            <li>
-              <m>\vr_{bottom} (s,t)=\langle s \cos(t),s \sin(t),0 \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m>
-            </li>
-            <li>
-              <m>\vr_{side} (s,t)=\langle  \cos(t), \sin(t),s \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m>
-             </li>
-          </ul>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <ul>
-            <li>
-             <m>\vr_{top} (s,t)=\langle s \cos(t),s \sin(t),1 \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m>
-            </li>
-            <li>
-              <m>\vr_{bottom} (s,t)=\langle s \cos(t),s \sin(t),0 \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m>
-            </li>
-            <li>
-              <m>\vr_{side} (s,t)=\langle  \cos(t), \sin(t),s \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m>
-             </li>
-          </ul>
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task_act_Vector_DivThm_Verify_CylCoord">
-      <statement>
-        <p>Give inequalities in terms of cylindrical coordinates to describe <m>Q</m>.</p>
-      </statement>
-      <answer>
-        <p>
-          <m> 0 \leq r \leq 1, \quad 0 \leq z \leq 1, \quad 0 \leq \theta \leq 2 \pi</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <m> 0 \leq r \leq 1, \quad 0 \leq z \leq 1, \quad 0 \leq \theta \leq 2 \pi</m>
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task_act_Vector_DivThm_Verify_DoubleInt">
-      <statement>
-        <p>Set up and evaluate double integrals to calculate the flux of <m>\vF</m> through <m>S_{\text{top}}</m>, <m>S_{\text{sides}}</m>, and <m>S_{\text{bottom}}</m>.</p>
-      </statement>
-      <answer>
-        <p>
-          <m>\frac{\pi}{2}</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          Setting up flux integrals for each side will give you:
-          <md>
-            \int_0^1 \int_0^{2\pi} \langle s^2\cos(t)\sin(t)-2,s^2\sin(t)^2-2\sin(t),3s\cos(t)+1\rangle \cdot \langle 0,0,s \rangle \, ds \, dt=\pi
-          </md>
-          for the top,
-          <md>
-            \int_0^1 \int_0^{2\pi} \langle s^2\cos(t)\sin(t)-0,s^2\sin(t)^2-0,3s\cos(t)\rangle \cdot \langle 0,0,-s \rangle \, ds \, dt=0
-          </md>
-          for the bottom, and 
-          <md>
-            \int_0^1 \int_0^{2\pi} \langle \cos(t)\sin(t)-2s, \sin(t)^2-s\sin(t),3\cos(t)+s^2\rangle \cdot \langle \cos(t),\sin(t),0 \rangle \, ds \, dt=-\frac{\pi}{2}
-          </md>
-          for the side. 
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task_act_Vector_DivThm_Verify_NetFlux">
-      <statement>
-        <p>What is the net flux through the closed surface? Be sure to state if the net flux is in or out.</p>
-      </statement>
-      <answer>
-        <p>
-          <m>\frac{\pi}{2}</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          The total flux is <m>\pi-\frac{\pi}{2}=\frac{\pi}{2}</m>.
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task_act_Vector_DivThm_Verify_Div">
-      <statement>
-        <p>
-          Compute the divergence of <m>\vF</m> and use this to explain whether you think <m>\iiint_Q \divg(\vF)\, dV</m> will be positive, negative, or zero.
-        </p>
-      </statement>
-      <answer>
-        <p>
-          <m>\divg(\vF) = z-y</m>, positive
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <m>\divg(\vF) = z-y</m> The triple integral of <m>\divg(\vF)</m> will be positive because the z values will be positive and the y-values will sum to zero over the region.
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task_act_Vector_DivThm_Verify_TripleInt">
-      <statement>
-        <p> Set up and compute the triple integral for <m>\iiint_Q \divg(\vF)\, dV</m>.</p>
-      </statement>
-      <answer>
-        <p>
-          <m>\frac{\pi}{2}</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <md>
-            \int_0^{2\pi} \int _0^1 \int_0^1 (z-s \sin(t))(s) \, dz \, ds \, dt = \frac{\pi}{2}
-          </md>
-          
-        </p>
-      </solution>
-      <hint><p>Use cylindrical coordinates.</p></hint>
-    </task>
-    <task xml:id="task_act_Vector_DivThm_Verify_Compare">
-      <statement>
-        <p>Verify that your answers for <xref ref="task_act_Vector_DivThm_Verify_NetFlux" text="local">part</xref> and <xref ref="task_act_Vector_DivThm_Verify_TripleInt" text="local">part</xref> are the same and thus that the Divergence Theorem holds for this example.</p>
-      </statement>
-    </task>
-    <task xml:id="task_act_Vector_DivThm_Verify_Easier">
-      <statement>
-        <p>Was the left-hand side or right-hand side of the equation in the Divergence Theorem more tedious to calculate in this example? Do you think this will be true for most other cases where the Divergence Theorem applies?</p>
-      </statement>
-      <answer>
-        <p>
-          The triple integral is much easier to calculate.
-        </p>
-      </answer>
-      <solution>
-        <p>
-          The triple integral is much easier to calculate.
-        </p>
-      </solution>
-    </task>
-  </activity>
- 
-  <p>
-    The next activity asks you to compute flux in some circumstances where it may be wise to apply <xref ref="thm_Div" text="title"/>.
-  </p>
-   
-  <activity workspace="1.5in">
-    <task>
-      <statement>
-        <p>
-          Find the flux of the vector field <m>\vF = \langle 3x^2+y^5,5+e^{z^3},z\rangle</m> through the surface of the solid cube <m>Q</m> in <m>\R^3</m> with <m>-2\leq x\leq 2</m>, <m>-2\leq y\leq 2</m>, and <m>-2\leq z\leq 2</m>.
-        </p>
-      </statement>
-      <answer>
-        <p>
-          64
-        </p>
-      </answer>
-      <solution>
-        <p>
-          For <m>\vF = \langle 3x^2+y^5,5+e^{z^3},z\rangle</m>, <m>\divg(\vF)=6x+1</m>. So the divergence theorem gives the following triple integral:
-          <md>
-            \int_{-2}^2 \int_{-2}^2 \int_{-2}^2 6x+1 \, dx \, dy \, dx  = 64
-          </md>
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-        <p>
-          Find the flux of the vector field <m>\vG = \langle x^3,y^3,z^3\rangle</m> through surface consisting of the top half of sphere of radius <m>3</m> centered at the origin and the disc of radius <m>3</m> in the <m>xy</m>-plane (centered at the origin).
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Spherical coordinates 
-        </p>
-      </hint>
-      <answer>
-        <p>
-          <m>\frac{4374 \pi}{5}</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          For <m>\vG = \langle x^3,y^3,z^3\rangle </m>, <m>\divg(\vG)=3x^2+3y^2+3z^2</m>. So the divergence theorem gives the following triple integral:
-          <md>
-            \int_0^{\frac{\pi}{2}} \int_0^{2\pi} \int_0^3 3\rho^2 (\rho^2 \sin(\phi)) \, d\rho \, d\theta \, d\phi  = \frac{4374 \pi}{5}
-          </md>
-        </p>
-      </solution>
-    </task>
-  </activity>
- 
-</subsection>
-<outcomes>
+      </introduction>
+      <task xml:id="task_act_Vector_DivThm_Verify_Sign">
+        <statement>
+          <p>
+            <xref ref="fig_act_Vector_DivThm_Verify_Field"/> shows the vector field <m>\vF</m> on a region around <m>S</m>. Without doing any computations, write a couple of sentences to explain if you think the flux of <m>\vF</m> through <m>S</m> will be positive, negative, or zero.
+          </p>
+          <figure xml:id="fig_act_Vector_DivThm_Verify_Field">
+            <caption>The vector field <m>\vF=\langle xy-2z,y^2-yz,3x+z^2\rangle</m> in the region near <m>Q</m></caption>
+            <image width="60%">
+              <description>
+                <p>
+                  A three dimensional plot with axes labeled x, y, and z. A right circular cylinder surface around the z-axis is shown in blue. The top of the cylinder is covered by a yellow disk and the bottom of the cylinder is covered by a magenta disk. An array of vectors pointing in different directions is shown in the region of these surfaces.
+                </p>
+              </description>
+              <sageplot variant="3d" label="int_act_Vector_DivThm_Verify_Field">
+                var('x,y,z,s,t')
+                from sage.plot.plot3d.plot3d import axes
+                scale=2.25
+                plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+                param(s,t)=(2*cos(t),2*sin(t),s)
+                #set up grid      n is number of steps in s    m is number of steps in t  
+                #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+                n=6;m=9;a1=0;a2=1;b1=0;b2=2*pi; 
+                #c1 is surface color     o1 is surface opacity
+                #c2 and o2 are for constant t value traces
+                #c3 and o3 are for constant s value traces
+                c1="#648FFF"; c2="gray"; c3="gray"; o1=0.7; o2=0.7; o3=0.7;
+                plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+                for i in range(n+1):
+                    sv=a1+i/n*(a2-a1)
+                    plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+                for i in range(m+1):
+                    tv=b1+i/m*(b2-b1)
+                    plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+
+                  
+                param(s,t)=(s*cos(t),s*sin(t),0)
+                #set up grid      n is number of steps in s    m is number of steps in t  
+                #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+                n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
+                #c1 is surface color     o1 is surface opacity
+                #c2 and o2 are for constant t value traces
+                #c3 and o3 are for constant s value traces
+                c1="#DC267F"; c2="gray"; c3="gray"; o1=0.7; o2=0.7; o3=0.7;
+                plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.0376,-0.5979,-0.8007],174.23])
+                for i in range(n+1):
+                    sv=a1+i/n*(a2-a1)
+                    plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+                for i in range(m+1):
+                    tv=b1+i/m*(b2-b1)
+                    plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+
+                param(s,t)=(s*cos(t),s*sin(t),1)
+                #set up grid      n is number of steps in s    m is number of steps in t  
+                #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+                n=6;m=9;a1=0;a2=2;b1=0;b2=2*pi; 
+                #c1 is surface color     o1 is surface opacity
+                #c2 and o2 are for constant t value traces
+                #c3 and o3 are for constant s value traces
+                c1="#FFB000"; c2="gray"; c3="gray"; o1=0.7; o2=0.7; o3=0.7;
+                plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1)
+                for i in range(n+1):
+                    sv=a1+i/n*(a2-a1)
+                    plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+                for i in range(m+1):
+                    tv=b1+i/m*(b2-b1)
+                    plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                plot1+=arrow((.1,.1,.75),(.1,.1,1.50),color="#FFB000",arrowsize=4,width=2)+arrow((.1,.1,.25),(.1,.1,-0.50),color="#DC267F",arrowsize=4,width=2)
+                plot1+=arrow((1.25,1.25,.5),(1.75,1.75,.5),color="#648FFF",arrowsize=4,width=2)
+                plot1+=plot_vector_field3d((x*y-2*z,y^2-y*z,3*x+z^2),(x,-2.2,2.2),(y,-2.2,2.2),(z,-0.5,1.5),plot_points=6)
+                plot1
+              </sageplot>
+            </image>
+          </figure>
+        </statement>
+        <answer>
+          <p>
+            positive
+          </p>
+        </answer>
+        <solution>
+          <p>
+            There appears to be more of the vector field going out of the top surface than is going into the bottom. There appears to be the same amount of flow into the side as out of the side surface.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Parametrize each of the surfaces <m>S_{\text{top}}</m>, <m>S_{\text{sides}}</m>, and <m>S_{\text{bottom}}</m>. Be sure to give bounds for each of your parametrization.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <ul>
+              <li><m>\vr_{top} (s,t)=\langle s \cos(t),s \sin(t),1 \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m></li>
+              <li><m>\vr_{bottom} (s,t)=\langle s \cos(t),s \sin(t),0 \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m></li>
+              <li><m>\vr_{side} (s,t)=\langle  \cos(t), \sin(t),s \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m></li>
+            </ul>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <ul>
+              <li><m>\vr_{top} (s,t)=\langle s \cos(t),s \sin(t),1 \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m></li>
+              <li><m>\vr_{bottom} (s,t)=\langle s \cos(t),s \sin(t),0 \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m></li>
+              <li><m>\vr_{side} (s,t)=\langle  \cos(t), \sin(t),s \rangle </m> for <m> s \in [0,1] </m> and <m>t \in [0,2 pi)</m></li>
+            </ul>
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_act_Vector_DivThm_Verify_CylCoord">
+        <statement>
+          <p>
+            Give inequalities in terms of cylindrical coordinates to describe <m>Q</m>.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <m> 0 \leq r \leq 1, \quad 0 \leq z \leq 1, \quad 0 \leq \theta \leq 2 \pi</m>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <m> 0 \leq r \leq 1, \quad 0 \leq z \leq 1, \quad 0 \leq \theta \leq 2 \pi</m>
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_act_Vector_DivThm_Verify_DoubleInt">
+        <statement>
+          <p>
+            Set up and evaluate double integrals to calculate the flux of <m>\vF</m> through <m>S_{\text{top}}</m>, <m>S_{\text{sides}}</m>, and <m>S_{\text{bottom}}</m>.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <m>\frac{\pi}{2}</m>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            Setting up flux integrals for each side will give you:
+            <md>
+              \int_0^1 \int_0^{2\pi} \langle s^2\cos(t)\sin(t)-2,s^2\sin(t)^2-2\sin(t),3s\cos(t)+1\rangle \cdot \langle 0,0,s \rangle \, ds \, dt=\pi
+            </md>
+            for the top,
+            <md>
+              \int_0^1 \int_0^{2\pi} \langle s^2\cos(t)\sin(t)-0,s^2\sin(t)^2-0,3s\cos(t)\rangle \cdot \langle 0,0,-s \rangle \, ds \, dt=0
+            </md>
+            for the bottom, and
+            <md>
+              \int_0^1 \int_0^{2\pi} \langle \cos(t)\sin(t)-2s, \sin(t)^2-s\sin(t),3\cos(t)+s^2\rangle \cdot \langle \cos(t),\sin(t),0 \rangle \, ds \, dt=-\frac{\pi}{2}
+            </md>
+            for the side.
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_act_Vector_DivThm_Verify_NetFlux">
+        <statement>
+          <p>
+            What is the net flux through the closed surface? Be sure to state if the net flux is in or out.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <m>\frac{\pi}{2}</m>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            The total flux is <m>\pi-\frac{\pi}{2}=\frac{\pi}{2}</m>.
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_act_Vector_DivThm_Verify_Div">
+        <statement>
+          <p>
+            Compute the divergence of <m>\vF</m> and use this to explain whether you think <m>\iiint_Q \divg(\vF)\, dV</m> will be positive, negative, or zero.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <m>\divg(\vF) = z-y</m>, positive
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <m>\divg(\vF) = z-y</m> The triple integral of <m>\divg(\vF)</m> will be positive because the z values will be positive and the y-values will sum to zero over the region.
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_act_Vector_DivThm_Verify_TripleInt">
+        <statement>
+          <p>
+            Set up and compute the triple integral for <m>\iiint_Q \divg(\vF)\, dV</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Use cylindrical coordinates.
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>\frac{\pi}{2}</m>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <md>
+              \int_0^{2\pi} \int _0^1 \int_0^1 (z-s \sin(t))(s) \, dz \, ds \, dt = \frac{\pi}{2}
+            </md>
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task_act_Vector_DivThm_Verify_Compare">
+        <statement>
+          <p>
+            Verify that your answers for <xref ref="task_act_Vector_DivThm_Verify_NetFlux" text="local">part</xref> and <xref ref="task_act_Vector_DivThm_Verify_TripleInt" text="local">part</xref> are the same and thus that the Divergence Theorem holds for this example.
+          </p>
+        </statement>
+      </task>
+      <task xml:id="task_act_Vector_DivThm_Verify_Easier">
+        <statement>
+          <p>
+            Was the left-hand side or right-hand side of the equation in the Divergence Theorem more tedious to calculate in this example? Do you think this will be true for most other cases where the Divergence Theorem applies?
+          </p>
+        </statement>
+        <answer>
+          <p>
+            The triple integral is much easier to calculate.
+          </p>
+        </answer>
+        <solution>
+          <p>
+            The triple integral is much easier to calculate.
+          </p>
+        </solution>
+      </task>
+    </activity>
+    <p>
+      The next activity asks you to compute flux in some circumstances where it may be wise to apply <xref ref="thm_Div" text="title"/>.
+    </p>
+    <activity workspace="1.5in">
+      <task>
+        <statement>
+          <p>
+            Find the flux of the vector field <m>\vF = \langle 3x^2+y^5,5+e^{z^3},z\rangle</m> through the surface of the solid cube <m>Q</m> in <m>\R^3</m> with <m>-2\leq x\leq 2</m>, <m>-2\leq y\leq 2</m>, and <m>-2\leq z\leq 2</m>.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            64
+          </p>
+        </answer>
+        <solution>
+          <p>
+            For <m>\vF = \langle 3x^2+y^5,5+e^{z^3},z\rangle</m>, <m>\divg(\vF)=6x+1</m>. So the divergence theorem gives the following triple integral:
+            <md>
+              \int_{-2}^2 \int_{-2}^2 \int_{-2}^2 6x+1 \, dx \, dy \, dx  = 64
+            </md>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Find the flux of the vector field <m>\vG = \langle x^3,y^3,z^3\rangle</m> through surface consisting of the top half of sphere of radius <m>3</m> centered at the origin and the disc of radius <m>3</m> in the <m>xy</m>-plane (centered at the origin).
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Spherical coordinates
+          </p>
+        </hint>
+        <answer>
+          <p>
+            <m>\frac{4374 \pi}{5}</m>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            For <m>\vG = \langle x^3,y^3,z^3\rangle </m>, <m>\divg(\vG)=3x^2+3y^2+3z^2</m>. So the divergence theorem gives the following triple integral:
+            <md>
+              \int_0^{\frac{\pi}{2}} \int_0^{2\pi} \int_0^3 3\rho^2 (\rho^2 \sin(\phi)) \, d\rho \, d\theta \, d\phi  = \frac{4374 \pi}{5}
+            </md>
+          </p>
+        </solution>
+      </task>
+    </activity>
+  </subsection>
+  <outcomes>
     <ul>
       <li>
-	      <p>A closed surface is one that has no boundary.</p>
+        <p>
+          A closed surface is one that has no boundary.
+        </p>
       </li>
-    <li>
-      <p>
-        The flux of a smooth vector field through a closed surface can be computed by integrating the divergence of the vector field over the volume bounded by the closed surface.
-      </p>
-    </li>
-  </ul>
-</outcomes>
-<xi:include href="exercises/ez-S_Vector_DivTheorem.ptx"/>
-
+      <li>
+        <p>
+          The flux of a smooth vector field through a closed surface can be computed by integrating the divergence of the vector field over the volume bounded by the closed surface.
+        </p>
+      </li>
+    </ul>
+  </outcomes>
+  <xi:include href="exercises/ez-S_Vector_DivTheorem.ptx"/>
 </section>

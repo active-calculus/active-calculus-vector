@@ -1,0 +1,78 @@
+<setup>
+  <styleDefinition styleNumber="7" lineColor="#C2410C" textColor="#C2410C" markerColor="#C2410C" textColorDarkMode="#FF8C00" />
+
+  <styleDefinition styleNumber="8" lineColor="green" textColor="green" markerColor="green" fillColor="green" />
+
+  <styleDefinition styleNumber="9" textColor="#1f5dff" lineColor="#1f5dff" textColorDarkMode="#648FFF" />
+
+  <styleDefinition styleNumber="4"  lineColor="#6D14C4" />
+  
+  <function name="r" variable="t" styleNumber="5" lineWidth="3" symbolic="false">(3cos(t),2*cos(2*t)*sin(t))</function>
+  <derivative name="v" variable="t" symbolic="false">$r</derivative>
+  <derivative name="a" variable="t" symbolic="false">$v</derivative>
+
+  <number name="rescale">1/3</number>
+  <number name="offset">1/6</number>
+
+  <vector name="vt">$$v($tvalue)</vector>
+  <vector name="at">$$a($tvalue)</vector>
+  <vector name="T">$vt/$vt.magnitude</vector>
+  <number name="aTnum">$at*$T</number>
+  <vector name="aTT">$aTnum*$T</vector>
+  <number name="aN">sqrt(($at.magnitude)^2-($at*$T)^2)</number>
+  <vector name="aNN">$at - $aTT</vector>
+  <vector name="N">(1/$aN)*$aNN</vector>
+  
+</setup>
+
+<sideBySide widths="70% 30%">
+  <div>
+    <slider name="tvalue" from="0" to="1.7" step=".01" initialValue="0.5" width="300px"></slider>
+
+<callAction actionName="toggleAnimation" target="$countUp">
+  <label>Start/Stop</label>
+</callAction>
+  </div>
+  <div>
+    <p>
+      <booleanInput name="vecsTN"><label>Hide <m>\vec{T}</m> and <m>\vec{N}</m></label></booleanInput>
+    </p>
+    <booleanInput name="vecacomponents"><label>Hide <m>\vec{a}</m> components</label></booleanInput>
+  </div>
+</sideBySide>
+
+<animateFromSequence 
+  name="countUp" 
+  target="$tvalue" 
+  from="0" 
+  to="1.7" 
+  step=".01"
+  animationOn="false" 
+  animationInterval="100"
+  animationMode="oscillate"
+/>
+
+<graph size="medium" xMin="-2" xMax="5" yMin="-3" yMax="2"  displayXAxis="false" displayYAxis="false" identicalAxisScales fixAxes>
+  <shortDescription>a curve and various vector component decompositions (tangent, normal, acceleration) at different places on the curve</shortDescription>
+
+  <curve variable="t" parMin="0" parMax="1.7" styleNumber="5" lineWidth="3" fixed>$r</curve>
+
+  <point name="pos" styleNumber="5" markerSize="4">$$r($tvalue)</point>
+
+  <group hide="$vecsTN">
+    <vector tail="$pos" head="$pos+$T" styleNumber="7"></vector>
+    <label anchor="$pos+$T-2*$offset*$N" styleNumber="7"><m>\vec{T}</m></label>
+    <vector tail="$pos" head="$pos+$N" styleNumber="8"></vector>
+    <label anchor="$pos+$N-$offset*$T" styleNumber="8"><m>\vec{N}</m></label>
+  </group>
+  <vector tail="$pos" head="$pos+$rescale*$at" styleNumber="4" lineWidth="3"></vector>
+    <label anchor="$pos+(1+$offset/3)*$rescale*$at" styleNumber="4"><m>\vec{a}</m></label>
+  <group hide="$vecacomponents">
+    <vector tail="$pos" head="$pos+$rescale*$aTT" styleNumber="2" lineWidth="3"></vector>
+    <label anchor="$pos+$rescale*$aTT-2*$offset*$N" styleNumber="2"><m>a_{\vec{T}}\vec{T}</m></label>
+    <vector tail="$pos" head="$pos+$rescale*$aNN" styleNumber="9" lineWidth="3"></vector>
+    <vector tail="$pos+$rescale*$aTT" head="$pos+$rescale*$aTT+$rescale*$aNN" styleNumber="9" lineStyle="dashed" lineWidth="3"></vector>
+    <label anchor="$pos+$rescale*$aNN-2*$offset*$T" styleNumber="9"><m>a_{\vec{N}}\vec{N}</m></label>
+  </group>
+
+</graph>
