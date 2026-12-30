@@ -1,0 +1,51 @@
+<setup>
+  
+<piecewiseFunction name="upper" symbolic="false">
+    <function name="upper1" domain="[0,2]" styleNumber="3" lineWidth="3">x</function>
+    <function name="upper2" domain="(2,4]" styleNumber="4" lineWidth="3">x/2+1</function>
+  </piecewiseFunction>
+  <piecewiseFunction name="lower" symbolic="false">
+    <function name="lower1" domain="[0,2]" styleNumber="1" lineWidth="3">x/2</function>
+    <function name="lower2" domain="(2,4]" styleNumber="2" lineWidth="3">x-1</function>
+  </piecewiseFunction>
+
+  <boolean name="klt2">$k <= 2</boolean>
+  <boolean name="klt1">$k <= 1</boolean>
+
+  <styleDefinition styleNumber="1" textColor="#1f5dff" textColorDarkMode="#648FFF" />
+
+</setup>
+
+<slider name="k" from="0" to="3" step=".01" initialValue="0.5"><label><m>k</m></label></slider>
+<graph xMin="-.4" xMax="4.6" yMin="-.3" yMax="3.5" showNavigation="false" identicalAxisScales>
+  <shortDescription>region bounded by 4 different functions and a movable line segment showing the endpoints affected by the boundary functions</shortDescription>
+  <polygon vertices="(0,0) (2,2) (4,3) (2,1)" filled fillOpacity=".3" styleNumber="6" fixed></polygon>
+  $upper1
+  $upper2
+  $lower1
+  $lower2
+  <point name="leftP" styleNumber="5" markerSize="2" showCoordsWhenDragging="false">
+    <conditionalContent>
+      <case condition="$klt2">
+        ($k,$k)
+      </case>
+      <else>
+        (2*$k-2,$k)
+      </else>
+    </conditionalContent>
+    </point>
+  <point name="rightP" styleNumber="5" markerSize="2" showCoordsWhenDragging="false">
+    <conditionalContent>
+      <case condition="$klt1">
+        (2*$k,$k)
+      </case>
+      <else>
+        ($k+1,$k)
+      </else>
+    </conditionalContent></point>
+  <lineSegment endpoints="$leftP $rightP" styleNumber="5" lineWidth="2" lineStyle="dashed" labelPosition="top" showCoordsWhenDragging="false"><label><m>y=k</m></label></lineSegment>
+  <label anchor="($leftP.x-.3,$leftP.y+.1)" hide="!$klt2" styleNumber="$upper1.styleNumber" maskLabel><m>(k,k)</m></label>
+  <label anchor="($leftP.x-.35,$leftP.y+.15)" hide="$klt2" styleNumber="$upper2.styleNumber" maskLabel><m>(2k-2,k)</m></label>
+  <label anchor="($rightP.x+.3,$rightP.y-.15)" hide="!$klt1" styleNumber="1" maskLabel><m>(2k,k)</m></label>
+  <label anchor="($rightP.x+.35,$rightP.y-.15)" hide="$klt1" styleNumber="$lower2.styleNumber" maskLabel><m>(k+1,k)</m></label>
+</graph>

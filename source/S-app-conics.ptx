@@ -187,34 +187,10 @@
   <figure xml:id="base-ellipse">
     <caption>A plot of an ellipse with foci in green</caption>
     <!-- TODO: This does not need to be extra wide. Put the line segments above/below and bring the x-axis in so it's not so wide. -->
-    <interactive label="interactive-base-ellipse" platform="sage" width="110%" aspect="1.2:1">
-      <description><p>A plot of an ellipse with foci in green</p>
-    </description><slate surface="sage">
-        var('x,y,t')
-        @interact
-        def ellipseinteract(nval=slider(0,32,1,default=4,display_value=False,label="Angle")):
-          a=3
-          c=2
-          d=4
-          b=sqrt(a^2-c^2)
-          os=0.25
-          tval=nval/16*pi
-          plot1=point((c,0),color="green",size=20,axes=True,axes_labels=["$x$","$y$"],ticks=[[],[]])
-          plot1+=point((-c,0),color="green",size=20)
-          plot1+=line([(c,0),(a*cos(tval),b*sin(tval))],color="red")
-          plot1+=line([(-c,0),(a*cos(tval),b*sin(tval))],color="blue")
-          plot1+=point((a*cos(tval),b*sin(tval)),color="purple",size=20)
-          rv=sqrt((a*cos(tval)-c)^2+(b*sin(tval))^2)
-          bv=sqrt((a*cos(tval)+c)^2+(b*sin(tval))^2)
-          fr=str(simplify(nval/32))
-          txt="\u03B8 \u003D"+fr+" \u03C0"
-          #txt="\\(\\theta=\\frac{"+str(nval)+"}{32} \\pi\\)"
-          #plot1+=text(txt,(1.25*a*cos(tval),1.25*b*sin(tval)),color="purple",fontsize=15)
-          plot1+=text(txt,(3.5,3),color="purple",fontsize=15)
-          plot1+=parametric_plot((a*cos(t),b*sin(t)),(t,0,2*pi),color="black")
-          plot1+=line([(os,d),(os+rv,d)],color="red")+line([(os+rv,d),(os+rv+bv,d)],color="blue")
-          plot1+=line([(os,d+os),(os+2*a,d+os)],color="green")
-          show(plot1,aspect_ratio=1)
+    <interactive label="interactive-base-ellipse" platform="doenetml" >
+      <description><p>A plot of an ellipse with foci in green</p> </description>
+      <slate surface="doenetml">
+        <xi:include parse="text" href="./interacts/DN-Ellipse.txt"/>
       </slate>
     </interactive>
   </figure>
@@ -305,33 +281,10 @@
   </p>
   <figure xml:id="base-hyperbola">
     <caption>A plot of an hyperbola with foci in green</caption>
-    <interactive label="interactive-base-hyperbola" platform="sage" width="125%" aspect="1:1">
-      <description><p>A plot of an hyperbola with foci in green</p>
-    </description><slate surface="sage">
-        var('t')
-        tval=0.5
-        a=2
-        c=3
-        d=1
-        b=sqrt(c^2-a^2)
-        xo=3
-        os=0.25
-        @interact
-        def hyperbolabase(tval=slider(-1.25,1.25,default=0.6,display_value=False)):
-            plot3=point((c,0),color="green",size=20,axes=True,axes_labels=["$x$","$y$"],ticks=[[],[]])
-            plot3+=point((-c,0),color="green",size=20)
-            plot3+=line([(c,0),(a*sec(tval),b*tan(tval))],color="red")
-            plot3+=line([(-c,0),(a*sec(tval),b*tan(tval))],color="blue")
-            plot3+=point((a*sec(tval),b*tan(tval)),color="purple",size=20)
-            rv=sqrt((a*sec(tval)-c)^2+(b*tan(tval))^2)
-            bv=sqrt((a*sec(tval)+c)^2+(b*tan(tval))^2)
-            plot3+=parametric_plot((a*sec(t),b*tan(t)),(t,-1.25,1.25),color="black")
-            plot3+=parametric_plot((-a*sec(t),b*tan(t)),(t,-1.25,1.25),color="black")
-            plot3+=line([(xo+bv,d),(xo-rv+bv,d)],color="red")+line([(xo,d-os/2),(xo+bv,d-os/2)],color="blue")
-            plot3+=line([(xo,d+os),(xo+2*a,d+os)],color="green")
-            plot3+=line([(-3*a,-3*b),(3*a,3*b)],color="gray",linestyle="--")
-            plot3+=line([(-3*a,3*b),(3*a,-3*b)],color="gray",linestyle="--")
-            show(plot3,aspect_ratio=1,xmin=-5,xmax=11,ymin=-5,ymax=5)
+    <interactive label="interactive-base-hyperbola" platform="doenetml" >
+      <description><p>A plot of an hyperbola with foci in green</p></description>
+      <slate surface="doenetml">
+        <xi:include parse="text" href="./interacts/DN-Hyperbola.txt"/>
       </slate>
     </interactive>
   </figure>
@@ -436,22 +389,10 @@
   </p>  
   <figure xml:id="base-parabola">
     <caption>A plot of a parabola with the focus in green and the directrix shown as a dashed line</caption>
-    <interactive label="interactive-base-parabola" platform="sage" width="100%" aspect="1:1">
-      <description><p>A plot of a parabola with the focus in green and the directrix shown as a dashed line</p>
-    </description><slate surface="sage">
-        @interact
-        def parabolabase(tval=slider(-4,4,0.1,default=1.6,display_value=False,label="Move Point on Parabola")):
-          var('t')
-          c=1
-          plot4=point((c,0),color="green",size=20,axes=True,axes_labels=["$x$","$y$"],ticks=[[],[]])
-          plot4+=line([(tval^2/4,tval),(-c,tval)],color="red")
-          plot4+=line([(tval^2/4,tval),(c,0)],color="blue")
-          plot4+=point((tval^2/4,tval),color="purple",size=20)
-          plot4+=parametric_plot((t^2/4,t),(t,-4,4),color="black")
-          plot4+=line([(-1,-8),(-1,8)],color="gray",linestyle="--")
-          plot4+=line([(-c,3.9),(tval^2/4,3.9)],color="red")
-          plot4+=line([(-c,3.8),(tval^2/4,3.8)],color="blue")
-          show(plot4,aspect_ratio=1,xmin=-4,xmax=4,ymin=-4,ymax=4)
+    <interactive label="interactive-base-parabola" platform="doenetml">
+      <description><p>A plot of a parabola with the focus in green and the directrix shown as a dashed line</p></description>
+      <slate surface="doenetml">
+        <xi:include parse="text" href="./interacts/DN-Parabola.txt"/>
       </slate>
     </interactive>
   </figure>

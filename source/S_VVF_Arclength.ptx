@@ -14,651 +14,644 @@
 <!-- **********************************************************************-->
 <section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="S-VVF-ArcLength">
   <title>Arc Length</title>
-
-<objectives>
-  <ul>
-    <li>
+  <objectives>
+    <ul>
+      <li>
+        <p>
+          How can a definite integral be used to measure the length of a curve in 2- or 3-space?
+        </p>
+      </li>
+      <li>
+        <p>
+          Is it possible to parameterize any curve with constant speed?
+        </p>
+      </li>
+    </ul>
+  </objectives>
+  <introduction component="instructor">
+    <assemblage>
+      <title>Notes to the Instructor and Dependencies</title>
       <p>
-        How can a definite integral be used to measure the length of a curve in 2- or 3-space?
+        The material in this section requires students to understand the graph of a vector-valued function of one variable (from <xref ref="S-VVF-Plotting"/>) and tools from <xref ref="S-VVF-Calculus"/>.
       </p>
-    </li>
-    <li>
-      <p>
-        Is it possible to parameterize any curve with constant speed? 
-      </p>
-    </li>
-  </ul>
-</objectives>
-<introduction component="instructor">
-  <assemblage>
-    <title>Notes to the Instructor and Dependencies</title>
-    <p>
-      he material in this section requires students to understand the graph of a vector-valued function of one variable (from <xref ref="S-VVF-Plotting"/>) and tools from <xref ref="S-VVF-Calculus"/>.
-    </p>
-  </assemblage>
-</introduction>
-  <subsection>
-  <title>Introduction</title>
-<p>
-  In the previous sections, we introduced vector-valued functions, which provided us with a useful tool for thinking about curves in three-dimensional space. We have also seen how the calculus operations of limits, derivatives, and integrals apply to these functions. In single-variable calculus, you likely learned that displacement (net change in position) and total distance traveled for an object moving in one-dimension will not be the same if the object changes direction. For motion along a curve in two or more dimensions, we have a similar distinction. For instance, consider the curve in <xref ref="arclength1"/>. 
-</p>
-  <figure xml:id="arclength1">
-    <caption>A curve <m>C</m> from the point <m>P</m> to the point <m>Q</m> </caption>
-    <image width="80%"> <!--source="/line_int_defn3"-->
-      <description><p>An oriented curve from a point <m>P</m> to a point <m>Q</m>. The curve moves up and left from the point <m>P</m>, then turns up and to the right before moving down and right to the point <m>Q</m>.</p></description>
-      <sageplot label="line-arclength1">
-        tpoints=[4,0.5]
-        offsetx=[0.1,0.2]
-        offsety=[-0.2,-0.2]
-        labels=["$P$","$Q$"]
-        var('t');
-        r1(t)=((t^2/15+2)*cos(t),(1.5-t/12)*sin(t))
-        plot1=parametric_plot(r1(t),(t,0.5,4),aspect_ratio=1,color='black',thickness=2,axes=False)
-        for i in range(len(tpoints)):
-          position=r1(tpoints[i])
-          withoffset=(position[0]+offsetx[i],position[1]+offsety[i])
-          plot1+=point([position],color='black',size=50)+text(labels[i],withoffset,fontsize=20,color='black')
-        plot1
-      </sageplot>
-    </image>
-  </figure>
-  <p>  
-    Remember that <xref ref="Distance-formula" text="custom">the distance between two points in space</xref> is given by 
-    <md>
-      \vert{PQ}\vert = \sqrt{(x_1-x_0)^2 + (y_1-y_0)^2 + (z_1-z_0)^2}
-    </md>.
-    However, if this curve is a portion of a road on which we drive a car, the distance traveled as measured by the change in the car's odometer value from point <m>P</m> to point <m>Q</m> will be different than the straight-line distance <m>\vert PQ\vert</m> calculated by the distance formula. You likely saw how to calculate the length of a portion of a curve <m>y=f(x)</m> in your <url href="https://activecalculus.org/single/sec-6-1-area.html" visual="activecalculus.org/single/sec-6-1-area.html">single-variable calculus class</url>. In this section, we will use the idea of vector-valued functions to find the lengths of a larger family of curves.
-  </p>
- 
-  <exploration workspace="1.5in" xml:id="PA-arclength">
-  <introduction>
-    <p>
-      In <xref ref="PA-VVF-Plotting"/> and <xref ref="PA-VVF-Calculus"/> we saw how the position reported by the location tracking system (LTS) of a self-driving car corresponds to a vector-valued function that describes the location of the car at a given time. We want to relate the location at different times to properties about how the car is being driven. In order to attract investors and drive shareholder value in <em>Steer Clear</em>, you decide to use the location tracking system's output to build a customized navigation and telemetry tool for a self-driving car. The first element you will need to build is a way to use the LTS output to calculate how far the car has driven in a given time. 
-    </p>
-  </introduction> 
-  <task xml:id="PA-arclength1">
-    <statement>
-      <p>
-        In your testing center (an abandoned parking garage), you drive your car around different levels of your testing center and note that the LTS recorded that the car had coordinates of <m>\langle 10,-5,0\rangle</m> at <m>t=0</m> and <m>\langle -8,10,12\rangle</m> at <m>t=30</m> seconds. The units on each component of the coordinate vectors are meters. What is the distance between initial (<m>t=0</m>) and final (<m>t=30</m>) positions of the car? This distance is the length of the <em>displacement</em> vector of your total trip.
-      </p>
-    </statement>
-    <solution>
-      <p>
-        We use the distance formula to compute this the difference between these locations:
-        <md>\vecmag{\langle -8,10,12\rangle -\langle 10,-5,0\rangle }= \sqrt{18^2+15^2+12^2}=sqrt{693}\approx 26.32</md>
-      </p>
-    </solution>
-  </task> 
-  <task>
-    <statement>
-      <p>
-        Do you think the distance the car actually traveled is greater than, less than, or exactly the same as your answer to <xref ref="PA-arclength1" text="type-local"/>? Write a couple of sentences to explain your reasoning.
-      </p>
-    </statement>
-    <solution>
-      <p>
-        The actual distance traveled is likely larger than the distance between the final and initial locations. Distance is measured using a straight line, which is the shortest distance between two points.
-      </p>
-    </solution>
-  </task>
-  <task xml:id="PA-arclength3">
-    <statement>
-      <p>
-        In order to get more information for your telemetry system, you decide to pull the location data from your drive up the parking ramp every 10 seconds. The LTS gives the following data:
-        <ul>
-          <li><m>\langle 10,-5,0\rangle</m> at <m>t=0</m></li>
-          <li><m>\langle 6,0,6 \rangle</m> at <m>t=10</m></li>
-          <li><m>\langle -10,2,10\rangle</m> at <m>t=20</m></li>
-          <li><m>\langle -8,10,12\rangle</m> at <m>t=30</m></li>
-        </ul>
-        Calculate the distance between successive times and estimate how far your car went on the drive up the parking ramp. 
-      </p>
-    </statement>
-    <solution>
-      <p>
-        We can calculate the distances between each point and sum them to get an estimate for the distance traveled. 
-        <md>\sqrt{4^2+5^2+6^2}+\sqrt{16^2+2^2+4^2}+\sqrt{2^2+8^2+2^2}=\sqrt{77}+\sqrt{276}+\sqrt{72}\approx 33.87</md>
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        Do you think your estimate from <xref ref="PA-arclength3" text="type-local"/> is greater than, less than, or equal to the actual distance traveled? Write a couple of sentences to explain your reasoning. 
-      </p>
-    </statement>
-    <solution>
-      <p>
-        The result here is less than the actual distance traveled. Distance is measured using a straight line, which is the shortest distance between two points. If we considered the intermediate points, the same argument as before applies to each segment and thus the sum of the segments. 
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        You look into the documentation on your location tracking system and see that you can specify how often the software will output location data. You decide that getting the location every half second seems like a good idea. How many data points will that correspond to for your drive up the ramp? Write a couple of sentences to describe what steps you would take with this new location data to calculate a better estimate on the distance traveled by your car. How might you go about finding the <em>exact</em> distance traveled by your car?
-      </p>
-    </statement>
-    <solution>
-      <p>
-        There will be 61 data points in the output of the LTS, which will give us 60 segments that we can calculate the linear distance between the initial and final points. We will sum the distances of these intermediate segments to get a better estimate of the distance traveled by the vehicle. We can continue to look at smaller and smaller time scales, but we should see that our measurements will be converging to the actual distance traveled along the path taken in the test drive. These smaller time steps will involve more segments but each segment will be a smaller distance. 
-      </p>
-    </solution>
-  </task>
-</exploration>
- 
-</subsection>
-<subsection>
-  <title>Arc Length</title>
-  <p>
-    The central question we want to answer in this section is <q>Given a curve <m>C</m> from <m>P</m> to <m>Q</m>, what is the length of <m>C</m>?</q> We will answer this question for well-behaved curves by applying the <xref ref="CCA" text="custom">classic calculus approach</xref> to the ideas you investigated in the Preview Activity. For step 1 of the CCA, we approximate the length of the curve <m>C</m> by computing the length of line segments between points on <m>C</m>. We will call these intermediate points <m>\vr_0,\vr_1,...,\vr_n</m>. Remember that we are specifying location using vectors graphed in standard position. Using vectors to specify position means that the corresponding line segments between successive positions can be represented by the vector difference <m>\Delta\vr_i = \vr_{i}-\vr_{i-1}</m>.
-  </p>
-  <figure xml:id="arclength2">
-    <caption>A curve <m>C</m> oriented from the point <m>P</m> to the point <m>Q</m> split into <m>6</m> parts with endpoints <m>\vr_0,\vr_1,...,\vr_6</m></caption>
-    <image width="60%"> <!--source="/line_int_defn3"-->
-      <description><p>An oriented curve from a point <m>P</m> to a point <m>Q</m>. Point <m>P</m> is labeled as <m>\vr_0</m> and point <m>Q</m> is labeled as <m>\vr_n</m>. There are five intermediate points drawn as well as vectors connecting consecutive intermediate points. The vector from <m>\vr_{3}</m> to <m>\vr_4</m> is labeled <m>\Delta\vr_4 = \vr_4-\vr_{3}</m>. </p></description>
-      <sageplot label="line-arclength2">
-        tpoints=[4,3.5,3,2.5,1.5,1,0.5]
-        offsetx=[0.1,-0.2,-0.25,0,0,0,0.2]
-        offsety=[-0.2,-0.1,0.1,0.3,0.3,0.3,-0.2]
-        labels=["$P=\\vec{r}_0$","$\\vec{r}_1$","$\\vec{r}_2$","$\\vec{r}_3$","$\\vec{r}_{4}$","$\\vec{r}_{5}$","$Q=\\vec{r}_{6}$"]
-        var('t');
-        r1(t)=((t^2/15+2)*cos(t),(1.5-t/12)*sin(t))
-        plot2=parametric_plot(r1(t),(t,0.5,4),aspect_ratio=1,color='black',thickness=2,axes=False)
-        for i in range(len(tpoints)):
-          position=r1(tpoints[i])
-          withoffset=(position[0]+offsetx[i],position[1]+offsety[i])
-          if(i!=len(tpoints)-1 and i!=3):
-            plot2+=arrow(r1(tpoints[i]),r1(tpoints[i+1]),color='blue',zorder=5)
-          if(i==3):
-            plot2+=arrow(r1(tpoints[i]),r1(tpoints[i+1]),color='red')
-          plot2+=point([position],color='black',size=50)+text(labels[i],withoffset,fontsize=20,color='black')
-          plot2+=text("$\\Delta \\vec{r}_4=\\vec{r}_{4}-\\vec{r}_{3}$",(-0.8,0.75),color='red',fontsize=20)
-        plot2
-      </sageplot>
-    </image>
-  </figure>
-  <p>
-
-    This leads to an approximation for the length of <m>C</m> given by the sum of the lengths of the vectors <m>\Delta\vr_i = \vr_i-\vr_{i-1}</m>. Using <m>\Delta x_i</m>, <m>\Delta y_i</m>, and <m>\Delta z_i</m> to denote the change in each component, the magnitude of <m>\Delta \vr_i</m> is determined by the distance formula as we saw in the previous chapter:
-    <md>
-      \vecmag{\Delta\vr_i} = \sqrt{\Delta x_i^2 + \Delta y_i^2 + \Delta z_i^2}
-    </md>.
-    The length of the curve can now be approximated by the sum of these lengths, which gives
-    <md>
-      <mrow> L \approx\amp \sum_{i=1}^{n} \vecmag{\Delta\vr_i}</mrow>
-      <mrow>   \approx\amp \sum_{i=1}^{n} \sqrt{(\Delta x_i)^2 + (\Delta y_i)^2 + (\Delta z_i)^2} </mrow>
-    </md>.
-  </p>  
-  <p>
-    Use the slider on <xref ref="arclengthinteract"/> to change the number of segments used in the approximation of the arc length of <m>C</m>. Notice that as the number of segments increases, the difference between the actual length of the curve and the line segments gets smaller. You can also see how the sum of the lengths of the blue segments will approach the true length of the curve, which is approximately <m>6.3286</m>.
-  </p>
-  <figure xml:id="arclengthinteract">
-    <caption>An animation of a curve in space with increasing number of line segments approximating arc length</caption>
-    <image source="./arclengthapprox.gif" component="online">
-    <description><p>An animated  two dimensional plot with an oriented curve from a point <m>P</m> to a point <m>Q</m>. The curve moves up and left from the point <m>P</m>, then turns up and to the right before moving down and right to the point <m>Q</m>. The slider above the plot changes the number of line segments drawn between intermediate points on the oriented curve. Line segments are drawn in blue between intermediate points on the curve. The length of the blue line segments is displayed as an approximation to the true arc length of the oriented curve. </p></description>
-    </image>
-  
-    <!-- <interactive label="interactive-arclength1" platform="sage" width="110%" aspect="1:0.75">
-      <description><p>An interactive two dimensional plot with an oriented curve from a point <m>P</m> to a point <m>Q</m>. The curve moves up and left from the point <m>P</m>, then turns up and to the right before moving down and right to the point <m>Q</m>. The slider above the plot changes the number of line segments drawn between intermediate points on the oriented curve. Line segments are drawn in blue between intermediate points on the curve. The length of the blue line segments is displayed as an approximation to the true arc length of the oriented curve. </p></description>
-      <slate surface="sage">
-        @interact
-        def arclengthdemo(n=slider(1,25,1,default=1,label="Number of Segments")):
-            tpoints=[4-3.5*i/n for i in range(n+1)]
-            r1(t)=((t^2/15+2)*cos(t),(1.5-t/12)*sin(t))
-            plot3=parametric_plot(r1(t),(t,0.5,4),aspect_ratio=1,color='black',thickness=2,axes=False)
-            plot3+=text("$P$",r1(4.1),color="black",fontsize=20)
-            plot3+=text("$Q$",r1(0.4),color="black",fontsize=20)
-            dist=0
-            for i in range(len(tpoints)):
-              position=r1(tpoints[i])
-              plot3+=point([position],color='black',size=50)
-              if(i!=0):
-                plot3+=line([position,oldposition],color="blue")
-                dist+=norm(position-oldposition)
-              oldposition=position
-            plot3+=text("The approximate arc length is "+str(dist.n(digits=5)),(0.5,-0.5),color="black",fontsize=10)    
-            show(plot3)
-      </slate>
-    </interactive> -->
-  </figure>
-  <p>
-    Conceptually, you can use <xref ref="arclengthinteract"/> to see how more intermediate points will give rise to a better estimate for the true length of the curve, but we have not quantified how the approximation changes on a finer scale (step 2 of the CCA). In order to complete step 2 of the CCA, we will need to incorporate steps in our parameter <m>t</m> into this calculation.
-  </p> 
-  <p>  
-    In general, it is easiest to generate the positions <m>\vr_i</m> by evaluating a parameterization at different <m>t</m>-values. We will use <m>\vr(t)=\langle x(t),y(t),z(t)\rangle</m> as a parameterization of <m>C</m> to specify points between <m>P</m> and <m>Q</m>. Specifically, if <m>\vr(t)</m> is a parameterization of <m>C</m> with <m>P=\vr(a)</m> and <m>Q=\vr(b)</m>, we can divide <m>C</m> into <m>n</m> parts given by <m>\vr_i=\vr(t_i)</m> where <m>t_i=a+ i \Delta t</m> with <m>\Delta t= \frac{b-a}{n}</m>. This divides <m>C</m> into parts that correspond to equal steps in the parameter <m>t</m>. (Note that these parts will, in general, <em>not</em> correspond to parts with equal length.)
-  </p>
-  <p>
-    This process leads to a specific approximation used in the classic calculus approach. Since this approximation approaches the actual length as we use smaller and smaller steps in the parameter, we define the arc length as follows:
-  </p>
-  <definition xml:id="def-arclength">
-    <statement>
-      <p>
-        The arc length of <m>C</m>, a curve in space, is given by 
-        <md>
-          L=\lim_{n \rightarrow \infty} \sum_{i=1}^{n} \sqrt{(\Delta x_i)^2 + (\Delta y_i)^2 + (\Delta z_i)^2}
-        </md>
-        where <m>\Delta\vr_i= \vr_i-\vr_{i-1} = \langle \Delta x_i ,\Delta y_i , \Delta z_i \rangle </m> such that <m>\vr_i=\vr(t_i)</m> where <m>t_i=a+ i \Delta t</m> with <m>\Delta t= \frac{b-a}{n}</m>.
-      </p>
-    </statement>
-  </definition>
-  <p>
-    We now write out the second step of the CCA described above more explicitly in order to understand how to efficiently calculate the arc length. Since we want to shrink the step size <m>\Delta t</m> to get better approximations, we now rewrite the approximation to allow us to see how the approximation changes as we consider smaller values of <m>\Delta t</m>. To do this, note that assuming <m>x(t)</m> is differentiable, since <m>x'(t_i)\approx \Delta x_i/\Delta t</m>, we can write that <m>\Delta x_i\approx x'(t_i)\Delta t</m>. This applies equally well for both <m>y</m> and <m>z</m>, so this leads us to
-    <md>
-      <mrow> L \approx\amp \sum_{i=1}^{n} \sqrt{\left(\Delta x_i\right)^2 + \left(\Delta y_i\right)^2 + \left(\Delta z_i\right)^2} </mrow>
-      <mrow>   \approx\amp \sum_{i=1}^{n} \sqrt{\left(x'(t_i)\Delta t\right)^2 + \left(y'(t_i)\Delta t\right)^2 + \left(z'(t_i)\Delta t\right)^2}</mrow>
-      <mrow>\approx\amp  \sum_{i=1}^{n} \sqrt{\left(x'(t_i)\right)^2 + \left(y'(t_i)\right)^2 + \left(z'(t_i)\right)^2} \ \Delta t</mrow>.
-    </md>.
-    This refines the approximation and gives an explicit statment that completes the second step in the classic calculus approach.
-  </p> 
-  <p>  
-    Note that we have set up the approximation as a Riemann sum. In particular, this approximation is a Riemann sum of the function <m>\sqrt{\left(x'(t_i)\right)^2 + \left(y'(t_i)\right)^2 + \left(z'(t_i)\right)^2}</m> which will simplify as <m>\Delta t</m> goes to 0. Thus the limit of the Riemann sum from <xref ref="def-arclength" text="custom">the definition of arc length</xref> gives a definite integral
-    <md>
-      <mrow> L\amp = \lim_{n \rightarrow \infty} \sum_{i=1}^{n} \sqrt{\left(\Delta x_i\right)^2 + \left(\Delta y_i\right)^2 + \left(\Delta z_i\right)^2}</mrow>
-      <mrow> \amp= \lim_{n \rightarrow \infty} \sum_{i=1}^{n} \sqrt{\left(x'(t_i)\right)^2 + \left(y'(t_i)\right)^2 + \left(z'(t_i)\right)^2} \ \Delta t</mrow>
-      <mrow> \amp= \int_a^b  \sqrt{\left(x'(t)\right)^2 + \left(y'(t)\right)^2 + \left(z'(t)\right)^2} \ dt </mrow>
-    </md>.
-    The following theorem summarizes how the definition of arc length can be evaluated as a definite integral using a parameterization.
-  </p>
-  <theorem xml:id="Length-of-a-curve">
-    <title>The length of a curve</title>
-  <p>
-    If <m>\vr(t)</m> parameterizes a curve <m>C</m> on an interval <m>[a,b]</m> for which <m>\vr\, '(t)</m> exists at each point, then the <em>length</em><idx><h>arc length</h></idx> <m>L</m> of <m>C</m>, is given by
-    <md number="yes" xml:id="eq_arclength">
-      L = \int_a^b \vecmag{\vr\, '(t)} \, dt.
-    </md>
-  </p>
-</theorem>
-<p>
-  Note that formula <xref ref="eq_arclength"/> applies to curves in any dimensional space. Moreover, this formula has a natural interpretation: If <m>\vr(t)</m> records the position of a moving object, then <m>\vr\, '(t)=\vecv(t)</m> is the object's velocity and <m>\vecmag{\vr\, '(t)}</m> its speed. Formula <xref ref="eq_arclength"/> says that we can integrate the speed of an object traveling over the curve to find the distance traveled by the object. Thinking in terms of units, if we are measuring distance in meters and time in seconds, the units on <m>\vecmag{\vr\, '(t)}</m> will be meters per second and the units on <m>dt</m> will be seconds. Thus, the units on the integral will be meters, which is exactly what we expect when finding the <em>length</em> of a curve or distance traveled by an object along a curve. This formula is analogous to the formula for <url href="https://activecalculus.org/single/sec-6-1-area.html#sec-6-1-area-6-9">finding the arc length of a graph</url> from single-variable calculus.
-</p>
-<example xml:id="line-arclength" >
-  <p>
-    In this example, we will use a parameterization of a line to compute the arc length of the line between <m>(1,2,3)</m> and <m>(2,0,5)</m>. An easy-to-find parameterization will have the base point <m>(1,2,3)</m> and direction vector given by the difference between our points, <m>\langle 2-1, 0-2, 5-3\rangle = \langle 1,-2,2 \rangle</m>. This leads to a parameterization of the line as <m>\vr(t)=\langle 1,2,3\rangle + t \langle 1,-2,2 \rangle</m>. Notice that with this parameterization, restricting to <m>0\leq t\leq 1</m> gives a domain for <m>\vr(t)</m> for the line segment from <m>(1,2,3)</m> when <m>t=0</m> to <m>(2,0,5)</m> when <m>t=1</m>. Note that the speed of this parameterization is constant, <m>\vecmag{\vr \, '(t)}=\sqrt{1^2+(-2)^2+2^2}=3</m>.
-  </p>
-  <p>
-    We can use <xref ref="Length-of-a-curve"/> to calculate the length of this path.
-    <md> L = \int_a^b \vecmag{\vr\, '(t)} \, dt. =  \int_0^1 3 \, dt= 3</md>. 
-    This example was simple enough that we didn't actually need to use <xref ref="Length-of-a-curve"/> because we had a straight line path which we could have calculated the length of using the distance formula. This example will be revisited in <xref ref="linearclength"/>.
-  </p>
-</example>
- 
-  <activity workspace="1.5in" xml:id="act-VVF-arclength-circle-helix">
-  <introduction>
-    <p>
-      In this activity, we will use parameterizations to find the length of some common curves.
-    </p>
+    </assemblage>
   </introduction>
-  <task>
-    <statement>
-      <p>
-        Parameterize a circle of radius <m>3</m> centered at the origin. Give bounds on the parameter.
-      </p>
-    </statement>
-    <solution>
-      <p>
-        We can parameterize a circle of radius <m>3</m> centered at the origin by <m>\vr_1(t) = \langle 3\cos(t), 3\sin(t) \rangle</m> for <m>t</m> in the interval <m>[0, 2\pi]</m>.
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        Use your parameterization from the previous part in the definite integral of <xref ref="Length-of-a-curve"/> to calculate the circumference of a circle of radius <m>3</m>.
-      </p>
-    </statement>
-    <solution>
-      <p>
-        The circumference of this circle is the length of curve defined by <m>\vr_1(t)</m>, or
-        <md>
-          \int_0^{2\pi} \vecmag{\vr_1\, '(t) } \, dt = \int_0^{2\pi} \sqrt{(-3\sin(t))^2 + (3\cos(t))^2} \, dt = \int_0^{2\pi} 3 \, dt = 2 \pi \cdot 3= 6\pi
-        </md>
-        as expected.
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        Find the exact length of the spiral defined by <m>\vr(t) = \langle 3\cos(t), 3\sin(t), t \rangle</m> on the interval <m>[0,2\pi]</m>.
-      </p>
-    </statement>
-    <solution>
-      <p>
-        The length of curve defined by <m>\vr</m> on the interval <m>[0,2 \pi]</m> is
-        <md>
-          \int_0^{2\pi} \vecmag{\vr'(t)} \, dt = \int_0^{2\pi} \sqrt{(-3\sin(t))^2 + (3\cos(t))^2 + 1^2} \, dt = \int_0^{2\pi} \sqrt{10} \, dt = 2 \pi \sqrt{10}
-        </md>.
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        Explain why your result for the length of the spiral is larger than the circumference of the circle of the same radius.
-      </p>
-    </statement>
-  </task>
-  <conclusion>
+  <subsection>
+    <title>Introduction</title>
     <p>
-      Notice here that while we focused on the circle of radius <m>3</m>, changing to the more general radius of <m>R</m> for the circle gives a parameterization of <m>\langle R\cos(t),R\sin(t)\rangle</m> with <m>0\leq t\leq 2\pi</m>. The work to use the arc length integral to find the circumference of this circle requires only small modifications to the work you did in this activity.
+      In the previous sections, we introduced vector-valued functions, which provided us with a useful tool for thinking about curves in three-dimensional space. We have also seen how the calculus operations of limits, derivatives, and integrals apply to these functions. In single-variable calculus, you likely learned that displacement (net change in position) and total distance traveled for an object moving in one-dimension will not be the same if the object changes direction. For motion along a curve in two or more dimensions, we have a similar distinction. For instance, consider the curve in <xref ref="arclength1"/>.
     </p>
-  </conclusion>
-</activity>
- 
-<p>
-  <xref ref="ex-VVF-arclength-fn" text="type-local"/> will apply <xref ref="def-arclength"/> and <xref ref="Length-of-a-curve"/> to arrive at a formula for the length of a graph given by <m>y=f(x)</m> that may be familiar from single-variable calculus courses.   
-</p>
-</subsection>
-<subsection>
-  <title>Moving with Unit Speed</title>
-  <p>
-    In <xref ref="act-VVF-arclength-circle-helix"/>, we considered parameterizations of a circle and a helix. The computation of the arc length in these problems was made easier by the fact that the speed of an object with motion described by the parameterizations used did not depend on the time <m>t</m>. That is, the speed of an object moving according to the parameterization was <em>constant</em>. Moving with constant speed is always feasible. For example, we can set our self-driving car to move at a constant speed of 60 miles per hour, and the car then moves with constant speed. (Of course, this is probably only recommended on a road where no obstacles or other vehicles will appear.) However, finding a parameterization with constant speed may involve some complex algebra, as we will see while working through this section.
-  </p>
-  <p>
-    We will focus on finding a parameterization with unit speed. That is, one for which <m>\vecmag{\vecv(t)} = \vecmag{\vr\, '(t)} = 1</m> for all values of <m>t</m>. We call such a parameterization a <term>unit speed parameterization</term> of the curve. The key idea involves recognizing that, in general, distance along the curve is not the same as the parameter being used. If an object moves with constant speed one, then the numerical value of the distance it travels <em>is</em> the numerical value of the time elapsed. For example, if you walk at exactly 1 meter per second for 47 seconds, how far have you gone? If you walk at exactly 1 meter per second, how long will it take you to travel 47 meters? The answer to both is 47 but the units are different. Remember that we do not have to walk in a straight line (i.e., with constant direction) to keep speed constant.
-  </p>
-  <p>
-    As a more concrete illustration of this idea, consider the curve defined by the parabola <m>y = x^2/2</m> with <m>x\in[0,2]</m>. We can parameterize this curve by <m>\vr(t) = \langle t, t^2/2\rangle</m> for <m>t\in[0,2]</m>. <xref ref="F_9_8_parametrization"/> shows a plot of this parabola with equally-spaced points in the parameter <m>t</m> on the left. You can see in the plot on the left that equally-spaced points based on parameter values are <em>not</em> separated by equal distances along the curve. On the right, however, the points are equally-spaced by arc length. By this we mean that the distance <em>along the curve</em> between the point labeled <m>s=0.5</m> and the point labeled <m>s=1.0</m> is <m>0.5</m>. Similarly, the distance along the curve between the point labeled <m>s=0.5</m> and the point labeled <m>s=2.5</m> is <m>2</m>. For this reason, a unit speed parameterization is also often called a <term>parameterization by arc length</term>.
-  </p>
-  <figure xml:id="F_9_8_parametrization">
-    <caption>A plot of <m>y = x^2/2</m> with <m>x\in[0,2]</m> with points equally spaced in the parameter value (on left) and in arc length (on right)</caption>
-    <image width="100%" source="fig_9_8_param">
-      <description><p>A two dimensional plot with the coordinates between 0 and 2. A parabola opening toward the top of the plot is shown in blue with vertex at the origin and going through the point <m>(2,2)</m>. Intermediate points are shown for <m>t=0,0.5,1,1.5,2</m> on the left and are not equally spaced on the curve. Equally spaced intermediate points are shown on the right and are labeled <m>s=0,0.5,1,,1.5,2,2.5</m>. </p></description>
-  </image>
-  </figure>
-  <aside>
-    <title>Terminology</title>
-    <p>
-      Many other textbooks will refer to the unit speed parameterization of a curve as the arc length parameterization. Conceptually, we motivated this parameterization by wanting to move with a constant speed of 1, which is why we have opted to use the name <q>unit speed parameterization</q>. After seeing the motivation for wanting to move with unit speed, you can see the correspondence between the arc length and the parameter necessary to give this new description.
-    </p>
-  </aside>
-  <p>
-    In many ways, a parameterization with unit speed is a natural parametrization. Consider an interstate highway cutting across a state. One way to parametrize the curve defined by the highway is to drive along the highway and record our position at every time <m>t</m>, thus creating a function <m>\vr(t)</m>. If we encounter an accident or road construction, however, this parametrization might not be at all relevant to another person driving the same highway. A parameterization using unit speed is like using the mile markers on the side of the road to specify our position on the highway. If we know how far we've traveled along the highway, we know exactly where we are. Another way to think about this is that by driving at exactly one mile per hour, we can put mile markers down every hour.
-  </p>
-
-  <example xml:id="linearclength">
-    <p>
-      In this example, we look at a linear path and explore how to write a parameterization that moves with unit speed. We will look at the parameterization of the line through <m>(1,2,3)</m> and <m>(2,0,5)</m>. We are using these values to make the calculations less abstract but there is nothing special about these values and the methods will work for any linear parameterization. In <xref ref="line-arclength"/>, we calculate that the length of the path of the parameterization in this case is 3.
-    </p>
-    <p>
-      We want to convert this to a parameterization with unit speed. To think of this another way, we are aiming to have the parameter value when we reach the point <m>(2,0,5)</m> be equal to the distance from the base point <m>(1,2,3)</m>. This will mean we seek a parameterization <m>\vr_1(s)</m> where the domain <m>0\leq s\leq 3</m> corresponds to the line segment from <m>(1,2,3)</m> to <m>(2,0,5)</m>. The speed of our original parameterization is
-      <md>\vecmag{\vr\, '(t)}=\vecmag{\frac{d\vr}{dt}}=\vecmag{\langle 1,-2,2\rangle}=\sqrt{9}=3</md>.
-      This means that we need to adjust our parameterization to travel <m>3</m> times slower, which can be accomplished by replacing <m>t</m> in our parameterization with <m>s=t/3</m>. In other words, we adjust the parameter used to make sure the speed with respect to the new parameter will be one. This adjustment is easy to do because the amount we needed to change the parameter did not change at different times.
-    </p> 
-    <p>
-      Our proposed unit speed parameterization is <md>\vr_1(s)= \vr\left(\frac{t}{3}\right) \langle 1,2,3\rangle + \left(\frac{t}{3}\right) \langle 1,-2,2 \rangle</md>. Computing the speed here gives
-      <md>\vecmag{\vr_1(s)}=\vecmag{\frac{1}{3}=\langle 1,-2,2\rangle}=\frac{\sqrt{9}}{3}=1</md>.
-      Algebraically, we can describe this change by thinking of <m>\vr(t)</m> as the <q>old</q> parameterization with parameter <m>t</m>, and we aim to replace <m>t</m> with a function <m>s(t)</m> so that <m>\vecmag{\vr_1\, '(s(t))}=1</m> for all <m>t</m>. For this linear path, the choice of <m>s(t) = t/3</m> means that applying the chain rule to <m>\vecmag{\vr_1\, '(s)}</m> gives
-      <md number="yes" xml:id="unitspeedidea">\vecmag{\vr_1\, '(s(t))}= \vecmag{\frac{d\vr}{ds}} \left\vert{\frac{ds}{dt}}\right\vert=3 \frac{1}{3} =1</md>.
-    </p>
-    <!-- <p>
-      
-      For our first path, we will consider the linear path given by starting at the point <m>(x_0,y_0,z_0)</m> when <m>t=a</m> and going to the point <m>(x_1,y_1,z_1)</m> when <m>t=b</m>. This line will be described by the parameterization <m>\vr(t) = \langle x_0+\frac{t-a}{b-a}(x_1-x_0),y_0+\frac{t-a}{b-a}(y_1-y_0),z_0+\frac{t-a}{b-a}(z_1-z_0) \rangle </m>. This parameterization will have speed 
-      <md>\Vert \vr'(t)\Vert = \sqrt{(\frac{x_1-x_0}{b-a})^2+(\frac{y_1-y_0}{b-a})^2+(\frac{z_1-z_0}{b-a})^2} </md>
-      Note that the speed of this parameterization is constant, so for simplicity we will call this constant speed <m>v_{line}</m>.
-    </p>
-    <p>
-      In order to change this parameterization to move with speed 1, we will need to travel <m>v_{line}</m> times slower, which can be accomplished by replacing <m>t</m> in our parameterization with <m>\frac{t}{v_{line}}</m>. 
-    </p>
-    <p>
-      Algebraically, we can characterize this change by thinking of <m>\vr(u)</m> as the <q>old</q> parameterization with parameter <m>u</m> and we are looking to replace <m>u</m> with some function <m>\alpha(t)</m> so that <m>\Vert \vr'(t)\Vert=1</m> for all <m>t</m>. In our linear path case, our choice of <m>\alpha(t) = \frac{t}{v_{line}}</m> meant that applying the chain rule to <m>\Vert \vr'(t)\Vert</m> gives
-      <md>\Vert \vr(\alpha(t)) \Vert= \left\Vert \frac{d\vr}{du}\right\Vert \left\vert\frac{d\alpha}{dt}\right\vert=v_{line} \frac{1}{v_{line}} =1</md>
-    </p> -->
-  </example>
-  <!-- TODO Come up with a valid way to be able to xref back to this in the curvature section. -->
-  <p xml:id="coordchangetounitspeed">
-    The left part of equation <xref ref="unitspeedidea"/> shows the important idea needed to find a unit speed parameterization: we can adjust the speed of the parameterization. This requires that we pick a transformation <m>s(t)</m> that satisfies
-    <md>\vecmag{\frac{d\vr}{ds}} \left\vert\frac{ds}{dt}\right\vert =1</md>.
-    Algebraically, this is <alert>very</alert> difficult to write out in closed form. However, it will be possible because the arc length traveled as a function of the parameter cannot decrease. If we make a two-dimensional plot with the parameter value on the horizontal axis and the arc length traveled on the vertical axis, then we have a graph that passes the horizontal line test. This means that this function has an inverse! An example of this kind of plot is shown in <xref ref="arclengthplot"/>. The point highlighted on the graph indicates that at the parameter value <m>t=4</m>, the arc length from the point with <m>t=0</m> (or the distance traveled by an object following the curve from <m>t=0</m> to <m>t=4</m>) is approximately <m>48.134</m>. In other words, when finding a parameterization by arc length or unit speed parameterization, we will need to arrive at the same point on the curve when the parameter value is <m>48.134</m>.
-  </p>
-  
-  <!--The figure below can be changed to be anything we want but I wanted something that showed some variation in speed. The other examples that can be referenced are (cos(t),sin(t),cos(2*t)) xml:id="vvf-example1" or (-2*sin(2*t),2*cos(t),1-1/(1+t)) xml:id="act-vvf-calc-position" -->
-
-  <figure xml:id="arclengthplot">
-    <caption>A plot of the arc length traveled as a function of the parameter value to that point for <m>\vr(t)=\langle 3t\cos(4t)\sin(3-2t),t-\cos(2+t)\rangle</m></caption>
-    <image width="60%"> <!--source="/line_int_defn3"-->
-      <description><p>Axes for the first quadrant. The horizontal axis is labeled with time <m>t</m> and the vertical axis is labeled arc length <m>s</m>. The graph depicts a function that starts at the origin and increases, although the rate of increase varies. There is also a point identified on the graph with <m>t</m>-coordinate <m>4</m> and <m>s</m>-coordinate approximately <m>48</m>. Dashed lines go from the axes to this point. </p></description>
-      <sageplot label="line-arclengthplot">
-        var('t,x')
-        r2(t)=(3*t*cos(4*t)*sin(3-2*t),t-cos(2+t))
-        speed(t)=norm(diff(r2,t))
-        points=[]
-        ps=0
-        N=500
-        for i in range(1,N):
-          a=i/N*5
-          ns=n(speed(a)*5/N+ps)
-          points.append([a,ns])
-          ps=ns
-        plot4=scatter_plot(points,markersize=2,axes_labels=["$t$","Arc length $s$"])
-        p_graph = point2d(points[399],size=40,color='blue')
-        plot4+=p_graph
-        plot4+=line2d([(4,0),tuple(points[399])],color='gray',linestyle='--')
-        plot4+=line2d([(0,points[399][1]),tuple(points[399])],color='gray',linestyle='--')
-        plot4
-      </sageplot>
-    </image>
-  </figure>
-  <p>
-    In the next example, we will work through how to transform a parameterization with variable speed into one that has unit speed.
-  </p>
-  <example xml:id="ex-VVF-find-arclength-fn">
-    <p>
-      In this example, we will consider the curve <m>C</m> parameterized by
-      <md>
-        \vr(t) = \left\langle t^2, \frac{8}{3}t^{3/2}, 4t \right\rangle
-      </md>
-      for <m>t \geq 0</m>. Our goal is to find a unit speed parameterization of <m>C</m>. The first step is to find the speed of our current parameterization:
-      <md>
-        <mrow>\vecmag{\vr\, '(t)} \amp =  \sqrt{\left(x'(t)\right)^2 + \left(y'(t)\right)^2 +\left(z'(t)\right)^2} </mrow>
-        <mrow>\amp =  \sqrt{\left(2t\right)^2 + \left(4t^{1/2}\right)^2 + \left(4\right)^2} </mrow>
-        <mrow>\amp =  \sqrt{4t^2 + 16t + 16} </mrow>
-        <mrow>\amp =  \sqrt{(2t+4)^2} </mrow>
-        <mrow>\amp = 2t+4 </mrow>
-      </md>.
-      An important element of this example is that our speed is not constant but still algebraically easy enough to work with for later calculations. Note that because we have stated that <m>t \geq 0</m> we only need to consider the positive square root calculation. 
-    </p>
-    <p>
-      Next, we will calculate <m>s(a)</m>, the arc length traveled from <m>t=0</m> to <m>t=a</m> along the curve <m>C</m> in order to help us figure out how to transform our parameterization into one with unit speed. We use <xref ref="Length-of-a-curve"/> to compute the arc length of <m>C</m> as <m>t</m> goes from <m>0</m> to <m>a</m>. 
-      <md>
-        <mrow>s(a) \amp = \int_{0}^a \sqrt{\left(x'(t)\right)^2 + \left(y'(t)\right)^2 +\left(z'(t)\right)^2} \, dt</mrow>
-        <mrow>\amp = \int_0^a 2t+4 \, dt</mrow>
-        <mrow>\amp = \left(t^2+4t\right)\restrict{0}{a}</mrow>
-        <mrow>\amp = a^2+4a</mrow>
-      </md>
-      This computation shows us that the arc length traveled from <m>t=0</m> to <m>t=a</m> along the curve <m>C</m> is <m>a^2+4a</m>. Remember that we want to transform our parameterization to have unit speed, which will mean that the arc length up to a point and the parameter value corresponding to that point will be the same value. We want to state a function that has an input of arc length along the curve <m>C</m> and outputs the time at which the original parameter reaches that location. In other words, we want the inverse function of <m>s(a)=a^2+4a</m>, because the output of <m>s(a)</m> is arc length up to the point corresponding to the parameter value <m>a</m>. In <xref ref="fig-arclength-inverse"/>, we show the graph of the function <m>s(a)</m>.
-    </p>
-    <figure xml:id="fig-arclength-inverse">
-      <caption>The arc length function for the curve <m>\vr(t)</m></caption>
-      <image width="51%">
+    <figure xml:id="arclength1">
+      <caption>A curve <m>C</m> from the point <m>P</m> to the point <m>Q</m></caption>
+      <image width="60%">
         <description>
-          <p>The graph of an increasing curve in the first quadrant. The horizontal axis is labeled <m>t</m> and the vertical axis is labeled <m>s</m>. A point on the graph is identified and labeled <m>(a,s(a))</m>. Vertical and horizontal dashed lines from this point to the axes are included as well.
+          <p>
+            An oriented curve from a point <m>P</m> to a point <m>Q</m>. The curve moves up and left from the point <m>P</m>, then turns up and to the right before moving down and right to the point <m>Q</m>.
           </p>
         </description>
-        <prefigure xmlns="https://prefigure.org" label="img-arclength-inverse">
-          <diagram dimensions="(300,300)" margins="5">
-            <definition>f(x)=x^2+4*x</definition>
-            <definition>a = 1.35</definition>
-            <coordinates bbox="(-0.5,-2,3,20)">
-              <grid-axes xlabel="t" ylabel="s"/>
-              <line endpoints="((a,0),(a,f(a)))" stroke="gray" dash="9 9"/>
-              <line endpoints="((0,f(a)),(a,f(a)))" stroke="gray" dash="9 9"/>
-              <graph function="f" domain="(0,3)"/>
-              <point p="(a,f(a))" alignment="e">
-                <m>(a,s(a))</m>
-              </point>
-            </coordinates>
-          </diagram>
-        </prefigure>        
+        <sageplot label="line-arclength1">
+          tpoints=[4,0.5]
+          offsetx=[0.1,0.2]
+          offsety=[-0.2,-0.2]
+          labels=["$P$","$Q$"]
+          var('t');
+          r1(t)=((t^2/15+2)*cos(t),(1.5-t/12)*sin(t))
+          plot1=parametric_plot(r1(t),(t,0.5,4),aspect_ratio=1,color='black',thickness=2,axes=False)
+          for i in range(len(tpoints)):
+            position=r1(tpoints[i])
+            withoffset=(position[0]+offsetx[i],position[1]+offsety[i])
+            plot1+=point([position],color='black',size=50)+text(labels[i],withoffset,fontsize=20,color='black')
+          plot1
+        </sageplot>
       </image>
-
     </figure>
     <p>
-      Since <m>a \geq 0</m>, we can solve the equation <m>s = a^2+4a</m> (or <m>a^2+4a-s=0</m>) for <m>a</m> to obtain <m>a(s) = \frac{-4 +\sqrt{16+4s}}{2} = -2 + \sqrt{4+s}</m>. Note again that by restricting to positive parameter values, we only need to consider one solution. Another way of thinking about this is that the point labeled <m>(a,a^2+4a)</m> in <xref ref="fig-arclength-inverse"/> could also be labeled <m>(-2+\sqrt{4+s},s)</m>.
+      Remember that <xref ref="Distance-formula" text="custom">the distance between two points in space</xref> is given by
+      <md>
+        \vert{PQ}\vert = \sqrt{(x_1-x_0)^2 + (y_1-y_0)^2 + (z_1-z_0)^2}
+      </md>.
+      However, if this curve is a portion of a road on which we drive a car, the distance traveled as measured by the change in the car's odometer value from point <m>P</m> to point <m>Q</m> will be different than the straight-line distance <m>\vert PQ\vert</m> calculated by the distance formula. You likely saw how to calculate the length of a portion of a curve <m>y=f(x)</m> in your <url href="https://activecalculus.org/single/sec-6-1-area.html" visual="activecalculus.org/single/sec-6-1-area.html">single-variable calculus class</url>. In this section, we will use the idea of vector-valued functions to find the lengths of a larger family of curves.
     </p>
+    <exploration workspace="1.5in" xml:id="PA-arclength">
+      <introduction>
+        <p>
+          In <xref ref="PA-VVF-Plotting"/> and <xref ref="PA-VVF-Calculus"/> we saw how the position reported by the location tracking system (LTS) of a self-driving car corresponds to a vector-valued function that describes the location of the car at a given time. We want to relate the location at different times to properties about how the car is being driven. In order to attract investors and drive shareholder value in <em>Steer Clear</em>, you decide to use the location tracking system's output to build a customized navigation and telemetry tool for a self-driving car. The first element you will need to build is a way to use the LTS output to calculate how far the car has driven in a given time.
+        </p>
+      </introduction>
+      <task xml:id="PA-arclength1">
+        <statement>
+          <p>
+            In your testing center (an abandoned parking garage), you drive your car around different levels of your testing center and note that the LTS recorded that the car had coordinates of <m>\langle 10,-5,0\rangle</m> at <m>t=0</m> and <m>\langle -8,10,12\rangle</m> at <m>t=30</m> seconds. The units on each component of the coordinate vectors are meters. What is the distance between initial (<m>t=0</m>) and final (<m>t=30</m>) positions of the car? This distance is the length of the <em>displacement</em> vector of your total trip.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            We use the distance formula to compute this the difference between these locations:
+            <md>
+              \vecmag{\langle -8,10,12\rangle -\langle 10,-5,0\rangle }= \sqrt{18^2+15^2+12^2}=sqrt{693}\approx 26.32
+            </md>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Do you think the distance the car actually traveled is greater than, less than, or exactly the same as your answer to <xref ref="PA-arclength1" text="type-local"/>? Write a couple of sentences to explain your reasoning.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            The actual distance traveled is likely larger than the distance between the final and initial locations. Distance is measured using a straight line, which is the shortest distance between two points.
+          </p>
+        </solution>
+      </task>
+      <task xml:id="PA-arclength3">
+        <statement>
+          <p>
+            In order to get more information for your telemetry system, you decide to pull the location data from your drive up the parking ramp every 10 seconds. The LTS gives the following data:
+            <ul>
+              <li><m>\langle 10,-5,0\rangle</m> at <m>t=0</m></li>
+              <li><m>\langle 6,0,6 \rangle</m> at <m>t=10</m></li>
+              <li><m>\langle -10,2,10\rangle</m> at <m>t=20</m></li>
+              <li><m>\langle -8,10,12\rangle</m> at <m>t=30</m></li>
+            </ul>
+            Calculate the distance between successive times and estimate how far your car went on the drive up the parking ramp.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            We can calculate the distances between each point and sum them to get an estimate for the distance traveled.
+            <md>
+              \sqrt{4^2+5^2+6^2}+\sqrt{16^2+2^2+4^2}+\sqrt{2^2+8^2+2^2}=\sqrt{77}+\sqrt{276}+\sqrt{72}\approx 33.87
+            </md>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Do you think your estimate from <xref ref="PA-arclength3" text="type-local"/> is greater than, less than, or equal to the actual distance traveled? Write a couple of sentences to explain your reasoning.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            The result here is less than the actual distance traveled. Distance is measured using a straight line, which is the shortest distance between two points. If we considered the intermediate points, the same argument as before applies to each segment and thus the sum of the segments.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            You look into the documentation on your location tracking system and see that you can specify how often the software will output location data. You decide that getting the location every half second seems like a good idea. How many data points will that correspond to for your drive up the ramp? Write a couple of sentences to describe what steps you would take with this new location data to calculate a better estimate on the distance traveled by your car. How might you go about finding the <em>exact</em> distance traveled by your car?
+          </p>
+        </statement>
+        <solution>
+          <p>
+            There will be 61 data points in the output of the LTS, which will give us 60 segments that we can calculate the linear distance between the initial and final points. We will sum the distances of these intermediate segments to get a better estimate of the distance traveled by the vehicle. We can continue to look at smaller and smaller time scales, but we should see that our measurements will be converging to the actual distance traveled along the path taken in the test drive. These smaller time steps will involve more segments but each segment will be a smaller distance.
+          </p>
+        </solution>
+      </task>
+    </exploration>
+  </subsection>
+  <subsection>
+    <title>Arc Length</title>
     <p>
-      Let's take a moment to further discuss the relationship between our two functions and their composition. The original parameterization <m>\vr(t)</m> has inputs of parameter values (<m>t</m>) and outputs corresponding to locations on our curve <m>C</m>. The function value <m>s(a)</m> gives the arc length along <m>C</m> from <m>t=0</m> to <m>t=a</m>, so the inputs to this function are parameter values and the outputs are arc lengths. The new function <m>a(s)</m> is the inverse of <m>s</m>, and thus its input is arc length. (Specifically, the input is the arc length traveled from <m>t=0</m> to <m>t=a</m> along the curve <m>C</m>.) The output from <m>a(s)</m> is a parameter value of the original parameterization corresponding to when the arc length is <m>s</m>.  
+      The central question we want to answer in this section is <q>Given a curve <m>C</m> from <m>P</m> to <m>Q</m>, what is the length of <m>C</m>?</q> We will answer this question for well-behaved curves by applying the <xref ref="CCA" text="custom">classic calculus approach</xref> to the ideas you investigated in the Preview Activity. For step 1 of the CCA, we approximate the length of the curve <m>C</m> by computing the length of line segments between points on <m>C</m>. We will call these intermediate points <m>\vr_0,\vr_1,...,\vr_n</m>. Remember that we are specifying location using vectors graphed in standard position. Using vectors to specify position means that the corresponding line segments between successive positions can be represented by the vector difference <m>\Delta\vr_i = \vr_{i}-\vr_{i-1}</m>.
     </p>
-    <p>
-      We can now compose our result of <m>a=-2+\sqrt{4+s}</m> with the original parameterization to get our unit speed parameterization. Specifically, we claim that <m>\vr(a(s))</m> will be a unit speed parameterization. Remember that a unit speed parameterization of a curve is equivalent to the idea that <q>parameter value = time elapsed = arc length traveled</q>. 
-    </p>
-    <p>  
-      The parameterization <m>\vr(a(s))</m> is a unit speed parameterization because the parameter <m>s</m> <em>is</em> the amount of arc length traveled. In terms of the mile marker analogy, the value of <m>s</m> is the value you see on the mile marker. The input of the composition <m>\vr(a(s))</m> will be the arc length traveled. The <q>inner</q> function, <m>a(s)</m>,  outputs the parameter value <em>of the original parameterization</em> where that arc length is achieved. (Keep in mind <xref ref="fig-arclength-inverse"/>, which illustrates the inverse relationship between <m>a</m> and <m>s</m>.) This means that <m>\vr(a(s))</m> outputs the location on <m>C</m> where an arc length of <m>s</m> is achieved. 
-      <!-- A visualization of these relationships is shown in <xref ref="unitspeeddiagram"/>. -->
-    </p>
-    <p>
-      To illustrate the concepts of the previous paragraph concretely, we return to the algebra of our problem. For our example, the composition <m>\vr(a(s))</m> gives the following as the unit speed parameterization:
-      <md>\vr_{1}(s)=\left\langle \left(-2 + \sqrt{4+s}\right)^2, \frac{8}{3}\left(-2 + \sqrt{4+s}\right)^{3/2}, 4\left(-2 + \sqrt{4+s}\right) \right\rangle</md>.
-      <xref ref="ex-VVF-verify-unit" text="type-local"/> asks you to compute the speed of <m>\vr_1(s)</m> to verify that the speed is in fact <m>1</m> for all values of <m>s</m>.
-    </p>
-    <p>
-      The crucial step, both algebraically and conceptually, in our work was the inverse function of <m>s(a)</m>, which was relatively simple for this example. In general, this can be difficult to write out explicitly.
-    </p>
-  </example>
-  <p>
-    These examples illustrate a general method for finding a unit speed parameterization. Evaluating an arc length integral <em>and</em> finding the formula for the inverse of a function can each be difficult. Although this process is always theoretically possible, it is frequently not practical to parameterize a curve in terms of arc length. However, we can guarantee that such a parameterization exists, and this observation plays an important role in the next section.
-  </p>
-
-</subsection>
-<subsection xml:id="driverroad">
-  <title>The Driver or The Road?</title>
-  <p>
-    In <xref ref="driver_road_act"/>, we will look at several measurements as we consider different drivers completing one lap around the track seen in <xref ref="racetrack_plot"/>.
-  </p>
-  <figure xml:id="racetrack_plot">
-    <!-- TODO These plots are really not awesome. -->
-    <caption>A plot of a racetrack with scale in meters</caption>
-    <image width="60%">
-      <description><p>A plot of the a race track with a long straightaway, followed by a gentle curve, then several back and forth turns and another gentle turn.</p></description>
-      <sageplot variant="3d" label="racetrack-interact">
-        var('t')
-        r2(t)=((3 + 2*sin(t))*cos(t), (3 - ((t - 2)*sin(4*t)))*sin(t), 1/30*t^2 *sin(3*t))
-        tval=2.5
-        rescale=1/3
-        pos=r2(tval)
-        plot5=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=2,axes=False)
-        plot5+=sphere(pos,color="black",size=0.15,viewpoint=[[-0.0028,-0.3535,-0.9354],179.16])
-        plot5
-      </sageplot>
-    </image>
-    <!-- <sidebyside>
-      <image width="45%" source="racetrack1.png">
-        <description><p>A plot of the a race track with a long straightaway, followed by a gentle curve, then several back and forth turns and another gentle turn.</p></description>
+    <figure xml:id="arclength2">
+      <caption>A curve <m>C</m> oriented from the point <m>P</m> to the point <m>Q</m> split into <m>6</m> parts with endpoints <m>\vr_0,\vr_1,...,\vr_6</m></caption>
+      <image width="60%">
+        <description>
+          <p>
+            An oriented curve from a point <m>P</m> to a point <m>Q</m>. Point <m>P</m> is labeled as <m>\vr_0</m> and point <m>Q</m> is labeled as <m>\vr_n</m>. There are five intermediate points drawn as well as vectors connecting consecutive intermediate points. The vector from <m>\vr_{3}</m> to <m>\vr_4</m> is labeled <m>\Delta\vr_4 = \vr_4-\vr_{3}</m>.
+          </p>
+        </description>
+        <sageplot label="line-arclength2">
+          tpoints=[4,3.5,3,2.5,1.5,1,0.5]
+          offsetx=[0.1,-0.2,-0.25,0,0,0,0.2]
+          offsety=[-0.2,-0.1,0.1,0.3,0.3,0.3,-0.2]
+          labels=["$P=\\vec{r}_0$","$\\vec{r}_1$","$\\vec{r}_2$","$\\vec{r}_3$","$\\vec{r}_{4}$","$\\vec{r}_{5}$","$Q=\\vec{r}_{6}$"]
+          var('t');
+          r1(t)=((t^2/15+2)*cos(t),(1.5-t/12)*sin(t))
+          plot2=parametric_plot(r1(t),(t,0.5,4),aspect_ratio=1,color='black',thickness=2,axes=False)
+          for i in range(len(tpoints)):
+            position=r1(tpoints[i])
+            withoffset=(position[0]+offsetx[i],position[1]+offsety[i])
+            if(i!=len(tpoints)-1 and i!=3):
+              plot2+=arrow(r1(tpoints[i]),r1(tpoints[i+1]),color='blue',zorder=5)
+            if(i==3):
+              plot2+=arrow(r1(tpoints[i]),r1(tpoints[i+1]),color='red')
+            plot2+=point([position],color='black',size=50)+text(labels[i],withoffset,fontsize=20,color='black')
+            plot2+=text("$\\Delta \\vec{r}_4=\\vec{r}_{4}-\\vec{r}_{3}$",(-0.8,0.75),color='red',fontsize=20)
+          plot2
+        </sageplot>
       </image>
-      <image width="45%" source="racetrack2.png">
-        <description><p>A plot of the a race track with a long straightaway, followed by a gentle curve, then several back and forth turns and another gentle turn from the side which shows how the racetrack changes elevation along the circuit.</p></description>
-  </image>
-    </sidebyside> -->
-  </figure>
-  <p>
-    All of the drivers are going the same way around the track, all start at the same location at <m>t=0</m>, all complete one lap of the track, and all of the cars have perfect grip of the road (the race cars are never sliding). The picture of the racetrack above is given so you have an example to help you think about the tasks in this problem, not because any particular feature of the track needs to be considered for the following activity.
-  </p>
-   
-  <activity workspace="1.5in" xml:id="driver_road_act">
-    <title>Is it a property of the driver or the road?</title>
-    <introduction>
+    </figure>
+    <p>
+      This leads to an approximation for the length of <m>C</m> given by the sum of the lengths of the vectors <m>\Delta\vr_i = \vr_i-\vr_{i-1}</m>. Using <m>\Delta x_i</m>, <m>\Delta y_i</m>, and <m>\Delta z_i</m> to denote the change in each component, the magnitude of <m>\Delta \vr_i</m> is determined by the distance formula as we saw in the previous chapter:
+      <md>
+        \vecmag{\Delta\vr_i} = \sqrt{\Delta x_i^2 + \Delta y_i^2 + \Delta z_i^2}
+      </md>.
+      The length of the curve can now be approximated by the sum of these lengths, which gives
+      <md>
+        <mrow> L \approx\amp \sum_{i=1}^{n} \vecmag{\Delta\vr_i}</mrow>
+        <mrow>   \approx\amp \sum_{i=1}^{n} \sqrt{(\Delta x_i)^2 + (\Delta y_i)^2 + (\Delta z_i)^2} </mrow>
+      </md>.
+    </p>
+    <p>
+      Use the slider on <xref ref="arclengthinteract"/> to change the number of segments used in the approximation of the arc length of <m>C</m>. Notice that as the number of segments increases, the difference between the actual length of the curve and the line segments gets smaller. You can also see how the sum of the lengths of the blue segments will approach the true length of the curve, which is approximately <m>6.3286</m>.
+    </p>
+    <figure xml:id="arclengthinteract">
+      <caption>An animation of a curve in space with increasing number of line segments approximating arc length</caption>
+      <interactive label="interactive-arclength1" platform="doenetml">
+        <slate surface="doenetml"><xi:include parse="text" href="./interacts/DN-Arclength.txt"/></slate>
+        <description>
+          <p>
+            An animated two dimensional plot with an oriented curve from a point <m>P</m> to a point <m>Q</m>. The curve moves up and left from the point <m>P</m>, then turns up and to the right before moving down and right to the point <m>Q</m>. The slider above the plot changes the number of line segments drawn between intermediate points on the oriented curve. Line segments are drawn in blue between intermediate points on the curve. The length of the blue line segments is displayed as an approximation to the true arc length of the oriented curve.
+          </p>
+        </description>
+      </interactive>
+    </figure>
+    <p>
+      Conceptually, you can use <xref ref="arclengthinteract"/> to see how more intermediate points will give rise to a better estimate for the true length of the curve, but we have not quantified how the approximation changes on a finer scale (step 2 of the CCA). In order to complete step 2 of the CCA, we will need to incorporate steps in our parameter <m>t</m> into this calculation.
+    </p>
+    <p>
+      In general, it is easiest to generate the positions <m>\vr_i</m> by evaluating a parameterization at different <m>t</m>-values. We will use <m>\vr(t)=\langle x(t),y(t),z(t)\rangle</m> as a parameterization of <m>C</m> to specify points between <m>P</m> and <m>Q</m>. Specifically, if <m>\vr(t)</m> is a parameterization of <m>C</m> with <m>P=\vr(a)</m> and <m>Q=\vr(b)</m>, we can divide <m>C</m> into <m>n</m> parts given by <m>\vr_i=\vr(t_i)</m> where <m>t_i=a+ i \Delta t</m> with <m>\Delta t= \frac{b-a}{n}</m>. This divides <m>C</m> into parts that correspond to equal steps in the parameter <m>t</m>. (Note that these parts will, in general, <em>not</em> correspond to parts with equal length.)
+    </p>
+    <p>
+      This process leads to a specific approximation used in the classic calculus approach. Since this approximation approaches the actual length as we use smaller and smaller steps in the parameter, we define the arc length as follows:
+    </p>
+    <definition xml:id="def-arclength">
+      <statement>
+        <p>
+          The arc length of <m>C</m>, a curve in space, is given by
+          <md>
+            L=\lim_{n \rightarrow \infty} \sum_{i=1}^{n} \sqrt{(\Delta x_i)^2 + (\Delta y_i)^2 + (\Delta z_i)^2}
+          </md>
+          where <m>\Delta\vr_i= \vr_i-\vr_{i-1} = \langle \Delta x_i ,\Delta y_i , \Delta z_i \rangle </m> such that <m>\vr_i=\vr(t_i)</m> where <m>t_i=a+ i \Delta t</m> with <m>\Delta t= \frac{b-a}{n}</m>.
+        </p>
+      </statement>
+    </definition>
+    <p>
+      We now write out the second step of the CCA described above more explicitly in order to understand how to efficiently calculate the arc length. Since we want to shrink the step size <m>\Delta t</m> to get better approximations, we now rewrite the approximation to allow us to see how the approximation changes as we consider smaller values of <m>\Delta t</m>. To do this, note that assuming <m>x(t)</m> is differentiable, since <m>x'(t_i)\approx \Delta x_i/\Delta t</m>, we can write that <m>\Delta x_i\approx x'(t_i)\Delta t</m>. This applies equally well for both <m>y</m> and <m>z</m>, so this leads us to
+      <md>
+        <mrow> L \approx\amp \sum_{i=1}^{n} \sqrt{\left(\Delta x_i\right)^2 + \left(\Delta y_i\right)^2 + \left(\Delta z_i\right)^2} </mrow>
+        <mrow>   \approx\amp \sum_{i=1}^{n} \sqrt{\left(x'(t_i)\Delta t\right)^2 + \left(y'(t_i)\Delta t\right)^2 + \left(z'(t_i)\Delta t\right)^2}</mrow>
+        <mrow>\approx\amp  \sum_{i=1}^{n} \sqrt{\left(x'(t_i)\right)^2 + \left(y'(t_i)\right)^2 + \left(z'(t_i)\right)^2} \ \Delta t</mrow>
+      </md>.
+      This refines the approximation and gives an explicit statment that completes the second step in the classic calculus approach.
+    </p>
+    <p>
+      Note that we have set up the approximation as a Riemann sum. In particular, this approximation is a Riemann sum of the function <m>\sqrt{\left(x'(t_i)\right)^2 + \left(y'(t_i)\right)^2 + \left(z'(t_i)\right)^2}</m> which will simplify as <m>\Delta t</m> goes to 0. Thus the limit of the Riemann sum from <xref ref="def-arclength" text="custom">the definition of arc length</xref> gives a definite integral
+      <md>
+        <mrow> L\amp = \lim_{n \rightarrow \infty} \sum_{i=1}^{n} \sqrt{\left(\Delta x_i\right)^2 + \left(\Delta y_i\right)^2 + \left(\Delta z_i\right)^2}</mrow>
+        <mrow> \amp= \lim_{n \rightarrow \infty} \sum_{i=1}^{n} \sqrt{\left(x'(t_i)\right)^2 + \left(y'(t_i)\right)^2 + \left(z'(t_i)\right)^2} \ \Delta t</mrow>
+        <mrow> \amp= \int_a^b  \sqrt{\left(x'(t)\right)^2 + \left(y'(t)\right)^2 + \left(z'(t)\right)^2} \ dt </mrow>
+      </md>.
+      The following theorem summarizes how the definition of arc length can be evaluated as a definite integral using a parameterization.
+    </p>
+    <theorem xml:id="Length-of-a-curve">
+      <title>The length of a curve</title>
       <p>
-        In this activity, we want to determine if the different measurements we have described are a property of the driver or the road. A measurement is a <term>property of the driver</term> provided that the values of that measurement <em>can be different</em> for different drivers when measured at the same location on the racetrack. A measurement is a <term>property of the road</term> provided that different drivers <em>must have the same values</em> when measured at the same location on the racetrack.
-      </p>
-    </introduction>
-    <task>
-      <statement>
-        <p>
-          Let's start by looking at a couple of easy measurements. Is the time elapsed a property of the driver or the road? Be sure to explain your answer.
-        </p>
-      </statement>
-      <hint>
-        <p>Remember that we are <em>not</em> asking if the driver or road can control time. We are asking if the elapsed time is the same for all drivers at a fixed point on the racetrack or if drivers can have a different elapsed time to a particular location on the racetrack.</p>
-      </hint>
-      <solution>
-        <p>
-          The time elapsed is a property of the driver because different drivers can take different amounts of time to get to a particular location on the track.
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-        <p>
-          Is position (the location of the car on the racetrack) a property of the driver or the road? Be sure to explain your answer.
-        </p>
-      </statement>
-      <hint>
-        <p>
-          You should make sure you understand that the measurements for different drivers must be made at the same location on the track, as stated above. Your explanation sentence may sound a little silly.
-        </p>
-      </hint>
-      <solution>
-        <p>
-          Position is a property of the road. Remember that we are considering different possible drivers but we are comparing all of these at the same location. 
-        </p>
-      </solution>
-    </task>
-    <task>
-      <title>Speedometer Reading</title>
-      <statement>
-      <p>
-        Now that we are warmed up, let's look at some more interesting measurements. The car's speedometer reading measures how fast (as a scalar) the car is moving. Is the car's speedometer reading a property of the driver or the road? Be sure to explain your answer.
-      </p>
-      </statement>
-      <solution>
-        <p>
-          The car's speedometer is a property of the driver. Different drivers can have different speeds when measured at the same location on the track.
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-        <p>
-          What vector calculus quantity is the speedometer reading?
-        </p>
-      </statement>
-      <hint>
-        <p>The vector calculus quantities we have covered are time, position, velocity, acceleration, speed, and arc length.</p>
-      </hint>
-      <solution>
-        <p>
-          The speedometer measures the speed of the car.
-        </p>
-      </solution>
-    </task>
-    <task>
-      <title>Odometer Reading</title>
-      <statement>
-        <p>
-          The racecar's odometer measures the distance traveled by the car. Every car's odometer is set to be zero at the start of the race. Is the car's odometer reading a property of the driver or the road? Be sure to explain your answer.
-        </p>
-      </statement>
-      <solution>
-        <p>
-          The car's odometer reading is a property of the road. For every driver to reach a specific location on the track, they had to drive the same path (remember our simplifying assumption above), thus every driver would have the same odometer reading at the specified location. 
-        </p>
-      </solution>
-    </task>
-  </activity>
- 
-  <p>
-    When we are using the analogy of the racetrack for a curve in space, each different driver corresponds to a different parameterization of the curve. If a measurement is a property of the driver, that measurement can take different values for different parameterizations. If a measurement is a property of the road, then every parameterization <em>must</em> have the same measured value when considered at the same location on the curve. In short, parameterizations are drivers and the curve in space is the racetrack.
-  </p>
-</subsection>
-<outcomes>
-  <ul>
-    <li>
-      <p>
-        The integration process shows that the length <m>L</m> of a smooth curve defined by <m>\vr(t)</m> on an interval <m>[a,b]</m> is
-        <md>
-          L = \int_a^b \vecmag{\vr'(t)} \, dt.
+        If <m>\vr(t)</m> parameterizes a curve <m>C</m> on an interval <m>[a,b]</m> for which <m>\vr\, '(t)</m> exists at each point, then the <em>length</em><idx><h>arc length</h></idx> <m>L</m> of <m>C</m>, is given by
+        <md number="yes" xml:id="eq_arclength">
+          L = \int_a^b \vecmag{\vr\, '(t)} \, dt.
         </md>
       </p>
-    </li>
-    <li>
+    </theorem>
+    <p>
+      Note that formula <xref ref="eq_arclength"/> applies to curves in any dimensional space. Moreover, this formula has a natural interpretation: If <m>\vr(t)</m> records the position of a moving object, then <m>\vr\, '(t)=\vecv(t)</m> is the object's velocity and <m>\vecmag{\vr\, '(t)}</m> its speed. Formula <xref ref="eq_arclength"/> says that we can integrate the speed of an object traveling over the curve to find the distance traveled by the object. Thinking in terms of units, if we are measuring distance in meters and time in seconds, the units on <m>\vecmag{\vr\, '(t)}</m> will be meters per second and the units on <m>dt</m> will be seconds. Thus, the units on the integral will be meters, which is exactly what we expect when finding the <em>length</em> of a curve or distance traveled by an object along a curve. This formula is analogous to the formula for <url href="https://activecalculus.org/single/sec-6-1-area.html#sec-6-1-area-6-9">finding the arc length of a graph</url> from single-variable calculus.
+    </p>
+    <example xml:id="line-arclength">
       <p>
-        A parameterization with unit speed is useful because when we move with unit speed, the parameter value is equal to the arc length traveled to that point.
+        In this example, we will use a parameterization of a line to compute the arc length of the line between <m>(1,2,3)</m> and <m>(2,0,5)</m>. An easy-to-find parameterization will have the base point <m>(1,2,3)</m> and direction vector given by the difference between our points, <m>\langle 2-1, 0-2, 5-3\rangle = \langle 1,-2,2 \rangle</m>. This leads to a parameterization of the line as <m>\vr(t)=\langle 1,2,3\rangle + t \langle 1,-2,2 \rangle</m>. Notice that with this parameterization, restricting to <m>0\leq t\leq 1</m> gives a domain for <m>\vr(t)</m> for the line segment from <m>(1,2,3)</m> when <m>t=0</m> to <m>(2,0,5)</m> when <m>t=1</m>. Note that the speed of this parameterization is constant, <m>\vecmag{\vr \, '(t)}=\sqrt{1^2+(-2)^2+2^2}=3</m>.
       </p>
-    </li>
-  </ul>
-</outcomes>
-
-<xi:include href="exercises/ez-S_VVF_Arclength.ptx"/>
-    
+      <p>
+        We can use <xref ref="Length-of-a-curve"/> to calculate the length of this path.
+        <md>
+          L = \int_a^b \vecmag{\vr\, '(t)} \, dt. =  \int_0^1 3 \, dt= 3
+        </md>.
+        This example was simple enough that we didn't actually need to use <xref ref="Length-of-a-curve"/> because we had a straight line path which we could have calculated the length of using the distance formula. This example will be revisited in <xref ref="linearclength"/>.
+      </p>
+    </example>
+    <activity workspace="1.5in" xml:id="act-VVF-arclength-circle-helix">
+      <introduction>
+        <p>
+          In this activity, we will use parameterizations to find the length of some common curves.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Parameterize a circle of radius <m>3</m> centered at the origin. Give bounds on the parameter.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            We can parameterize a circle of radius <m>3</m> centered at the origin by <m>\vr_1(t) = \langle 3\cos(t), 3\sin(t) \rangle</m> for <m>t</m> in the interval <m>[0, 2\pi]</m>.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Use your parameterization from the previous part in the definite integral of <xref ref="Length-of-a-curve"/> to calculate the circumference of a circle of radius <m>3</m>.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            The circumference of this circle is the length of curve defined by <m>\vr_1(t)</m>, or
+            <md>
+              \int_0^{2\pi} \vecmag{\vr_1\, '(t) } \, dt = \int_0^{2\pi} \sqrt{(-3\sin(t))^2 + (3\cos(t))^2} \, dt = \int_0^{2\pi} 3 \, dt = 2 \pi \cdot 3= 6\pi
+            </md>
+            as expected.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Find the exact length of the spiral defined by <m>\vr(t) = \langle 3\cos(t), 3\sin(t), t \rangle</m> on the interval <m>[0,2\pi]</m>.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            The length of curve defined by <m>\vr</m> on the interval <m>[0,2 \pi]</m> is
+            <md>
+              \int_0^{2\pi} \vecmag{\vr'(t)} \, dt = \int_0^{2\pi} \sqrt{(-3\sin(t))^2 + (3\cos(t))^2 + 1^2} \, dt = \int_0^{2\pi} \sqrt{10} \, dt = 2 \pi \sqrt{10}
+            </md>.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Explain why your result for the length of the spiral is larger than the circumference of the circle of the same radius.
+          </p>
+        </statement>
+      </task>
+      <conclusion>
+        <p>
+          Notice here that while we focused on the circle of radius <m>3</m>, changing to the more general radius of <m>R</m> for the circle gives a parameterization of <m>\langle R\cos(t),R\sin(t)\rangle</m> with <m>0\leq t\leq 2\pi</m>. The work to use the arc length integral to find the circumference of this circle requires only small modifications to the work you did in this activity.
+        </p>
+      </conclusion>
+    </activity>
+    <p>
+      <xref ref="ex-VVF-arclength-fn" text="type-local"/> will apply <xref ref="def-arclength"/> and <xref ref="Length-of-a-curve"/> to arrive at a formula for the length of a graph given by <m>y=f(x)</m> that may be familiar from single-variable calculus courses.
+    </p>
+  </subsection>
+  <subsection>
+    <title>Moving with Unit Speed</title>
+    <p>
+      In <xref ref="act-VVF-arclength-circle-helix"/>, we considered parameterizations of a circle and a helix. The computation of the arc length in these problems was made easier by the fact that the speed of an object with motion described by the parameterizations used did not depend on the time <m>t</m>. That is, the speed of an object moving according to the parameterization was <em>constant</em>. Moving with constant speed is always feasible. For example, we can set our self-driving car to move at a constant speed of 60 miles per hour, and the car then moves with constant speed. (Of course, this is probably only recommended on a road where no obstacles or other vehicles will appear.) However, finding a parameterization with constant speed may involve some complex algebra, as we will see while working through this section.
+    </p>
+    <p>
+      We will focus on finding a parameterization with unit speed. That is, one for which <m>\vecmag{\vecv(t)} = \vecmag{\vr\, '(t)} = 1</m> for all values of <m>t</m>. We call such a parameterization a <term>unit speed parameterization</term> of the curve. The key idea involves recognizing that, in general, distance along the curve is not the same as the parameter being used. If an object moves with constant speed one, then the numerical value of the distance it travels <em>is</em> the numerical value of the time elapsed. For example, if you walk at exactly 1 meter per second for 47 seconds, how far have you gone? If you walk at exactly 1 meter per second, how long will it take you to travel 47 meters? The answer to both is 47 but the units are different. Remember that we do not have to walk in a straight line (i.e., with constant direction) to keep speed constant.
+    </p>
+    <p>
+      As a more concrete illustration of this idea, consider the curve defined by the parabola <m>y = x^2/2</m> with <m>x\in[0,2]</m>. We can parameterize this curve by <m>\vr(t) = \langle t, t^2/2\rangle</m> for <m>t\in[0,2]</m>. <xref ref="F_9_8_parametrization"/> shows a plot of this parabola with equally-spaced points in the parameter <m>t</m> on the left. You can see in the plot on the left that equally-spaced points based on parameter values are <em>not</em> separated by equal distances along the curve. On the right, however, the points are equally-spaced by arc length. By this we mean that the distance <em>along the curve</em> between the point labeled <m>s=0.5</m> and the point labeled <m>s=1.0</m> is <m>0.5</m>. Similarly, the distance along the curve between the point labeled <m>s=0.5</m> and the point labeled <m>s=2.5</m> is <m>2</m>. For this reason, a unit speed parameterization is also often called a <term>parameterization by arc length</term>.
+    </p>
+    <figure xml:id="F_9_8_parametrization">
+      <caption>A plot of <m>y = x^2/2</m> with <m>x\in[0,2]</m> with points equally spaced in the parameter value (on left) and in arc length (on right)</caption>
+      <image width="100%" source="fig_9_8_param">
+        <description>
+          <p>
+            A two dimensional plot with the coordinates between 0 and 2. A parabola opening toward the top of the plot is shown in blue with vertex at the origin and going through the point <m>(2,2)</m>. Intermediate points are shown for <m>t=0,0.5,1,1.5,2</m> on the left and are not equally spaced on the curve. Equally spaced intermediate points are shown on the right and are labeled <m>s=0,0.5,1,,1.5,2,2.5</m>.
+          </p>
+        </description>
+      </image>
+    </figure>
+    <aside>
+      <title>Terminology</title>
+      <p>
+        Many other textbooks will refer to the unit speed parameterization of a curve as the arc length parameterization. Conceptually, we motivated this parameterization by wanting to move with a constant speed of 1, which is why we have opted to use the name <q>unit speed parameterization</q>. After seeing the motivation for wanting to move with unit speed, you can see the correspondence between the arc length and the parameter necessary to give this new description.
+      </p>
+    </aside>
+    <p>
+      In many ways, a parameterization with unit speed is a natural parametrization. Consider an interstate highway cutting across a state. One way to parametrize the curve defined by the highway is to drive along the highway and record our position at every time <m>t</m>, thus creating a function <m>\vr(t)</m>. If we encounter an accident or road construction, however, this parametrization might not be at all relevant to another person driving the same highway. A parameterization using unit speed is like using the mile markers on the side of the road to specify our position on the highway. If we know how far we've traveled along the highway, we know exactly where we are. Another way to think about this is that by driving at exactly one mile per hour, we can put mile markers down every hour.
+    </p>
+    <example xml:id="linearclength">
+      <p>
+        In this example, we look at a linear path and explore how to write a parameterization that moves with unit speed. We will look at the parameterization of the line through <m>(1,2,3)</m> and <m>(2,0,5)</m>. We are using these values to make the calculations less abstract but there is nothing special about these values and the methods will work for any linear parameterization. In <xref ref="line-arclength"/>, we calculate that the length of the path of the parameterization in this case is 3.
+      </p>
+      <p>
+        We want to convert this to a parameterization with unit speed. To think of this another way, we are aiming to have the parameter value when we reach the point <m>(2,0,5)</m> be equal to the distance from the base point <m>(1,2,3)</m>. This will mean we seek a parameterization <m>\vr_1(s)</m> where the domain <m>0\leq s\leq 3</m> corresponds to the line segment from <m>(1,2,3)</m> to <m>(2,0,5)</m>. The speed of our original parameterization is
+        <md>
+          \vecmag{\vr\, '(t)}=\vecmag{\frac{d\vr}{dt}}=\vecmag{\langle 1,-2,2\rangle}=\sqrt{9}=3
+        </md>.
+        This means that we need to adjust our parameterization to travel <m>3</m> times slower, which can be accomplished by replacing <m>t</m> in our parameterization with <m>s=t/3</m>. In other words, we adjust the parameter used to make sure the speed with respect to the new parameter will be one. This adjustment is easy to do because the amount we needed to change the parameter did not change at different times.
+      </p>
+      <p>
+        Our proposed unit speed parameterization is
+        <md>
+          \vr_1(s)= \vr\left(\frac{t}{3}\right) \langle 1,2,3\rangle + \left(\frac{t}{3}\right) \langle 1,-2,2 \rangle
+        </md>.
+        Computing the speed here gives
+        <md>
+          \vecmag{\vr_1(s)}=\vecmag{\frac{1}{3}=\langle 1,-2,2\rangle}=\frac{\sqrt{9}}{3}=1
+        </md>.
+        Algebraically, we can describe this change by thinking of <m>\vr(t)</m> as the <q>old</q> parameterization with parameter <m>t</m>, and we aim to replace <m>t</m> with a function <m>s(t)</m> so that <m>\vecmag{\vr_1\, '(s(t))}=1</m> for all <m>t</m>. For this linear path, the choice of <m>s(t) = t/3</m> means that applying the chain rule to <m>\vecmag{\vr_1\, '(s)}</m> gives
+        <md number="yes" xml:id="unitspeedidea">
+          \vecmag{\vr_1\, '(s(t))}= \vecmag{\frac{d\vr}{ds}} \left\vert{\frac{ds}{dt}}\right\vert=3 \frac{1}{3} =1
+        </md>.
+      </p>
+    </example>
+    <!-- TODO Come up with a valid way to be able to xref back to this in the curvature section. -->
+    <p xml:id="coordchangetounitspeed">
+      The left part of equation <xref ref="unitspeedidea"/> shows the important idea needed to find a unit speed parameterization: we can adjust the speed of the parameterization. This requires that we pick a transformation <m>s(t)</m> that satisfies
+      <md>
+        \vecmag{\frac{d\vr}{ds}} \left\vert\frac{ds}{dt}\right\vert =1
+      </md>.
+      Algebraically, this is <alert>very</alert> difficult to write out in closed form. However, it will be possible because the arc length traveled as a function of the parameter cannot decrease. If we make a two-dimensional plot with the parameter value on the horizontal axis and the arc length traveled on the vertical axis, then we have a graph that passes the horizontal line test. This means that this function has an inverse! An example of this kind of plot is shown in <xref ref="arclengthplot"/>. The point highlighted on the graph indicates that at the parameter value <m>t=4</m>, the arc length from the point with <m>t=0</m> (or the distance traveled by an object following the curve from <m>t=0</m> to <m>t=4</m>) is approximately <m>48.134</m>. In other words, when finding a parameterization by arc length or unit speed parameterization, we will need to arrive at the same point on the curve when the parameter value is <m>48.134</m>.
+    </p>
+    <!--The figure below can be changed to be anything we want but I wanted something that showed some variation in speed. The other examples that can be referenced are (cos(t),sin(t),cos(2*t)) xml:id="vvf-example1" or (-2*sin(2*t),2*cos(t),1-1/(1+t)) xml:id="act-vvf-calc-position" -->
+    <figure xml:id="arclengthplot">
+      <caption>A plot of the arc length traveled as a function of the parameter value to that point for <m>\vr(t)=\langle 3t\cos(4t)\sin(3-2t),t-\cos(2+t)\rangle</m></caption>
+      <image width="60%">
+        <description>
+          <p>
+            Axes for the first quadrant. The horizontal axis is labeled with time <m>t</m> and the vertical axis is labeled arc length <m>s</m>. The graph depicts a function that starts at the origin and increases, although the rate of increase varies. There is also a point identified on the graph with <m>t</m>-coordinate <m>4</m> and <m>s</m>-coordinate approximately <m>48</m>. Dashed lines go from the axes to this point.
+          </p>
+        </description>
+        <sageplot label="line-arclengthplot">
+          var('t,x')
+          r2(t)=(3*t*cos(4*t)*sin(3-2*t),t-cos(2+t))
+          speed(t)=norm(diff(r2,t))
+          points=[]
+          ps=0
+          N=500
+          for i in range(1,N):
+            a=i/N*5
+            ns=n(speed(a)*5/N+ps)
+            points.append([a,ns])
+            ps=ns
+          plot4=scatter_plot(points,markersize=2,axes_labels=["$t$","Arc length $s$"])
+          p_graph = point2d(points[399],size=40,color='blue')
+          plot4+=p_graph
+          plot4+=line2d([(4,0),tuple(points[399])],color='gray',linestyle='--')
+          plot4+=line2d([(0,points[399][1]),tuple(points[399])],color='gray',linestyle='--')
+          plot4
+        </sageplot>
+      </image>
+    </figure>
+    <p>
+      In the next example, we will work through how to transform a parameterization with variable speed into one that has unit speed.
+    </p>
+    <example xml:id="ex-VVF-find-arclength-fn">
+      <p>
+        In this example, we will consider the curve <m>C</m> parameterized by
+        <md>
+          \vr(t) = \left\langle t^2, \frac{8}{3}t^{3/2}, 4t \right\rangle
+        </md>
+        for <m>t \geq 0</m>. Our goal is to find a unit speed parameterization of <m>C</m>. The first step is to find the speed of our current parameterization:
+        <md>
+          <mrow>\vecmag{\vr\, '(t)} \amp =  \sqrt{\left(x'(t)\right)^2 + \left(y'(t)\right)^2 +\left(z'(t)\right)^2} </mrow>
+          <mrow>\amp =  \sqrt{\left(2t\right)^2 + \left(4t^{1/2}\right)^2 + \left(4\right)^2} </mrow>
+          <mrow>\amp =  \sqrt{4t^2 + 16t + 16} </mrow>
+          <mrow>\amp =  \sqrt{(2t+4)^2} </mrow>
+          <mrow>\amp = 2t+4 </mrow>
+        </md>.
+        An important element of this example is that our speed is not constant but still algebraically easy enough to work with for later calculations. Note that because we have stated that <m>t \geq 0</m> we only need to consider the positive square root calculation.
+      </p>
+      <p>
+        Next, we will calculate <m>s(a)</m>, the arc length traveled from <m>t=0</m> to <m>t=a</m> along the curve <m>C</m> in order to help us figure out how to transform our parameterization into one with unit speed. We use <xref ref="Length-of-a-curve"/> to compute the arc length of <m>C</m> as <m>t</m> goes from <m>0</m> to <m>a</m>.
+        <md>
+          <mrow>s(a) \amp = \int_{0}^a \sqrt{\left(x'(t)\right)^2 + \left(y'(t)\right)^2 +\left(z'(t)\right)^2} \, dt</mrow>
+          <mrow>\amp = \int_0^a 2t+4 \, dt</mrow>
+          <mrow>\amp = \left(t^2+4t\right)\restrict{0}{a}</mrow>
+          <mrow>\amp = a^2+4a</mrow>
+        </md>
+        This computation shows us that the arc length traveled from <m>t=0</m> to <m>t=a</m> along the curve <m>C</m> is <m>a^2+4a</m>. Remember that we want to transform our parameterization to have unit speed, which will mean that the arc length up to a point and the parameter value corresponding to that point will be the same value. We want to state a function that has an input of arc length along the curve <m>C</m> and outputs the time at which the original parameter reaches that location. In other words, we want the inverse function of <m>s(a)=a^2+4a</m>, because the output of <m>s(a)</m> is arc length up to the point corresponding to the parameter value <m>a</m>. In <xref ref="fig-arclength-inverse"/>, we show the graph of the function <m>s(a)</m>.
+      </p>
+      <figure xml:id="fig-arclength-inverse">
+        <caption>The arc length function for the curve <m>\vr(t)</m></caption>
+        <image width="51%">
+          <description>
+            <p>
+              The graph of an increasing curve in the first quadrant. The horizontal axis is labeled <m>t</m> and the vertical axis is labeled <m>s</m>. A point on the graph is identified and labeled <m>(a,s(a))</m>. Vertical and horizontal dashed lines from this point to the axes are included as well.
+            </p>
+          </description>
+          <prefigure xmlns="https://prefigure.org" label="img-arclength-inverse">
+            <diagram dimensions="(300,300)" margins="5">
+              <definition>
+                f(x)=x^2+4*x
+              </definition>
+              <definition>
+                a = 1.35
+              </definition>
+              <coordinates bbox="(-0.5,-2,3,20)">
+                <grid-axes xlabel="t" ylabel="s"/>
+                <line endpoints="((a,0),(a,f(a)))" stroke="gray" dash="9 9"/>
+                <line endpoints="((0,f(a)),(a,f(a)))" stroke="gray" dash="9 9"/>
+                <graph function="f" domain="(0,3)"/>
+                <point p="(a,f(a))" alignment="e">
+                  <m>
+                    (a,s(a))
+                  </m>
+                </point>
+              </coordinates>
+            </diagram>
+          </prefigure>
+        </image>
+      </figure>
+      <p>
+        Since <m>a \geq 0</m>, we can solve the equation <m>s = a^2+4a</m> (or <m>a^2+4a-s=0</m>) for <m>a</m> to obtain <m>a(s) = \frac{-4 +\sqrt{16+4s}}{2} = -2 + \sqrt{4+s}</m>. Note again that by restricting to positive parameter values, we only need to consider one solution. Another way of thinking about this is that the point labeled <m>(a,a^2+4a)</m> in <xref ref="fig-arclength-inverse"/> could also be labeled <m>(-2+\sqrt{4+s},s)</m>.
+      </p>
+      <p>
+        Let's take a moment to further discuss the relationship between our two functions and their composition. The original parameterization <m>\vr(t)</m> has inputs of parameter values (<m>t</m>) and outputs corresponding to locations on our curve <m>C</m>. The function value <m>s(a)</m> gives the arc length along <m>C</m> from <m>t=0</m> to <m>t=a</m>, so the inputs to this function are parameter values and the outputs are arc lengths. The new function <m>a(s)</m> is the inverse of <m>s</m>, and thus its input is arc length. (Specifically, the input is the arc length traveled from <m>t=0</m> to <m>t=a</m> along the curve <m>C</m>.) The output from <m>a(s)</m> is a parameter value of the original parameterization corresponding to when the arc length is <m>s</m>.
+      </p>
+      <p>
+        We can now compose our result of <m>a=-2+\sqrt{4+s}</m> with the original parameterization to get our unit speed parameterization. Specifically, we claim that <m>\vr(a(s))</m> will be a unit speed parameterization. Remember that a unit speed parameterization of a curve is equivalent to the idea that <q>parameter value = time elapsed = arc length traveled</q>.
+      </p>
+      <p>
+        The parameterization <m>\vr(a(s))</m> is a unit speed parameterization because the parameter <m>s</m> <em>is</em> the amount of arc length traveled. In terms of the mile marker analogy, the value of <m>s</m> is the value you see on the mile marker. The input of the composition <m>\vr(a(s))</m> will be the arc length traveled. The <q>inner</q> function, <m>a(s)</m>, outputs the parameter value <em>of the original parameterization</em> where that arc length is achieved. (Keep in mind <xref ref="fig-arclength-inverse"/>, which illustrates the inverse relationship between <m>a</m> and <m>s</m>.) This means that <m>\vr(a(s))</m> outputs the location on <m>C</m> where an arc length of <m>s</m> is achieved.
+      </p>
+      <p>
+        To illustrate the concepts of the previous paragraph concretely, we return to the algebra of our problem. For our example, the composition <m>\vr(a(s))</m> gives the following as the unit speed parameterization:
+        <md>
+          \vr_{1}(s)=\left\langle \left(-2 + \sqrt{4+s}\right)^2, \frac{8}{3}\left(-2 + \sqrt{4+s}\right)^{3/2}, 4\left(-2 + \sqrt{4+s}\right) \right\rangle
+        </md>.
+        <xref ref="ex-VVF-verify-unit" text="type-local"/> asks you to compute the speed of <m>\vr_1(s)</m> to verify that the speed is in fact <m>1</m> for all values of <m>s</m>.
+      </p>
+      <p>
+        The crucial step, both algebraically and conceptually, in our work was the inverse function of <m>s(a)</m>, which was relatively simple for this example. In general, this can be difficult to write out explicitly.
+      </p>
+    </example>
+    <p>
+      These examples illustrate a general method for finding a unit speed parameterization. Evaluating an arc length integral <em>and</em> finding the formula for the inverse of a function can each be difficult. Although this process is always theoretically possible, it is frequently not practical to parameterize a curve in terms of arc length. However, we can guarantee that such a parameterization exists, and this observation plays an important role in the next section.
+    </p>
+  </subsection>
+  <subsection xml:id="driverroad">
+    <title>The Driver or The Road?</title>
+    <p>
+      In <xref ref="driver_road_act"/>, we will look at several measurements as we consider different drivers completing one lap around the track seen in <xref ref="racetrack_plot"/>.
+    </p>
+    <figure xml:id="racetrack_plot">
+      <caption>A 2D plot of a racetrack with scale in meters</caption>
+      <image width="50%">
+        <description>
+          <p>
+            A plot of the a race track with a long straightaway, followed by a gentle curve, then several back and forth turns and another gentle turn.
+          </p>
+        </description>
+        <sageplot>
+        var('t')
+        scale=175;tval=1.25;
+        r2(t)=(scale*(3 + 2*sin(t))*cos(t)+700, scale*(3 - ((t - 2)*sin(4*t)))*sin(t)+900);pos=r2(tval);
+        plot5=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=2,gridlines=True)
+        plot5+=point(pos,color="black",size=40)
+        plot5
+        </sageplot>
+      </image>
+    </figure>
+    <p>
+      All of the drivers are going the same way around the track, all start at the same location at <m>t=0</m> (shown by the point highlighted), all complete one lap of the track, and all of the cars have perfect grip of the road (the race cars are never sliding). The picture of the racetrack above is given so you have an example to help you think about the tasks in this problem, not because any particular feature of the track needs to be considered for the following activity.
+    </p>
+    <activity workspace="1.5in" xml:id="driver_road_act">
+      <title>Is it a property of the driver or the road?</title>
+      <introduction>
+        <p>
+          In this activity, we want to determine if the different measurements we have described are a property of the driver or the road. A measurement is a <term>property of the driver</term> provided that the values of that measurement <em>can be different</em> for different drivers when measured at the same location on the racetrack. A measurement is a <term>property of the road</term> provided that different drivers <em>must have the same values</em> when measured at the same location on the racetrack.
+        </p>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Let's start by looking at a couple of easy measurements. Is the time elapsed a property of the driver or the road? Be sure to explain your answer.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Remember that we are <em>not</em> asking if the driver or road can control time. We are asking if the elapsed time is the same for all drivers at a fixed point on the racetrack or if drivers can have a different elapsed time to a particular location on the racetrack.
+          </p>
+        </hint>
+        <solution>
+          <p>
+            The time elapsed is a property of the driver because different drivers can take different amounts of time to get to a particular location on the track.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Is position (the location of the car on the racetrack) a property of the driver or the road? Be sure to explain your answer.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            You should make sure you understand that the measurements for different drivers must be made at the same location on the track, as stated above. Your explanation sentence may sound a little silly.
+          </p>
+        </hint>
+        <solution>
+          <p>
+            Position is a property of the road. Remember that we are considering different possible drivers but we are comparing all of these at the same location.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <title>Speedometer Reading</title>
+        <statement>
+          <p>
+            Now that we are warmed up, let's look at some more interesting measurements. The car's speedometer reading measures how fast (as a scalar) the car is moving. Is the car's speedometer reading a property of the driver or the road? Be sure to explain your answer.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            The car's speedometer is a property of the driver. Different drivers can have different speeds when measured at the same location on the track.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            What vector calculus quantity is the speedometer reading?
+          </p>
+        </statement>
+        <hint>
+          <p>
+            The vector calculus quantities we have covered are time, position, velocity, acceleration, speed, and arc length.
+          </p>
+        </hint>
+        <solution>
+          <p>
+            The speedometer measures the speed of the car.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <title>Odometer Reading</title>
+        <statement>
+          <p>
+            The racecar's odometer measures the distance traveled by the car. Every car's odometer is set to be zero at the start of the race. Is the car's odometer reading a property of the driver or the road? Be sure to explain your answer.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            The car's odometer reading is a property of the road. For every driver to reach a specific location on the track, they had to drive the same path (remember our simplifying assumption above), thus every driver would have the same odometer reading at the specified location.
+          </p>
+        </solution>
+      </task>
+    </activity>
+    <p>
+      When we are using the analogy of the racetrack for a curve in space, each different driver corresponds to a different parameterization of the curve. If a measurement is a property of the driver, that measurement can take different values for different parameterizations. If a measurement is a property of the road, then every parameterization <em>must</em> have the same measured value when considered at the same location on the curve. In short, parameterizations are drivers and the curve in space is the racetrack.
+    </p>
+  </subsection>
+  <outcomes>
+    <ul>
+      <li>
+        <p>
+          The integration process shows that the length <m>L</m> of a smooth curve defined by <m>\vr(t)</m> on an interval <m>[a,b]</m> is
+          <md>
+            L = \int_a^b \vecmag{\vr'(t)} \, dt.
+          </md>
+        </p>
+      </li>
+      <li>
+        <p>
+          A parameterization with unit speed is useful because when we move with unit speed, the parameter value is equal to the arc length traveled to that point.
+        </p>
+      </li>
+    </ul>
+  </outcomes>
+  <xi:include href="exercises/ez-S_VVF_Arclength.ptx"/>
 </section>

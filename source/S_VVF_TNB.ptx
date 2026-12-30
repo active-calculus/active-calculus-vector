@@ -36,44 +36,53 @@
   <introduction component="instructor">
     <assemblage>
       <title>Notes to the Instructor and Dependencies</title>
-    <p>
-      This section helps reinforce why having a unit speed parameterization, as was found in the previous section, is useful. The binormal vector is treated minimally, and instructors who wish to omit it can do so. We still recommend doing <xref ref="act-S-VVF-TNB-driver-road"/>, three parts of which can be answered without consideration for <m>\vB</m>.
-    </p>
-    <p>
-      This section can likely be done during a short class period and may be combined with an introduction to curvature. <xref ref="difficult-calcN"/> is a good place to see how the direct calculation of <m>\vN</m> is usually quite difficult and <xref ref="N-DNE"/> is a short conceptual activity that is focused on when the unit normal and unit tangent vectors do not exist. <xref ref="difficult-calcN"/> is a good activity to show why it is not typical to use the definition to calculate the unit normal. This motivates our later work on efficient calculation of <m>/vN</m> using the vector tools and splitting acceleration in <xref ref="S-VVF-Splitting-Acceleration"/>. For this reason, we do not have many exercises that involve <m>\vN</m>, but instead look at using calculus tools to find <m>\vT</m> and other vector calculus quantities. 
-    </p>
+      <p>
+        This section helps reinforce why having a unit speed parameterization, as was found in the previous section, is useful. The binormal vector is treated minimally, and instructors who wish to omit it can do so. We still recommend doing <xref ref="act-S-VVF-TNB-driver-road"/>, three parts of which can be answered without consideration for <m>\vB</m>.
+      </p>
+      <p>
+        This section can likely be done during a short class period and may be combined with an introduction to curvature. <xref ref="difficult-calcN"/> is a good place to see how the direct calculation of <m>\vN</m> is usually quite difficult and <xref ref="N-DNE"/> is a short conceptual activity that is focused on when the unit normal and unit tangent vectors do not exist. <xref ref="difficult-calcN"/> is a good activity to show why it is not typical to use the definition to calculate the unit normal. This motivates our later work on efficient calculation of <m>/vN</m> using the vector tools and splitting acceleration in <xref ref="S-VVF-Splitting-Acceleration"/>. For this reason, we do not have many exercises that involve <m>\vN</m>, but instead look at using calculus tools to find <m>\vT</m> and other vector calculus quantities.
+      </p>
     </assemblage>
   </introduction>
   <subsection>
     <title>Introduction</title>
     <p>
-      In <xref ref="S-VVF-Plotting"/>, we saw how a vector-valued function of one variable will graphically correspond to a curve in space. While the application of derivatives, integrals, and limits apply to these functions componentwise, we will need to apply our calculus and vector tools <em>together</em> to measure  important properties of these curves. Conceptually, you should think about the parameterization of the curve in space as a description on how to travel through those points in space. Remember that parameterizations are not unique: there is more than one way to walk the same path!
+      In <xref ref="S-VVF-Plotting"/>, we saw how a vector-valued function of one variable will graphically correspond to a curve in space. While the application of derivatives, integrals, and limits apply to these functions componentwise, we will need to apply our calculus and vector tools <em>together</em> to measure important properties of these curves. Conceptually, you should think about the parameterization of the curve in space as a description on how to travel through those points in space. Remember that parameterizations are not unique: there is more than one way to walk the same path!
     </p>
     <figure xml:id="rc-plot1">
-      <caption> A plot of a racetrack</caption>
-      <image width="60%">
-        <description><p>A plot of the a race track with a long straightaway, followed by a gentle curve, then several back and forth turns and another gentle turn. </p></description>
-        <sageplot variant="3d" label="interactive-rc-plot1">
+      <caption>A 2D plot of a racetrack</caption>
+      <image width="50%">
+        <description>
+          <p>
+            A plot of the a race track with a long straightaway, followed by a gentle curve, then several back and forth turns and another gentle turn.
+          </p>
+        </description>
+        <sageplot>
           var('t')
-          r2(t)=((3 + 2*sin(t))*cos(t), (3 - ((t - 2)*sin(4*t)))*sin(t), 1/40*t^2 *sin(3*t))
-          plot6=parametric_plot(150*r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=2,viewpoint=[[-0.0881,-0.4429,-0.8922],159.87],camera_position=[406.6483,840.0159,786.1739])
-          plot6
+          scale=175;tval=1.25
+          r2(t)=(scale*(3 + 2*sin(t))*cos(t)+700, scale*(3 - ((t - 2)*sin(4*t)))*sin(t)+900);pos=r2(tval);
+          plot5=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=2,gridlines=True)
+          plot5+=point(pos,color="black",size=40)
+          plot5
         </sageplot>
       </image>
     </figure>
     <p>
       For example, consider the curve in space that we are exploring to be a race track as shown in <xref ref="rc-plot1"/>. Not every driver will travel along this racetrack in the same way, but every driver has to go through these same points in space, since we assume that everyone will stay on the track and not take shortcuts. In the vocabulary of this chapter, any parameterization of this curve has to contain the same points, but can possibly go through these <m>(x,y,z)</m>-coordinates at different parameter values. More generally, some properties we measure will depend on the particular way that a driver goes along the course and some properties will be the same for all drivers when measured at the same location on the track.
     </p>
-     
-  <exploration workspace="1.5in" xml:id="PA-vvf-tnb">
+    <exploration workspace="1.5in" xml:id="PA-vvf-tnb">
       <introduction>
         <p>
-          As CEO and Head of Engineering at <em>Steer Clear</em>, you decide that you are almost ready to start testing your self-driving car out on the road. Your navigation and telemetry software will use the location tracking system (LTS) to determine all of the important information about how the car is moving and how adjustments need to be made. Before you start programming your software, you decide to drive on a quiet, country road and collect data from the LTS to use as test data for your programming. In other words, you will drive on a section of road you already have mapped out in order to check that your software is calculating the correct information. The map in <xref ref="fig-vvf-tnb-country-road"/> below shows the path you plan to take on the country road (with the direction given by the arrows on the plot). Notice that at points <m>B</m> and <m>F</m>, the road crosses itself to go in a different direction. 
+          As CEO and Head of Engineering at <em>Steer Clear</em>, you decide that you are almost ready to start testing your self-driving car out on the road. Your navigation and telemetry software will use the location tracking system (LTS) to determine all of the important information about how the car is moving and how adjustments need to be made. Before you start programming your software, you decide to drive on a quiet, country road and collect data from the LTS to use as test data for your programming. In other words, you will drive on a section of road you already have mapped out in order to check that your software is calculating the correct information. The map in <xref ref="fig-vvf-tnb-country-road"/> below shows the path you plan to take on the country road (with the direction given by the arrows on the plot). Notice that at points <m>B</m> and <m>F</m>, the road crosses itself to go in a different direction.
         </p>
         <figure xml:id="fig-vvf-tnb-country-road">
           <caption>The path taken on a country road to collect data with your LTS</caption>
           <image width="75%">
-            <description><p>A two dimensional curved path that goes through points labeled <m>A,B,C,D,E,F,G</m>. The curve starts moving up and left before turning toward the right, going through point A. The curve dips down and right before changing direction going up and right. The curve intersects itself at point B and continues up and right. The curve turns back to the left and goes through point C. The curve turns to move vertically down and go through point D. The curve bends to the left and then back downward to go through point E. The curve turns back down and to the right to go through the point of self intersection that is labeled F. The curve continues to turn down and go through point G.</p></description>
+            <description>
+              <p>
+                A two dimensional curved path that goes through points labeled <m>A,B,C,D,E,F,G</m>. The curve starts moving up and left before turning toward the right, going through point A. The curve dips down and right before changing direction going up and right. The curve intersects itself at point B and continues up and right. The curve turns back to the left and goes through point C. The curve turns to move vertically down and go through point D. The curve bends to the left and then back downward to go through point E. The curve turns back down and to the right to go through the point of self intersection that is labeled F. The curve continues to turn down and go through point G.
+              </p>
+            </description>
             <sageplot label="img-country-road">
               plot11=bezier_path([[(2.5,1),(1.5,2),(0,3),(1,4)],[(2,5),(4,3),(5,4)],[(6,5),(7,6),(6,8)],[(5,10),(4,8),(4,7)],[(4,6),(3,7),(3,6)],[(3,5),(4,5),(5,4)],[(6,3),(6,4),(7,2)],[(8,0),(6.5,0),(6,1)]],thickness=2)
               plot11+=point([(1,4),(5,4),(6,8),(4,7),(3,6),(5,4),(7,2)],size=30,color="black")
@@ -95,7 +104,7 @@
       <task>
         <statement>
           <p>
-            At each of the labeled points on the curve, draw a vector in the direction of travel. Write a sentence about how you are determining this vector at the various points. 
+            At each of the labeled points on the curve, draw a vector in the direction of travel. Write a sentence about how you are determining this vector at the various points.
           </p>
         </statement>
         <solution>
@@ -128,7 +137,7 @@
       <task>
         <statement>
           <p>
-            At each point, decide whether the car is turning left or right. Write a sentence about how you are determining this turning based on the plot given. 
+            At each point, decide whether the car is turning left or right. Write a sentence about how you are determining this turning based on the plot given.
           </p>
         </statement>
         <solution>
@@ -138,12 +147,10 @@
         </solution>
       </task>
     </exploration>
- 
     <p>
-      <xref ref="PA-vvf-tnb"/> highlights the intuitive nature of measuring the direction of travel and the direction of turning given a plot of a curve in space. We will now look at how to use location information in the form of a parameterization of a curve to precisely measure the direction of travel and the direction of turning at a particular point on the curve. 
+      <xref ref="PA-vvf-tnb"/> highlights the intuitive nature of measuring the direction of travel and the direction of turning given a plot of a curve in space. We will now look at how to use location information in the form of a parameterization of a curve to precisely measure the direction of travel and the direction of turning at a particular point on the curve.
     </p>
   </subsection>
-
   <subsection xml:id="subsec-unit-tangent">
     <title>Direction of travel</title>
     <p>
@@ -157,8 +164,10 @@
     <definition xml:id="def-unit-tangent">
       <statement>
         <p>
-          The <term>unit tangent vector</term> to a curve, denoted <m>\vT(t)</m>, is defined as 
-          <md> \vT(t)=\frac{\vecv(t)}{\vecmag{\vecv(t)}}</md>
+          The <term>unit tangent vector</term> to a curve, denoted <m>\vT(t)</m>, is defined as
+          <md>
+            \vT(t)=\frac{\vecv(t)}{\vecmag{\vecv(t)}}
+          </md>
           and measures the direction of travel along a parameterized curve.
         </p>
       </statement>
@@ -171,12 +180,16 @@
     </p>
     <example xml:id="helix-T">
       <p>
-        For our first example, we will look computing the unit tangent vector of a helix. In particular, we will look at the helix traced out by <m>\vr(t)=\langle \cos(t),\sin(t),\frac{t}{\pi}\rangle </m>, which is shown in <xref ref="helix-plot1"/>. 
+        For our first example, we will look computing the unit tangent vector of a helix. In particular, we will look at the helix traced out by <m>\vr(t)=\langle \cos(t),\sin(t),\frac{t}{\pi}\rangle </m>, which is shown in <xref ref="helix-plot1"/>.
       </p>
       <figure xml:id="helix-plot1">
         <caption>A helix</caption>
         <image width="60%">
-          <description><p>A three dimensional plot of a helical path of radius one and change of height of 3.  </p></description>
+          <description>
+            <p>
+              A three dimensional plot of a helical path of radius one and change of height of 3.
+            </p>
+          </description>
           <sageplot variant="3d" label="interactive-helix-plot1">
             var('t')
             r2(t)=(sin(t),cos(t),t/pi)
@@ -187,19 +200,28 @@
       </figure>
       <p>
         Based on the parameterization <m>r(t)</m> for this helix, the velocity vector is <m>\vecv(t)=\langle -\sin(t),\cos(t),\frac{1}{\pi} \rangle </m>. Thus, the speed is
-        <md>\text{speed}(t) = \vecmag{\vecv(t)} = \sqrt{\left(-\sin(t)\right)^2+\left(\cos(t)\right)^2+\left(\frac{1}{\pi}\right)^2}= \sqrt{1+\frac{1}{\pi^2}}</md>.
+        <md>
+          \text{speed}(t) = \vecmag{\vecv(t)} = \sqrt{\left(-\sin(t)\right)^2+\left(\cos(t)\right)^2+\left(\frac{1}{\pi}\right)^2}= \sqrt{1+\frac{1}{\pi^2}}
+        </md>.
         One of the useful and interesting ideas of this example is that the speed is constant. That is, no matter what parameter value we consider, the speed is always <m> \sqrt{1+\frac{1}{\pi^2}} </m>. Using <xref ref="def-unit-tangent"/>, we find
-        <md> \vT(t)= \frac{\vecv(t)}{\vecmag{{\vecv(t)}}}= \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\langle -\sin(t),\cos(t),\frac{1}{\pi} \rangle </md>. To compute some specific examples, we have
+        <md>
+          \vT(t)= \frac{\vecv(t)}{\vecmag{{\vecv(t)}}}= \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\langle -\sin(t),\cos(t),\frac{1}{\pi} \rangle
+        </md>.
+        To compute some specific examples, we have
         <md>
           <mrow>\vT\left(\frac{\pi}{2}\right)\amp=  \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\left\langle -1,0,\frac{1}{\pi} \right\rangle</mrow>
           <mrow>\vT\left(\frac{5\pi}{4}\right) \amp=  \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\left\langle \frac{\sqrt{2}}{2},-\frac{\sqrt{2}}{2},\frac{1}{\pi} \right\rangle</mrow>
         </md>.
-        In <xref ref="helix-plot2"/>, <m>\vT(\frac{\pi}{2})</m> is plotted in red and <m>\vT(\frac{5\pi}{4})</m> is plotted in blue. Both of these vectors are unit length and tangent to the curve in the direction of travel for that instant. 
+        In <xref ref="helix-plot2"/>, <m>\vT(\frac{\pi}{2})</m> is plotted in red and <m>\vT(\frac{5\pi}{4})</m> is plotted in blue. Both of these vectors are unit length and tangent to the curve in the direction of travel for that instant.
       </p>
       <figure xml:id="helix-plot2">
         <caption>A helix with the unit tangent vector plotted at two locations</caption>
         <image width="60%">
-          <description><p>A three dimensional plot of a helical path of radius one and change of height of 3 with the a blue and red arrow starting at the different points on the curve and pointing in a direction that is tangent to the curve at that point.  </p></description>
+          <description>
+            <p>
+              A three dimensional plot of a helical path of radius one and change of height of 3 with the a blue and red arrow starting at the different points on the curve and pointing in a direction that is tangent to the curve at that point.
+            </p>
+          </description>
           <sageplot variant="3d" label="interactive-helix-plot2">
             var('t')
             r2(t)=(sin(t),cos(t),t/pi)
@@ -223,18 +245,17 @@
         </image>
       </figure>
       <p>
-        Note that we can also find <m>\vT(\frac{\pi}{2})</m> by computing <m>\vecv(\frac{\pi}{2}) = \langle -1,0,\frac{1}{\pi} \rangle </m> and shrinking this vector to be a unit vector. Because our definitions and theorems work for all values of <m>t</m>, we can apply them at a specific value of <m>t</m>. This has the added advantage that computations tend to be manageable when done by hand. The downside to this calculation is that you only have information for the one parameter value. This will only useful for finding information at a fixed value of <m>t</m> because you are not concerned with how the measurement is done for other parameter values. 
+        Note that we can also find <m>\vT(\frac{\pi}{2})</m> by computing <m>\vecv(\frac{\pi}{2}) = \langle -1,0,\frac{1}{\pi} \rangle </m> and shrinking this vector to be a unit vector. Because our definitions and theorems work for all values of <m>t</m>, we can apply them at a specific value of <m>t</m>. This has the added advantage that computations tend to be manageable when done by hand. The downside to this calculation is that you only have information for the one parameter value. This will only useful for finding information at a fixed value of <m>t</m> because you are not concerned with how the measurement is done for other parameter values.
       </p>
     </example>
     <p>
       The next activity gives you an opportunity to practice with the velocity and unit tangent vectors and speed.
     </p>
-     
-  <activity workspace="1.5in">
+    <activity workspace="1.5in">
       <task>
         <statement>
           <p>
-            Find <m>\vecv</m>, speed, and <m>\vT</m> as functions of <m>t</m> for the line parameterized as <m>\vr(t)=\langle 3t-1,2-2t,5+t\rangle</m>. Write a few sentences about why your results make sense and why in for this particular curve <m>\vT</m> does not vary based on the parameter value. 
+            Find <m>\vecv</m>, speed, and <m>\vT</m> as functions of <m>t</m> for the line parameterized as <m>\vr(t)=\langle 3t-1,2-2t,5+t\rangle</m>. Write a few sentences about why your results make sense and why in for this particular curve <m>\vT</m> does not vary based on the parameter value.
           </p>
         </statement>
       </task>
@@ -253,7 +274,6 @@
         </statement>
       </task>
     </activity>
- 
   </subsection>
   <subsection xml:id="subsec-N">
     <title>The Direction of Turning</title>
@@ -261,16 +281,20 @@
       Recalling our analogy in which we think of a parameterization as describing how someone drives along a racetrack, we say that <m>\vT</m> measures the direction that the car is heading at any given instant. If we use the curve plotted in <xref ref="rc-plot2"/> as an example of the racetrack, then <m>\vT(2)\approx \langle -0.8813, -0.4691, 0.0568 \rangle</m>. The plot in <xref ref="rc-plot2"/> shows how the direction of travel corresponds to the curve at the point <m>\vr(2)</m>. What direction is the car turning at <m>t=2</m>? You can see by the plot that the car will be be turning left, but that is a direction relative to the car. We wish to measure the direction that the car is turning at this instant in terms of the locations given by the parameterization in an <m>xyz</m>-coordinate system?
     </p>
     <figure xml:id="rc-plot2">
-      <caption> A plot of a racetrack with <m>\vT(2)</m> plotted in red</caption>
-      <image width="60%">
-        <description><p>A three dimensional plot of the path of a racetrack with the a red arrow starting at near then start of a gentle curve and pointing in a direction that is tangent to the curve at that point.  </p></description>
+      <caption>A plot of a racetrack with <m>\vT(2)</m> plotted in red</caption>
+      <image width="50%">
+        <description>
+          <p>
+            A three dimensional plot of the path of a racetrack with the a red arrow starting at near then start of a gentle curve and pointing in a direction that is tangent to the curve at that point.
+          </p>
+        </description>
         <sageplot variant="3d" label="interactive-rc-plot2">
           var('t')
           r2(t)=((3 + 2*sin(t))*cos(t), (3 - ((t - 2)*sin(4*t)))*sin(t), 1/30*t^2 *sin(3*t))
           tval=2
           rescale=1/3
           pos=r2(tval)
-          plot9=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=1,frame=False,)
+          plot9=parametric_plot(r2(t),(t,0,2*pi),aspect_ratio=1,color="black",thickness=3,frame=False,)
           plot9+=point(pos,color="black",size=40)
           v2(t)=diff(r2,t)
           a2(t)=diff(v2,t)
@@ -282,12 +306,11 @@
           aNN=at-aTT
           N=(1/aN)*aNN
           offset=0.25
-          plot9+=arrow(pos,pos+1.5*T,color="red",width=2)
-          plot9+=text3d("T",pos+1.15*T-0.25*N,color="red",fontsize=20,viewpoint=[[-0.0719,-0.5055,-0.8598],166.05],camera_position=[2.2814,6.9111,4.4164])
+          plot9+=arrow(pos,pos+1.5*T,color="red",width=3)
+          plot9+=text3d("T",pos+1.25*T-0.5*N,color="red",fontsize=20,viewpoint=[[-0.0719,-0.5055,-0.8598],166.05],camera_position=[2.2814,6.9111,4.4164])
           plot9
         </sageplot>
       </image>
-      
     </figure>
     <p>
       We first consider <m>\vT\, '=\frac{d\vT}{dt}</m>, which measures how quickly <m>\vT</m> is changing in terms of the parameter. The vector <m>\vT\, '=\frac{d\vT}{dt}</m> will measure the rate of change of the direction of travel. Since vectors have magnitude and direction, the derivative of a vector-valued function measures both the change in the magnitude of <m>\vT</m> <em>and</em> the change in the direction of <m>\vT</m>. Since <m>\vT</m> will always have length 1 (when <m>\vT</m> exists), <em>all</em> of the change in <m>\vT</m> corresponds to a change in direction. Thus, the direction of <m>\vT'=\frac{d\vT}{dt}</m> will be exactly what we are looking for: <m>\vT\, '</m> will point in the direction of turning. For now, we don't care about how fast the car is turning; we want to find the direction of the turning. This leads us to define the unit normal vector, denoted <m>\vN</m>, as the unit vector in the direction of <m>\vT\, '</m>.
@@ -296,25 +319,26 @@
       <statement>
         <p>
           The <term>unit normal vector</term> to a curve is denoted by <m>\vec{N}(t)</m>. This vector is computed as
-          <md> \vec{N}(t)=\frac{\vT\, '(t)}{\vecmag{{\vT\, '(t)}}}</md>.
+          <md>
+            \vec{N}(t)=\frac{\vT\, '(t)}{\vecmag{{\vT\, '(t)}}}
+          </md>.
           The unit normal vector measures the direction of turning along a parameterized curve.
         </p>
       </statement>
     </definition>
     <aside>
       <p>
-        We are able to define the unit normal without the classic calculus approach because our vector tools allowed us to make sense of this measurement rather than requiring a new tool. 
+        We are able to define the unit normal without the classic calculus approach because our vector tools allowed us to make sense of this measurement rather than requiring a new tool.
       </p>
     </aside>
     <p>
       Based on the definition of the unit normal vector, there are a few different characteristics a curve can have that would cause <m>\vN</m> to not exist. The next activity leads you to consider three different cases:
       <ol>
-        <li><m>\vN</m> will not exist if <m>\vT</m> does not exist </li>
-        <li><m>\vN</m> will not exist if <m>\vT\, '</m> does not exist </li>
-        <li><m>\vN</m> will not exist if <m>\vT\, '=\vec{0}</m> </li>
+        <li><m>\vN</m> will not exist if <m>\vT</m> does not exist</li>
+        <li><m>\vN</m> will not exist if <m>\vT\, '</m> does not exist</li>
+        <li><m>\vN</m> will not exist if <m>\vT\, '=\vec{0}</m></li>
       </ol>
     </p>
-   
     <activity workspace="1.5in" xml:id="N-DNE">
       <task>
         <statement>
@@ -335,7 +359,7 @@
             </sageplot>
           </image>
           <p>
-            You could also accomplish this by traveling on a curve that has a cusp point like the one below. At the cusp point it is not clear what the direction of travel will be. The derivative of the parameterization would not exist at this point, thus the velocity vector and <m>\vT</m> are undefined as well. 
+            You could also accomplish this by traveling on a curve that has a cusp point like the one below. At the cusp point it is not clear what the direction of travel will be. The derivative of the parameterization would not exist at this point, thus the velocity vector and <m>\vT</m> are undefined as well.
           </p>
           <image>
             <sageplot>
@@ -355,7 +379,7 @@
         </statement>
         <solution>
           <p>
-            <m>\vT' = \vzero</m> at the point below because <m>\vT</m> is defined but is not changing. This can occur at points where you are changing from a right to left turn as well. 
+            <m>\vT' = \vzero</m> at the point below because <m>\vT</m> is defined but is not changing. This can occur at points where you are changing from a right to left turn as well.
           </p>
           <image>
             <sageplot>
@@ -376,276 +400,44 @@
         </statement>
       </task> -->
     </activity>
- 
-
-  <example xml:id="helix-N">
-    <p>
-      In this example, we will calculate the unit normal vector for a helical path given by <m>\vr(t)=\langle \cos(t),\sin(t),\frac{t}{\pi}\rangle </m>. This is the same path as was used in <xref ref="helix-T"/> and was plotted in <xref ref="helix-plot1"/>.
-    </p>
-    <p>
-      From our work in <xref ref="helix-T"/>, we calculated
-      <md> \vT(t)= \frac{\vecv(t)}{\vecmag{{\vecv(t)}}}= \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\left\langle -\sin(t),\cos(t),\frac{1}{\pi} \right\rangle </md>
-      Using the definition of <m>\vN</m>, we need to compute the derivative of <m>\vT</m> with respect to <m>t</m>:
-      <md> \vT\, '(t)=\frac{d\vT}{dt}= \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\langle -\cos(t),-\sin(t),0 \rangle </md>
-      Note that in this example, the derivative of <m>\vT</m> is easily calculated for all time values but this will rarely be the case. Further, making a unit vector in the direction of <m>\vT(t)'=\frac{d\vT}{dt}</m> is routine and gives us the following calculation:
-      <md>
-        <mrow> \vec{N}(t) \amp= \frac{\vT\, '(t)}{\vecmag{{\vT'(t)}}} </mrow>
-        <mrow>            \amp= \frac{ \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\langle -\cos(t),-\sin(t),0 \rangle }{\frac{1}{\sqrt{1+\frac{1}{\pi^2}}}} </mrow>
-        <mrow>            \amp=  \langle -\cos(t),-\sin(t),0 \rangle </mrow>
-      </md> 
-    </p>
-    <p>
-      We can calculate <m>\vN(\frac{\pi}{2})=\langle 0,-1,0 \rangle</m> and <m>\vN(\frac{5\pi}{4})=\langle \frac{\sqrt{2}}{2},\frac{\sqrt{2}}{2},0 \rangle</m>. If we add these vectors to the plot of the helix with the unit tangent vectors, as in <xref ref="helix-plot2"/>, we can see that the direction of turning (as measured by <m>\vN</m>) is pointing toward the center of the helix. It should make sense the direction you are turning to stay on the helix is toward the inside of the circular trace. Note that the unit tangent vector has a vertical component which corresponds to going <q>up</q> the helix but there is no vertical component to <m>\vN</m>. This is because there is vertical motion, but there is no <em>turning</em> in the vertical direction. That is, the <m>z</m>-component of <m>\vT</m> is unchanging, which means that the vertical component of <m>\vT\, '</m> must be be zero. 
-    </p>
-    <figure xml:id="helix-plot3">
-      <caption> A plot of the helix with <m>\vT</m> and <m>\vN</m> plotted for a couple points</caption>
-      <image width="60%">
-        <description><p> A three dimensional plot of a helical path of radius one and change of height of 3 with the a blue and red arrow starting at the different points on the curve and pointing in a direction that is tangent to the curve at that point. At the point on the curve with the red arrow there is a green arrow perpendicular to the red arrow that points to the inside of the curve. At the point on the curve with the blue arrow, there is a orange arrow pointing to the inside of the curve. The red and blue arrows are labeled <m>\vT</m> and the green and yellow arrows are labeled <m>\vN</m>. </p></description>
-        <sageplot variant="3d" label="interactive-helix-plot3">
-          var('t')
-          offset=0.2
-          r2(t)=(sin(t),cos(t),t/pi)
-          plot10=parametric_plot(r2(t),(t,-pi,3*pi),aspect_ratio=1,color="black",thickness=2)
-          tval=pi/2
-          pos=r2(tval)
-          v2(t)=diff(r2,t)
-          a2(t)=diff(v2,t)
-          vt=v2(tval)
-          at=a2(tval)
-          T=vt/norm(vt)
-          aTT=(at*T)*T
-          aN=sqrt(norm(at)^2-(at*T)^2)
-          aNN=at-aTT
-          N=(1/aN)*aNN
-          plot10+=arrow(pos,pos+T,color="red",thickness=2)
-          plot10+=text3d("T",pos+1.15*T,color="red",fontsize=20)
-          plot10+=arrow(pos,pos+N,color="green",thickness=2)
-          plot10+=text3d("N",pos+N-offset*T,color="green",fontsize=20)
-          tval=5*pi/4
-          pos=r2(tval)
-          v2(t)=diff(r2,t)
-          a2(t)=diff(v2,t)
-          vt=v2(tval)
-          at=a2(tval)
-          T=vt/norm(vt)
-          aTT=(at*T)*T
-          aN=sqrt(norm(at)^2-(at*T)^2)
-          aNN=at-aTT
-          N=(1/aN)*aNN
-          plot10+=arrow(pos,pos+T,color="blue",thickness=2)
-          plot10+=text3d("T",pos+1.15*T,color="blue",fontsize=20)
-          plot10+=arrow(pos,pos+N,color="orange",thickness=2)
-          plot10+=text3d("N",pos+N-offset*T,color="orange",fontsize=20,viewpoint=[[-0.1392,-0.4403,-0.887],148.67],camera_position=[2.8862,4.3607,5.0912])
-          plot10
-        </sageplot>
-      </image>
-    </figure>
-  </example>
-  <p>
-    <xref ref="helix-N"/> is the exceptional case where <m>\vN</m> is easily calculated directly from the definition and the calculations are fairly clean. In the next activity, we will look at a curve with a simple polynomial parameterization that will demonstrate how easily the calculation of <m>\vN</m> can go off the rails.
-  </p>
- 
-  <activity workspace="1.5in" xml:id="difficult-calcN">
-  <introduction>
-    <p>
-      In general, calculating <m>\vN</m> as a function of the parameter <m>t</m> ends up being very difficult because there are multiple compositions of functions involved which means there is a nesting of chain rules involved in the definition. In this activity, we will examine how to go through the direct calculation of <m>\vN</m> for a curve parameterized by <m>\vr(t) =\langle t,t^2,t^3\rangle </m>.
-    </p>
-  </introduction>
-  <task>
-    <statement>
+    <example xml:id="helix-N">
       <p>
-        Calculate velocity <m>\vecv(t)</m> and <m>\text{speed}(t)</m> for the parameterization <m>\vr(t) =\langle t,t^2,t^3\rangle </m>.
+        In this example, we will calculate the unit normal vector for a helical path given by <m>\vr(t)=\langle \cos(t),\sin(t),\frac{t}{\pi}\rangle </m>. This is the same path as was used in <xref ref="helix-T"/> and was plotted in <xref ref="helix-plot1"/>.
       </p>
-    </statement>
-    <answer>
       <p>
-        
-      </p>
-    </answer>
-    <solution>
-      <p>
-        <m> \vecv(t)= \langle 1,2t,3t^2\rangle </m> and <m>\text{speed}(t)=\sqrt{1+4t^2+9t^4}</m>
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        Now calculate <m>\vT(t)</m> for the path given by <m>\vr(t) =\langle t,t^2,t^3\rangle </m>.
-      </p>
-    </statement>
-    <answer>
-      <p>
-        
-      </p>
-    </answer>
-    <solution>
-      <p>
-        <m>\vT= \frac{1}{\sqrt{1+4t^2+9t^4}} \langle 1,2t,3t^2\rangle </m>
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        Calculate the first component of <m>\vT\, '=\frac{d\vT}{dt}</m>.   
-      </p>
-    </statement>
-    <hint>
-      <p>
-        Remember that the derivative with respect to <m>t</m> is computed componentwise.
-      </p>
-    </hint>
-    <answer>
-      <p>
-        
-      </p>
-    </answer>
-    <solution>
-      <p>
-        The first component of <m>\vT\, '</m> is <m>-\frac{1}{2}\left(1+4t^2+9t^4\right)^{-3/2} (8t+36t^3)</m>
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        Calculate the second component of <m>\vT\, '</m>. 
-      </p>
-    </statement>
-    <answer>
-      <p>
-        The second component of <m>\vT\, '</m> is <m>(2)(1+4t^2+9t^4)^{-1/2}+(2t)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right)</m>
-      </p>
-    </answer>
-    <solution>
-      <p>
-        The second component of <m>\vT\, '</m> is <m>(2)(1+4t^2+9t^4)^{-1/2}+(2t)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right)</m>
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        Calculate the third component of <m>\vT\, '</m>. 
-      </p>
-    </statement>
-    <answer>
-      <p>
-        The third component of <m>\vT\, '</m> is <m>(6t)(1+4t^2+9t^4)^{-1/2}+(3t^2)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right)</m>
-      </p>
-    </answer>
-    <solution>
-      <p>
-        The third component of <m>\vT\, '</m> is <m>(6t)(1+4t^2+9t^4)^{-1/2}+(3t^2)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right)</m>
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        Put together your work for the three components of <m>\vT\, '</m>. 
-      </p>
-    </statement>
-    <solution>
-      <p>
-        <m>\vT\, ' = \left\langle -\frac{1}{2}\left(1+4t^2+9t^4\right)^{-3/2} (8t+36t^3), (2)(1+4t^2+9t^4)^{-1/2}+(2t)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right), (6t)(1+4t^2+9t^4)^{-1/2}+(3t^2)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right) \right\rangle</m>
-      </p>
-    </solution>
-  </task>
-  <task>
-    <statement>
-      <p>
-        In the previous part, you likely decided that trying to simplify your formulas for <m>\frac{d\vT}{dt}</m> was more complicated than you had space for on your paper, and note that we still would need to calculate <m>\vecmag{\frac{d\vT}{dt}}</m>. Instead of doing more intricate algebraic computations, describe how you would calculate <m>\vN</m> if you had nice formulas for <m>\frac{d\vT}{dt}</m> and <m>\vecmag{\frac{d\vT}{dt}}</m>.
-      </p>
-    </statement>
-    <solution>
-      <p>
-        We would need to make the derivative of <m>\vT</m> with respect to <m>t</m> a unit vector by dividing by the length. 
-      </p>
-    </solution>
-  </task>
-</activity>
- 
-<p>
-  As talked about in <xref ref="subsec-unit-tangent"/>, the unit tangent vector <m>\vT</m> measures the direction of <em>travel</em> along a parameterized curve. The unit normal vector <m>\vN</m> measures the direction that an object is <em>turning</em> in order to stay on the curve. In <xref ref="helix-plot3"/>, we observed that the unit tangent and unit normal vectors at each point along the curve were orthogonal to each other.
-</p>
-<question>
-  <p>
-    Can <m>\vN</m> have any part parallel to <m>\vT</m> or must <m>\vT</m> and <m>\vN</m> be orthogonal?
-  </p>
-</question>
-<p>
-  We first answer this question with a conceptual, geometric argument. By <xref ref="def-unit-normal"/>, the unit normal vector is parallel to <m>\vT\, '=\frac{d\vT}{dt}</m>. The derivative of the unit tangent vector will measure the change in <m>\vT</m>, and since <m>\vT</m> is a vector, this includes change in both the magnitude and the direction of <m>\vT</m>. Since the length of <m>\vT</m> does not change, <em>all</em> of <m>\vT\, '</m> represents change in the direction of <m>\vT</m>. This is an intuitive argument for why <m>\vT</m> and <m>\vN</m> are orthogonal. We next state this formally for future reference and present a formal, algebraic argument.
-</p>
-<proposition xml:id="TdotNzero">
-  <statement>
-    <p>
-      The unit tangent vector <m>\vT</m> and the unit normal vector <m>\vN</m> are orthogonal so that 
-      <md>
-        \vT\cdot \vN = 0
-      </md>.
-      
-    </p>
-  </statement>
-  <proof>
-    <p>
-      Here we give a rigorous, algebraic argument. However, this argument does not provide insight into the measurements or relationship between <m>\vT</m> and <m>\vN</m> that the paragraph before this Key Idea presents. For this algebraic argument, we consider at the derivative of <m>\vecmag{\vT}^2</m>. Because the length of <m>\vT</m> is constant, we must have that <m> \frac{d}{dt}\left(\vecmag{\vT}^2 \right)=0</m>. To simplify <m> \frac{d}{dt}\left(\vecmag{\vT}^2 \right)</m>, we use properties of the dot product related to the magnitude, the derivative product rule for the dot product, and finally the commutative property of the dot product. Hence, we see
-      <md>
-        <mrow> \frac{d}{dt}\left(\vecmag{ \vT }^2 \right) \amp=\frac{d}{dt}\left(\vT \cdot \vT \right)  </mrow>
-        <mrow> \amp= \vT' \cdot \vT + \vT \cdot \vT' </mrow>
-        <mrow> \amp= 2 \vT \cdot \vT'</mrow>
-      </md>
-      If <m>0=\frac{d}{dt}\left(\vecmag{\vT}^2\right) = 2 \vT \cdot \vT'</m>, then <m>\vT</m> and <m>\vT'</m> are orthogonal. Since <m>\vN</m> is parallel to <m>\vT'</m>, we must also have that <m>\vT</m> and <m>\vN</m> are orthogonal.
-    </p>
-  </proof>
-</proposition>
-
-</subsection>
-<subsection xml:id="subsec-B">
-  <title>The Binormal Vector</title>
-  <p>
-    Since the title of this section is <xref ref="S-VVF-TNB" text="title"/> and we have defined <m>\vT</m> and <m>\vN</m>, you likely are expecting the definition of a vector called <m>\vB</m>, which we do in this subsection. Since we saw in <xref ref="TdotNzero"/> that the unit tangent and unit normal vectors are orthogonal, this final vector will be defined in a way that completes a right-handed coordinate system with <m>\vT</m> and <m>\vN</m>.
-  </p>
-  <definition xml:id="def-binormal">
-    <statement>
-      <p>
-        The <term>binormal vector</term>, denoted <m>\vec{B}</m>, for a parameterized curve is defined as <md> \vec{B}=\vT \times \vec{N}</md>.
-      </p>
-    </statement>
-  </definition>
-  <p>
-    This definition of <m>\vB</m> creates a three-dimensional right-handed coordinate system that is relative to the motion along the curve. Notice that while we had to divide by magnitude to ensure that <m>\vT</m> and <m>\vN</m> were unit vectors, the binormal vector is a unit vector because <m>\vecmag{\vT \times \vN } = \vecmag{\vT} \vecmag{\vN} \sin(\theta)</m> where <m>\theta</m> is the angle between <m>\vT</m> and <m>\vN</m>. Since <m>\vT</m> and <m>\vN</m> are unit vectors and orthogonal to each other, we see that <m>\vecmag{\vT}\vecmag{\vN} \sin(\theta)= 1</m>. The binormal vector <m>\vB</m> gives the axis of rotation for the motion along the curve. This measure of rotation follows our right-handed measure of rotation. If you put the fingers of your right hand in the direction of travel (<m>\vT</m>) and curl your fingers in the direction of turning (<m>\vN</m>), then your thumb will correspond to the axis of rotation based on how you are moving along the curve.
-  </p>
-  <p>
-    The <term>TNB frame</term> is also called the <term>Frenet frame</term><idx><h>frame</h><h>TNB</h></idx><idx><h>frame</h><h>Frenet</h></idx><idx><h>TNB frame</h></idx><idx><h>Frenet frame</h></idx> and is frequently used in fields such as aviation and space travel because much of the important flight information is expressed in terms of relative measurements to the craft and its motion. The plane determined by the vectors <m>\vN(t)</m> and <m>\vB(t)</m> is called the <em>normal plane</em> to the curve at <m>t</m> and consists of all lines that are orthogonal to the tangent line to the curve at <m>t</m>. The plane determined by <m>\vT(t)</m> and <m>\vN(t)</m> is called the <em>osculating plane</em> and is the plane the comes closest to containing the curve for inputs near <m>t</m>. In the remaining sections of this chapter, we will return to these ideas of what is happening on the osculating plane. 
-  </p>
-  <example>
-    <p>
-      In this example, we complete the  calculation of the TNB frame for the helix given by <m>\vr(t)=\langle \cos(t),\sin(t)\frac{t}{\pi}\rangle </m>. From <xref ref="helix-T"/> and <xref ref="helix-N"/> we have the following:
+        From our work in <xref ref="helix-T"/>, we calculated
         <md>
-          <mrow> \vT(t) \amp= \frac{\vecv(t)}{\vecmag{{\vecv(t)}}}= \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\left\langle -\sin(t),\cos(t),\frac{1}{\pi} \right\rangle </mrow>
-          <mrow> \vN \amp= \langle -\cos(t),-\sin(t),0\rangle </mrow>
-        </md> 
-      Using the definition for <m>\vB</m>, we have
-      <md> \vB = \vT \times \vN = \frac{1}{\sqrt{1+\frac{1}{\pi^2}}} \left\langle \frac{1}{\pi}\sin(t), -\frac{1}{\pi}\cos(t), \sin(t)^2+\cos(t)^2 \right\rangle </md>
-      Factoring out <m>\frac{1}{\pi}</m> from each component and simplifying the coefficient gives
-      <md> \vB = \frac{1}{\sqrt{\pi^2+1}} \langle \sin(t), -\cos(t), \pi \rangle  </md>.
-      <xref ref="helix-plot4"/> shows the helix with the TNB frame depicted at a single point. You can adjust the location of the TNB frame by moving the slider.
-    </p>
-    <figure xml:id="helix-plot4">
-      <caption> A plot of the helix with the TNB frame plotted</caption>
-      <interactive label="interactive-helix-plot4" platform="sage" width="93%" aspect="1:1.11">
-        <description><p> An interactive three dimensional plot of a helical path of radius one and change of height of 3 with a slider above the plot that changes where the highlighted point on the path appears. At the highlighted point, there is a red arrow pointing in the tangent direction and is labeled <m>\vT</m>. At the highlighted point, there is a blue arrow pointing toward the inside of the turn and is labeled <m>/vN</m>. At the highlighted point, a green arrow is drawn perpendicular to the red and blue arrows. The green arrow is labeled <m>\vB</m>.</p></description>
-        <slate surface="sage">
-          var('t')
-          r2(t)=(cos(t),sin(t),t/pi)
-          rescale=1/3
-          offset=0.15
-          def TNBhelix(tval):
+          \vT(t)= \frac{\vecv(t)}{\vecmag{{\vecv(t)}}}= \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\left\langle -\sin(t),\cos(t),\frac{1}{\pi} \right\rangle
+        </md>
+        Using the definition of <m>\vN</m>, we need to compute the derivative of <m>\vT</m> with respect to <m>t</m>:
+        <md>
+          \vT\, '(t)=\frac{d\vT}{dt}= \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\langle -\cos(t),-\sin(t),0 \rangle
+        </md>
+        Note that in this example, the derivative of <m>\vT</m> is easily calculated for all time values but this will rarely be the case. Further, making a unit vector in the direction of <m>\vT(t)'=\frac{d\vT}{dt}</m> is routine and gives us the following calculation:
+        <md>
+          <mrow> \vec{N}(t) \amp= \frac{\vT\, '(t)}{\vecmag{{\vT'(t)}}} </mrow>
+          <mrow>            \amp= \frac{ \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\langle -\cos(t),-\sin(t),0 \rangle }{\frac{1}{\sqrt{1+\frac{1}{\pi^2}}}} </mrow>
+          <mrow>            \amp=  \langle -\cos(t),-\sin(t),0 \rangle </mrow>
+        </md>
+      </p>
+      <p>
+        We can calculate <m>\vN(\frac{\pi}{2})=\langle 0,-1,0 \rangle</m> and <m>\vN(\frac{5\pi}{4})=\langle \frac{\sqrt{2}}{2},\frac{\sqrt{2}}{2},0 \rangle</m>. If we add these vectors to the plot of the helix with the unit tangent vectors, as in <xref ref="helix-plot2"/>, we can see that the direction of turning (as measured by <m>\vN</m>) is pointing toward the center of the helix. It should make sense the direction you are turning to stay on the helix is toward the inside of the circular trace. Note that the unit tangent vector has a vertical component which corresponds to going <q>up</q> the helix but there is no vertical component to <m>\vN</m>. This is because there is vertical motion, but there is no <em>turning</em> in the vertical direction. That is, the <m>z</m>-component of <m>\vT</m> is unchanging, which means that the vertical component of <m>\vT\, '</m> must be be zero.
+      </p>
+      <figure xml:id="helix-plot3">
+        <caption>A plot of the helix with <m>\vT</m> and <m>\vN</m> plotted for a couple points</caption>
+        <image width="60%">
+          <description>
+            <p>
+              A three dimensional plot of a helical path of radius one and change of height of 3 with the a blue and red arrow starting at the different points on the curve and pointing in a direction that is tangent to the curve at that point. At the point on the curve with the red arrow there is a green arrow perpendicular to the red arrow that points to the inside of the curve. At the point on the curve with the blue arrow, there is a orange arrow pointing to the inside of the curve. The red and blue arrows are labeled <m>\vT</m> and the green and yellow arrows are labeled <m>\vN</m>.
+            </p>
+          </description>
+          <sageplot variant="3d" label="interactive-helix-plot3">
+            var('t')
+            offset=0.2
+            r2(t)=(sin(t),cos(t),t/pi)
+            plot10=parametric_plot(r2(t),(t,-pi,3*pi),aspect_ratio=1,color="black",thickness=2)
+            tval=pi/2
             pos=r2(tval)
-            plot11=parametric_plot(r2(t),(t,-pi,3*pi),aspect_ratio=1,color="black",thickness=2,axes=False)
-            plot11+=point(pos,color="black",size=25)
             v2(t)=diff(r2,t)
             a2(t)=diff(v2,t)
             vt=v2(tval)
@@ -655,116 +447,347 @@
             aN=sqrt(norm(at)^2-(at*T)^2)
             aNN=at-aTT
             N=(1/aN)*aNN
-            B(t)=(1/(sqrt(1+pi^2))*sin(t),-1/(sqrt(1+pi^2))*cos(t),pi/(sqrt(1+pi^2)))
-            Bt=B(tval)
-            plot11+=arrow(pos,pos+T,color="red",thickness=2)
-            plot11+=text3d("T",pos+T-2*offset*N,color="red",fontsize=20)
-            plot11+=arrow(pos,pos+N,color="blue",thickness=2)
-            plot11+=text3d("N",pos+N-offset*T,color="blue",fontsize=20)
-            plot11+=arrow(pos,pos+Bt,color="green")
-            plot11+=text3d("B",pos+1.1*Bt,color="green",fontsize=20,viewpoint=[[-0.3294,-0.5101,-0.7946],125.68],camera_position=[5.6019,2.835,3.815])
-            return plot11
-          frames1=[TNBhelix(tval*pi/30) for tval in range(0,60)]
-          plot123=animate(frames1).interactive(delay=20,auto_play=False,animation_controls=True)
-          plot123
-        </slate>
-      </interactive>
-    </figure>
+            plot10+=arrow(pos,pos+T,color="red",thickness=2)
+            plot10+=text3d("T",pos+1.15*T,color="red",fontsize=20)
+            plot10+=arrow(pos,pos+N,color="green",thickness=2)
+            plot10+=text3d("N",pos+N-offset*T,color="green",fontsize=20)
+            tval=5*pi/4
+            pos=r2(tval)
+            v2(t)=diff(r2,t)
+            a2(t)=diff(v2,t)
+            vt=v2(tval)
+            at=a2(tval)
+            T=vt/norm(vt)
+            aTT=(at*T)*T
+            aN=sqrt(norm(at)^2-(at*T)^2)
+            aNN=at-aTT
+            N=(1/aN)*aNN
+            plot10+=arrow(pos,pos+T,color="blue",thickness=2)
+            plot10+=text3d("T",pos+1.15*T,color="blue",fontsize=20)
+            plot10+=arrow(pos,pos+N,color="orange",thickness=2)
+            plot10+=text3d("N",pos+N-offset*T,color="orange",fontsize=20,viewpoint=[[-0.1392,-0.4403,-0.887],148.67],camera_position=[2.8862,4.3607,5.0912])
+            plot10
+          </sageplot>
+        </image>
+      </figure>
+    </example>
     <p>
-      Note that as you change the <m>t</m>-value and move around the helix, the unit tangent points in the direction of travel, the unit normal points in the direction the object is turning (always to the left while going up the helix), and the binormal vector is the axis of rotation for the <m>\vT</m> and <m>\vN</m> vectors. If you curl the fingers on your right hand from the direction of <m>\vT</m> toward the direction of <m>\vN</m>, notice that your thumb will point in the direction of <m>\vB</m>. This sets up the TNB frame as a right-handed coordinate system that changes relative to the motion of the object. 
+      <xref ref="helix-N"/> is the exceptional case where <m>\vN</m> is easily calculated directly from the definition and the calculations are fairly clean. In the next activity, we will look at a curve with a simple polynomial parameterization that will demonstrate how easily the calculation of <m>\vN</m> can go off the rails.
     </p>
-  </example>
-</subsection>
-<subsection xml:id="subsec-driverroadTNB">
-  <title>The Driver or the Road: TNB Frame</title>
-  <p>
-    To conclude this section, we consider whether the measurements of <m>\vT</m>, <m>\vN</m>, and <m>\vB</m> are properties of the driver or the road. A parameterized curve  has a stated orientation (direction of travel). Remember that a measurement involving a parameterized curve is a property of the driver if two different parameterizations can have different measurements at the same location on the curve. It is important to remember that this does not mean that you look at the same parameter value on the curve, but rather the same <em>location</em> on the curve. A measurement on a parameterized curve is a property of the road if <em>every</em> parameterization of this curve must have the same measurement for a fixed location on the curve. These are the same ideas that were first discussed in <xref ref="driver_road_act"/>. In the analogy of a parameterization being a description for how a particular race car travels around a track as a function of time, a measurement is a property of the driver if that measurement can have different values for different drivers when measured at the same point on the racetrack. A measurement is a property of the road if that measurement <em>must</em> have the same value for <em>all</em> drivers when measured at the same point on the racetrack.
-  </p>
-  
-   
-  <activity workspace="1.5in" xml:id="act-S-VVF-TNB-driver-road">
-    <task xml:id="task-S-VVF-TNB-direction-travel">
-      <title>Direction of Travel</title>
-      <statement>
+    <activity workspace="1.5in" xml:id="difficult-calcN">
+      <introduction>
         <p>
-          Each race car has a 1 meter arrow attached to the hood of the car which points straight ahead. This arrow will measure the three dimensional vector that is the direction of travel. Is the direction of travel a property of the driver or the road? Be sure to explain your answer.
+          In general, calculating <m>\vN</m> as a function of the parameter <m>t</m> ends up being very difficult because there are multiple compositions of functions involved which means there is a nesting of chain rules involved in the definition. In this activity, we will examine how to go through the direct calculation of <m>\vN</m> for a curve parameterized by <m>\vr(t) =\langle t,t^2,t^3\rangle </m>.
         </p>
-      </statement>
-      <solution>
-        <p>
-          The direction of travel is a property of the road. If we look at a particular point on the track, every driver will have the same direction of travel at that point (regardless of how they are driving). Remember that all of the drivers will need to stay on the track. 
-        </p>
-      </solution>
-    </task>
-    <task>
-      <title>Turn Signal</title>
-      <statement>
-        <p>
-          The turn signal is measured by checking to see if the steering wheel is turned left or right. We are not measuring how much the steering wheel is turned in either direction, just whether the wheel is turned left or right. If the steering wheel is not turned either way at the instant we measure , then we say there is no turn signal because the car isn't turning at that instant. Is the turn signal a property of the driver or the road? Be sure to explain your answer.
-        </p>
-      </statement>
-      <solution>
-        <p>
-          The turn signal is a property of the road. If we look at a particular point on the track, every driver will have to be turning the same direction at that point. How much <q>turning</q> the driver feels will change with the way the driver is driving but every driver will have to turn the same way to stay on the track. Not every driver will need to turn the steering wheel the same amount but all drivers will need to have the wheel turned to the right (or left) based on the track at that location. 
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task-S-VVF-TNB-direction-turning">
-      <title>Direction of Turning</title>
-      <statement>
-        <p>
-          The direction of turning is measured by using a 1 meter arrow that sticks perpendicularly out of the left side of the car when the steering wheel is turned left and out of the right side of the car when the steering wheel is turned right. We are not measuring how much the wheel is turned in either direction, just whether the wheel is turned left or right. If the steering wheel is not turned either way at the instant we measure the direction of turning, then we say there is no direction of turning because the car isn't turning at that instant. Is the direction of turning as a vector in <m>\mathbb{R}^3</m> a property of the driver or the road? Be sure to explain your answer.
-        </p>
-      </statement>
-      <solution>
-        <p>
-          The direction of turning is a property of the road. The turn signal measures whether the steering wheel is turned left or right, but that direction is manifested in three dimensions as the vector measuring the direction of turning.
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-        <p>
-          Is <m>\vB</m> a property of the driver or the road? Justify your ideas.
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Use the definition of <m>\vB</m> and your answers to <xref ref="task-S-VVF-TNB-direction-travel" text="type-local"/> and <xref ref="task-S-VVF-TNB-direction-turning" text="type-local"/>.
-        </p>
-      </hint>
-      <solution>
-        <p>
-          As we discussed above, every driver would have to have the same unit normal and unit tangent vectors at each location on the track, thus all drivers would have to have the result for the cross product of <m>\vT</m> and <m>\vN</m>.
-        </p>
-      </solution>
-    </task>
-  </activity>
- 
-</subsection>
-<outcomes>
-  <ul>
-    <li>
+      </introduction>
+      <task>
+        <statement>
+          <p>
+            Calculate velocity <m>\vecv(t)</m> and <m>\text{speed}(t)</m> for the parameterization <m>\vr(t) =\langle t,t^2,t^3\rangle </m>.
+          </p>
+        </statement>
+        <answer>
+          <p/>
+        </answer>
+        <solution>
+          <p>
+            <m> \vecv(t)= \langle 1,2t,3t^2\rangle </m> and <m>\text{speed}(t)=\sqrt{1+4t^2+9t^4}</m>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Now calculate <m>\vT(t)</m> for the path given by <m>\vr(t) =\langle t,t^2,t^3\rangle </m>.
+          </p>
+        </statement>
+        <answer>
+          <p/>
+        </answer>
+        <solution>
+          <p>
+            <m>\vT= \frac{1}{\sqrt{1+4t^2+9t^4}} \langle 1,2t,3t^2\rangle </m>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Calculate the first component of <m>\vT\, '=\frac{d\vT}{dt}</m>.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Remember that the derivative with respect to <m>t</m> is computed componentwise.
+          </p>
+        </hint>
+        <answer>
+          <p/>
+        </answer>
+        <solution>
+          <p>
+            The first component of <m>\vT\, '</m> is <m>-\frac{1}{2}\left(1+4t^2+9t^4\right)^{-3/2} (8t+36t^3)</m>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Calculate the second component of <m>\vT\, '</m>.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            The second component of <m>\vT\, '</m> is <m>(2)(1+4t^2+9t^4)^{-1/2}+(2t)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right)</m>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            The second component of <m>\vT\, '</m> is <m>(2)(1+4t^2+9t^4)^{-1/2}+(2t)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right)</m>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Calculate the third component of <m>\vT\, '</m>.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            The third component of <m>\vT\, '</m> is <m>(6t)(1+4t^2+9t^4)^{-1/2}+(3t^2)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right)</m>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            The third component of <m>\vT\, '</m> is <m>(6t)(1+4t^2+9t^4)^{-1/2}+(3t^2)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right)</m>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Put together your work for the three components of <m>\vT\, '</m>.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            <m>\vT\, ' = \left\langle -\frac{1}{2}\left(1+4t^2+9t^4\right)^{-3/2} (8t+36t^3), (2)(1+4t^2+9t^4)^{-1/2}+(2t)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right), (6t)(1+4t^2+9t^4)^{-1/2}+(3t^2)\left(-\frac{1}{2}(1+4t^2+9t^4)^{-3/2} (8t+36t^3)\right) \right\rangle</m>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            In the previous part, you likely decided that trying to simplify your formulas for <m>\frac{d\vT}{dt}</m> was more complicated than you had space for on your paper, and note that we still would need to calculate <m>\vecmag{\frac{d\vT}{dt}}</m>. Instead of doing more intricate algebraic computations, describe how you would calculate <m>\vN</m> if you had nice formulas for <m>\frac{d\vT}{dt}</m> and <m>\vecmag{\frac{d\vT}{dt}}</m>.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            We would need to make the derivative of <m>\vT</m> with respect to <m>t</m> a unit vector by dividing by the length.
+          </p>
+        </solution>
+      </task>
+    </activity>
+    <p>
+      As talked about in <xref ref="subsec-unit-tangent"/>, the unit tangent vector <m>\vT</m> measures the direction of <em>travel</em> along a parameterized curve. The unit normal vector <m>\vN</m> measures the direction that an object is <em>turning</em> in order to stay on the curve. In <xref ref="helix-plot3"/>, we observed that the unit tangent and unit normal vectors at each point along the curve were orthogonal to each other.
+    </p>
+    <question>
       <p>
-        The unit tangent vector, <m>\vT(t)=\frac{\vecv}{\vecmag{\vecv}}</m>, measures the direction of travel for an object along a parameterized curve.
+        Can <m>\vN</m> have any part parallel to <m>\vT</m> or must <m>\vT</m> and <m>\vN</m> be orthogonal?
       </p>
-    </li>
-
-    <li>
+    </question>
+    <p>
+      We first answer this question with a conceptual, geometric argument. By <xref ref="def-unit-normal"/>, the unit normal vector is parallel to <m>\vT\, '=\frac{d\vT}{dt}</m>. The derivative of the unit tangent vector will measure the change in <m>\vT</m>, and since <m>\vT</m> is a vector, this includes change in both the magnitude and the direction of <m>\vT</m>. Since the length of <m>\vT</m> does not change, <em>all</em> of <m>\vT\, '</m> represents change in the direction of <m>\vT</m>. This is an intuitive argument for why <m>\vT</m> and <m>\vN</m> are orthogonal. We next state this formally for future reference and present a formal, algebraic argument.
+    </p>
+    <proposition xml:id="TdotNzero">
+      <statement>
+        <p>
+          The unit tangent vector <m>\vT</m> and the unit normal vector <m>\vN</m> are orthogonal so that
+          <md>
+            \vT\cdot \vN = 0
+          </md>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Here we give a rigorous, algebraic argument. However, this argument does not provide insight into the measurements or relationship between <m>\vT</m> and <m>\vN</m> that the paragraph before this Key Idea presents. For this algebraic argument, we consider at the derivative of <m>\vecmag{\vT}^2</m>. Because the length of <m>\vT</m> is constant, we must have that <m> \frac{d}{dt}\left(\vecmag{\vT}^2 \right)=0</m>. To simplify <m> \frac{d}{dt}\left(\vecmag{\vT}^2 \right)</m>, we use properties of the dot product related to the magnitude, the derivative product rule for the dot product, and finally the commutative property of the dot product. Hence, we see
+          <md>
+            <mrow> \frac{d}{dt}\left(\vecmag{ \vT }^2 \right) \amp=\frac{d}{dt}\left(\vT \cdot \vT \right)  </mrow>
+            <mrow> \amp= \vT' \cdot \vT + \vT \cdot \vT' </mrow>
+            <mrow> \amp= 2 \vT \cdot \vT'</mrow>
+          </md>
+          If <m>0=\frac{d}{dt}\left(\vecmag{\vT}^2\right) = 2 \vT \cdot \vT'</m>, then <m>\vT</m> and <m>\vT'</m> are orthogonal. Since <m>\vN</m> is parallel to <m>\vT'</m>, we must also have that <m>\vT</m> and <m>\vN</m> are orthogonal.
+        </p>
+      </proof>
+    </proposition>
+  </subsection>
+  <subsection xml:id="subsec-B">
+    <title>The Binormal Vector</title>
+    <p>
+      Since the title of this section is <xref ref="S-VVF-TNB" text="title"/> and we have defined <m>\vT</m> and <m>\vN</m>, you likely are expecting the definition of a vector called <m>\vB</m>, which we do in this subsection. Since we saw in <xref ref="TdotNzero"/> that the unit tangent and unit normal vectors are orthogonal, this final vector will be defined in a way that completes a right-handed coordinate system with <m>\vT</m> and <m>\vN</m>.
+    </p>
+    <definition xml:id="def-binormal">
+      <statement>
+        <p>
+          The <term>binormal vector</term>, denoted <m>\vec{B}</m>, for a parameterized curve is defined as
+          <md>
+            \vec{B}=\vT \times \vec{N}
+          </md>.
+        </p>
+      </statement>
+    </definition>
+    <p>
+      This definition of <m>\vB</m> creates a three-dimensional right-handed coordinate system that is relative to the motion along the curve. Notice that while we had to divide by magnitude to ensure that <m>\vT</m> and <m>\vN</m> were unit vectors, the binormal vector is a unit vector because <m>\vecmag{\vT \times \vN } = \vecmag{\vT} \vecmag{\vN} \sin(\theta)</m> where <m>\theta</m> is the angle between <m>\vT</m> and <m>\vN</m>. Since <m>\vT</m> and <m>\vN</m> are unit vectors and orthogonal to each other, we see that <m>\vecmag{\vT}\vecmag{\vN} \sin(\theta)= 1</m>. The binormal vector <m>\vB</m> gives the axis of rotation for the motion along the curve. This measure of rotation follows our right-handed measure of rotation. If you put the fingers of your right hand in the direction of travel (<m>\vT</m>) and curl your fingers in the direction of turning (<m>\vN</m>), then your thumb will correspond to the axis of rotation based on how you are moving along the curve.
+    </p>
+    <p>
+      The <term>TNB frame</term> is also called the <term>Frenet frame</term><idx><h>frame</h><h>TNB</h></idx><idx><h>frame</h><h>Frenet</h></idx><idx><h>TNB frame</h></idx><idx><h>Frenet frame</h></idx> and is frequently used in fields such as aviation and space travel because much of the important flight information is expressed in terms of relative measurements to the craft and its motion. The plane determined by the vectors <m>\vN(t)</m> and <m>\vB(t)</m> is called the <em>normal plane</em> to the curve at <m>t</m> and consists of all lines that are orthogonal to the tangent line to the curve at <m>t</m>. The plane determined by <m>\vT(t)</m> and <m>\vN(t)</m> is called the <em>osculating plane</em> and is the plane the comes closest to containing the curve for inputs near <m>t</m>. In the remaining sections of this chapter, we will return to these ideas of what is happening on the osculating plane.
+    </p>
+    <example>
       <p>
-        The unit normal vector, <m>\vN(t)=\frac{\vT\, '}{\vecmag{\vT\, '}}</m>, measures the direction that an object is turning in order to stay on a parameterized curve.
+        In this example, we complete the calculation of the TNB frame for the helix given by <m>\vr(t)=\langle \cos(t),\sin(t),\frac{t}{\pi}\rangle </m>. From <xref ref="helix-T"/> and <xref ref="helix-N"/> we have the following:
+        <md>
+          <mrow> \vT(t) \amp= \frac{\vecv(t)}{\vecmag{{\vecv(t)}}}= \frac{1}{\sqrt{1+\frac{1}{\pi^2}}}\left\langle -\sin(t),\cos(t),\frac{1}{\pi} \right\rangle </mrow>
+          <mrow> \vN \amp= \langle -\cos(t),-\sin(t),0\rangle </mrow>
+        </md>
+        Using the definition for <m>\vB</m>, we have
+        <md>
+          \vB = \vT \times \vN = \frac{1}{\sqrt{1+\frac{1}{\pi^2}}} \left\langle \frac{1}{\pi}\sin(t), -\frac{1}{\pi}\cos(t), \sin(t)^2+\cos(t)^2 \right\rangle
+        </md>
+        Factoring out <m>\frac{1}{\pi}</m> from each component and simplifying the coefficient gives
+        <md>
+          \vB = \frac{1}{\sqrt{\pi^2+1}} \langle \sin(t), -\cos(t), \pi \rangle
+        </md>.
+        <xref ref="helix-plot4"/> shows the helix with the TNB frame depicted at a single point. You can adjust the location of the TNB frame by moving the slider.
       </p>
-    </li>
-
-    <li>
+      <figure xml:id="helix-plot4">
+        <caption>A plot of the helix with the TNB frame plotted</caption>
+        <image width="60%">
+          <description>
+            <p>
+              An interactive three dimensional plot of a helical path of radius one and change of height of 3 with a slider above the plot that changes where the highlighted point on the path appears. At the highlighted point, there is a red arrow pointing in the tangent direction and is labeled <m>\vT</m>. At the highlighted point, there is a blue arrow pointing toward the inside of the turn and is labeled <m>/vN</m>. At the highlighted point, a green arrow is drawn perpendicular to the red and blue arrows. The green arrow is labeled <m>\vB</m>.
+            </p>
+          </description>
+          <sageplot variant="3d" label="interactive-helix-plot4">
+            var('t')
+            r2(t)=(cos(t),sin(t),t/pi)
+            rescale=1/3
+            offset=0.15
+            def TNBhelix(tval):
+              pos=r2(tval)
+              plot11=parametric_plot(r2(t),(t,-pi,3*pi),aspect_ratio=1,color="black",thickness=2,axes=False)
+              plot11+=point(pos,color="black",size=25)
+              v2(t)=diff(r2,t)
+              a2(t)=diff(v2,t)
+              vt=v2(tval)
+              at=a2(tval)
+              T=vt/norm(vt)
+              aTT=(at*T)*T
+              aN=sqrt(norm(at)^2-(at*T)^2)
+              aNN=at-aTT
+              N=(1/aN)*aNN
+              B(t)=(1/(sqrt(1+pi^2))*sin(t),-1/(sqrt(1+pi^2))*cos(t),pi/(sqrt(1+pi^2)))
+              Bt=B(tval)
+              plot11+=arrow(pos,pos+T,color="red",thickness=2)
+              plot11+=text3d("T",pos+T-2*offset*N,color="red",fontsize=20)
+              plot11+=arrow(pos,pos+N,color="blue",thickness=2)
+              plot11+=text3d("N",pos+N-offset*T,color="blue",fontsize=20)
+              plot11+=arrow(pos,pos+Bt,color="green")
+              plot11+=text3d("B",pos+1.1*Bt,color="green",fontsize=20,viewpoint=[[-0.3294,-0.5101,-0.7946],125.68],camera_position=[5.6019,2.835,3.815])
+              return plot11
+            frames1=[TNBhelix(tval*pi/30) for tval in range(0,60)]
+            plot123=animate(frames1).interactive(delay=20,auto_play=False,animation_controls=True)
+            plot123
+          </sageplot>
+        </image>
+      </figure>
       <p>
-        The binormal vector, <m>\vB(t)= \vT \times \vN</m>, is the direction of the axis for which <m>\vT</m> and <m>\vN</m> are rotating around.
+        Note that as you change the <m>t</m>-value and move around the helix, the unit tangent points in the direction of travel, the unit normal points in the direction the object is turning (always to the left while going up the helix), and the binormal vector is the axis of rotation for the <m>\vT</m> and <m>\vN</m> vectors. If you curl the fingers on your right hand from the direction of <m>\vT</m> toward the direction of <m>\vN</m>, notice that your thumb will point in the direction of <m>\vB</m>. This sets up the TNB frame as a right-handed coordinate system that changes relative to the motion of the object.
       </p>
-    </li>
-  </ul>
-
-</outcomes>
-
-    <xi:include href="exercises/ez-S_VVF_TNB.ptx"/>
-    
+    </example>
+  </subsection>
+  <subsection xml:id="subsec-driverroadTNB">
+    <title>The Driver or the Road: TNB Frame</title>
+    <p>
+      To conclude this section, we consider whether the measurements of <m>\vT</m>, <m>\vN</m>, and <m>\vB</m> are properties of the driver or the road. A parameterized curve has a stated orientation (direction of travel). Remember that a measurement involving a parameterized curve is a property of the driver if two different parameterizations can have different measurements at the same location on the curve. It is important to remember that this does not mean that you look at the same parameter value on the curve, but rather the same <em>location</em> on the curve. A measurement on a parameterized curve is a property of the road if <em>every</em> parameterization of this curve must have the same measurement for a fixed location on the curve. These are the same ideas that were first discussed in <xref ref="driver_road_act"/>. In the analogy of a parameterization being a description for how a particular race car travels around a track as a function of time, a measurement is a property of the driver if that measurement can have different values for different drivers when measured at the same point on the racetrack. A measurement is a property of the road if that measurement <em>must</em> have the same value for <em>all</em> drivers when measured at the same point on the racetrack.
+    </p>
+    <activity workspace="1.5in" xml:id="act-S-VVF-TNB-driver-road">
+      <task xml:id="task-S-VVF-TNB-direction-travel">
+        <title>Direction of Travel</title>
+        <statement>
+          <p>
+            Each race car has a 1 meter arrow attached to the hood of the car which points straight ahead. This arrow will measure the three dimensional vector that is the direction of travel. Is the direction of travel a property of the driver or the road? Be sure to explain your answer.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            The direction of travel is a property of the road. If we look at a particular point on the track, every driver will have the same direction of travel at that point (regardless of how they are driving). Remember that all of the drivers will need to stay on the track.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <title>Turn Signal</title>
+        <statement>
+          <p>
+            The turn signal is measured by checking to see if the steering wheel is turned left or right. We are not measuring how much the steering wheel is turned in either direction, just whether the wheel is turned left or right. If the steering wheel is not turned either way at the instant we measure , then we say there is no turn signal because the car isn't turning at that instant. Is the turn signal a property of the driver or the road? Be sure to explain your answer.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            The turn signal is a property of the road. If we look at a particular point on the track, every driver will have to be turning the same direction at that point. How much <q>turning</q> the driver feels will change with the way the driver is driving but every driver will have to turn the same way to stay on the track. Not every driver will need to turn the steering wheel the same amount but all drivers will need to have the wheel turned to the right (or left) based on the track at that location.
+          </p>
+        </solution>
+      </task>
+      <task xml:id="task-S-VVF-TNB-direction-turning">
+        <title>Direction of Turning</title>
+        <statement>
+          <p>
+            The direction of turning is measured by using a 1 meter arrow that sticks perpendicularly out of the left side of the car when the steering wheel is turned left and out of the right side of the car when the steering wheel is turned right. We are not measuring how much the wheel is turned in either direction, just whether the wheel is turned left or right. If the steering wheel is not turned either way at the instant we measure the direction of turning, then we say there is no direction of turning because the car isn't turning at that instant. Is the direction of turning as a vector in <m>\mathbb{R}^3</m> a property of the driver or the road? Be sure to explain your answer.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            The direction of turning is a property of the road. The turn signal measures whether the steering wheel is turned left or right, but that direction is manifested in three dimensions as the vector measuring the direction of turning.
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Is <m>\vB</m> a property of the driver or the road? Justify your ideas.
+          </p>
+        </statement>
+        <hint>
+          <p>
+            Use the definition of <m>\vB</m> and your answers to <xref ref="task-S-VVF-TNB-direction-travel" text="type-local"/> and <xref ref="task-S-VVF-TNB-direction-turning" text="type-local"/>.
+          </p>
+        </hint>
+        <solution>
+          <p>
+            As we discussed above, every driver would have to have the same unit normal and unit tangent vectors at each location on the track, thus all drivers would have to have the result for the cross product of <m>\vT</m> and <m>\vN</m>.
+          </p>
+        </solution>
+      </task>
+    </activity>
+  </subsection>
+  <outcomes>
+    <ul>
+      <li>
+        <p>
+          The unit tangent vector, <m>\vT(t)=\frac{\vecv}{\vecmag{\vecv}}</m>, measures the direction of travel for an object along a parameterized curve.
+        </p>
+      </li>
+      <li>
+        <p>
+          The unit normal vector, <m>\vN(t)=\frac{\vT\, '}{\vecmag{\vT\, '}}</m>, measures the direction that an object is turning in order to stay on a parameterized curve.
+        </p>
+      </li>
+      <li>
+        <p>
+          The binormal vector, <m>\vB(t)= \vT \times \vN</m>, is the direction of the axis for which <m>\vT</m> and <m>\vN</m> are rotating around.
+        </p>
+      </li>
+    </ul>
+  </outcomes>
+  <xi:include href="exercises/ez-S_VVF_TNB.ptx"/>
 </section>

@@ -14,265 +14,271 @@
 <!-- **********************************************************************-->
 <section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="S_Vector_FluxInt">
   <title>Flux Integrals</title>
-<objectives>
-  <ul>
-    <li>
+  <objectives>
+    <ul>
+      <li>
+        <p>
+          How can we measure how much of a vector field flows through a surface in space?
+        </p>
+      </li>
+      <li>
+        <p>
+          How can we calculate the amount of a vector field that flows through common surfaces, such as the graph of a function <m>z=f(x,y)</m>?
+        </p>
+      </li>
+    </ul>
+  </objectives>
+  <introduction component="instructor">
+    <assemblage>
+      <title>Notes to the Instructor and Dependencies</title>
       <p>
-        How can we measure how much of a vector field flows through a surface in space?
+        This section relies on parameterized surfaces, which was first introduced in <xref ref="S_Parametric_Surfaces_Surface_Area"/>. While some of the activities in this section may be too much for a single student to do in a class setting, we suggest that different cases of the vector fields and surfaces can be split for small group work. Students can then present answers to the larger group.
       </p>
-    </li>
-    <li>
-      <p>
-        How can we calculate the amount of a vector field that flows through common surfaces, such as the graph of a function <m>z=f(x,y)</m>?
-      </p>
-    </li>
-  </ul>
-</objectives>
-<introduction component="instructor">
-  <assemblage>
-    <title>Notes to the Instructor and Dependencies</title>
-  <p>
-    This section relies on parameterized surfaces, which was first introduced in <xref ref="S_Parametric_Surfaces_Surface_Area"/>. While some of the activities in this section may be too much for a single student to do in a class setting, we suggest that different cases of the vector fields and surfaces can be split for small group work. Students can then present answers to the larger group. 
-  </p>
-  </assemblage>
-</introduction>
+    </assemblage>
+  </introduction>
   <subsection>
-  <title>Introduction</title>
-  <p>
-    <xref ref="S_Parametric_Surfaces_Surface_Area"/> showed how we can use vector-valued functions of two variables to give a parameterization of a surface in space. For instance, the function <m>\vr(s,t)=\langle 2\cos(t)\sin(s), 2\sin(t)\sin(s),2\cos(s)\rangle</m> with domain <m>0\leq t\leq 2 \pi</m> and <m>0\leq s\leq \pi</m> parameterizes a sphere of radius <m>2</m> centered at the origin. <xref ref="S_Parametric_Surfaces_Surface_Area"/> also gives examples of how to write parameterizations based on other geometric relationships like when one coordinate can be written as a function of the other two. In <xref ref="SS-11-6-2-Surface-Area-Parametrically-Defined-Surfaces"/>, we set up a Riemann sum based on a parameterization that would measure the surface area of our curved surfaces in space.
-  </p>
-  <p>
-    In <xref ref="fig_Vector_FluxInt_ParaPic"/>, we plot a surface using a parametrization <m>\vr(s,t)=\langle{f(s,t),g(s,t),h(s,t)}\rangle</m>. The magenta curves represent curves where <m>s</m> varies and <m>t</m> is held constant, while the yellow curves represent curves where <m>t</m> varies and <m>s</m> is held constant. The vector in magenta is
-    <m>\vr_s=\frac{\partial \vr}{\partial s}=\langle{f_s,g_s,h_s}\rangle</m> which measures the direction and magnitude of change in the coordinates of the surface when only <m>s</m> is varied. Similarly, the vector in yellow is <m>\vr_t=\frac{\partial \vr}{\partial t}=\langle{f_t,g_t,h_t}\rangle</m> which measures the direction and magnitude of change in the coordinates of the surface when only <m>t</m> is varied. We also plot the parallelogram that is formed by <m>\vr_s</m> and <m>\vr_t</m>, which is tangent to the surface. The area of this parallelogram offers an approximation for the surface area of a patch of the surface.
-  </p>
-  <figure xml:id="fig_Vector_FluxInt_ParaPic">
-    <caption>A three-dimensional plot showing how a parallelogram can be used to approximate a section of a curved surface</caption>
-    <interactive platform="sage" label="int_Vector_FluxInt_ParaPic">
-      <description><p>An interactive three-dimensional plot of a curved surface that is parabolic in one coordinate direction and cubic in the other. A grid of magenta and yellow traces along the surface are drawn. Two sliders at the top of the figure allow the user to change the location of a highlighted point on the surface. At the highlighted point, a vector is shown in magenta that is tilted to be tangent to the magenta trace through the highlighted point. A yellow vector is also drawn tangent to the yellow trace through the highlighted point. A yellow parallelogram is drawn with sides given by the magenta and yellow vectors. </p></description>
-    <slate surface="sage">
-        var('t,s,u,v,z,y,z')
-        f=-x^2/2-3*y^3/3
-        @interact
-        def _(a=slider(-1,1,.5,0,label="s value",display_value=False),b=slider(-1,1,.5,.5,label="t value",display_value=False)):
-          plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3)+sphere((a,b,f(x=a,y=b)),size=.05,color="black")
-          for i in range(0,5):
-            plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="#D81B60")
-            plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="#FFC107")
-          f_val=f(x=a,y=b)
-          pos=(a,b,f_val)
-          fx=diff(f,x)(x=a,y=b)
-          fy=diff(f,y)(x=a,y=b)
-          vt=(1/2+a,b,1/2*fx+f_val)
-          vs=(a,b+1/2,1/2*fy+f_val)
-          cr=(a-fx/2,b-fy/2,1/2+f_val)
-          vectt=arrow3d(pos,vt,color="#D81B60")
-          vects=arrow3d(pos,vs,color="#FFC107")
-          plot1+=vectt+vects
-          plot1+=parametric_plot3d((a+t/2,b+s/2,f_val+t/2*fx+s/2*fy),(t,0,1),(s,0,1),color="orange",opacity=.6)
-          plot1+=arrow3d(pos,cr,color="#004D40")
-          show(plot1)
-      </slate>
-    </interactive>
-  </figure>
-
-  <p>
-    From <xref ref="S-Precalc-CrossProduct"/>, we also know that
-    <m>\vr_s\times \vr_t</m> (plotted in green) will be orthogonal to both <m>\vr_s</m> and <m>\vr_t</m> and its magnitude will be given by the area of the parallelogram.
-  </p>
-   
-  <exploration workspace="1.5in" xml:id="PA_Vector_FluxInt">
-    <introduction>
-      <p>
-        In this preview activity, we will explore the parameterizations of a few familiar surfaces and confirm some of the geometric properties described in the introduction above.
-      </p>
-    </introduction>
-    <task xml:id="task_PA_Vector_FluxInt_Param">
-      <statement>
-        <p>
-          Use the ideas from <xref ref="S_Parametric_Surfaces_Surface_Area"/> to give a parameterization <m>\vr(s,t)</m> of the following surface. Be sure to specify the bounds on each of your parameters.
-	      </p>
-	      <p>
-          <m>S_1</m>: the right circular cylinder centered on the <m>x</m>-axis of radius 2 when <m>0\leq x\leq 5</m>
-        </p>
-	    </statement>
-      <answer>
-        <p>
-          <m>\vr(s,t)=\langle s, 2\cos(t),2\sin(t) \rangle</m> for <m> t \in [0,2\pi], s \in [0,5]</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <m>\vr(s,t)=\langle s, 2\cos(t),2\sin(t) \rangle</m> for <m> t \in [0,2\pi], s \in [0,5]</m>
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-        <p>
-          Draw a graph of <m>S_1</m> from the previous part. Label the points that correspond to <m>(s,t)</m> points of <m>(0,0)</m>, <m>(0,1)</m>, <m>(1,0)</m>, and <m>(2,3)</m>.
-        </p>
-      </statement>
-      
-      <solution>
-        <p>
-          The four points correspond to <m>(0,2,0)</m>, <m>(1,2,0)</m>, <m>(0,2\cos(1),0)</m>, and <m>(2,2\cos(3),2\sin(3))</m>. 
-        </p>
-        <image width="60%">
-          <description><p>ADD ALT TEXT TO THIS IMAGE </p></description>
-          <sageplot variant="3d" label="exercise-testing9">
-<xi:include href="./interacts/demo.sage9.txt" parse="text"/>
-          </sageplot>
-        </image>
-<program>
-<code>
-<xi:include href="./interacts/demo.sage9.txt" parse="text"/>
-</code>
-</program>
-      </solution>
-    </task>
-    <task xml:id="task_PA_Vector_FluxInt_Tangents">
-      <statement>
-        <p>
-          For the parameterization from <xref ref="task_PA_Vector_FluxInt_Param" text="local">part</xref>, calculate <m>\vr_s</m>, <m>\vr_t</m>, and <m>\vr_s \times \vr_t</m>.
-        </p>
-      </statement>
-      <answer>
-        <p>
-          <md>
-            <mrow>\vr_s \amp = \langle 1,0,0 \rangle </mrow>
-            <mrow>\vr_t \amp = \langle 0,-2 \sin(t) , 2 \cos(t) \rangle </mrow>
-            <mrow>\vr_s \times \vr_t \amp = \langle 0,-2 \cos(t) , -2 \sin(t) \rangle </mrow>
-          </md> 
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <md>
-            <mrow>\vr_s \amp = \langle 1,0,0 \rangle </mrow>
-            <mrow>\vr_t \amp = \langle 0,-2 \sin(t) , 2 \cos(t) \rangle </mrow>
-            <mrow>\vr_s \times \vr_t \amp = \langle 0,-2 \cos(t) , -2 \sin(t) \rangle </mrow>
-          </md> 
-        </p>
-      </solution>
-    </task>
-    <task xml:id="task_PA_Vector_FluxInt_partd">
-      <statement>
-        <p>
-          For the parameterization from <xref ref="task_PA_Vector_FluxInt_Param" text="local">part</xref>, find the value for <m>\vr_s</m>,<m>\vr_t</m>, and <m>\vr_s \times \vr_t</m> at the <m>(s,t)</m> points of <m>(0,0)</m>, <m>(0,1)</m>, <m>(1,0)</m>, and <m>(2,3)</m>.
-        </p>
-      </statement>
-      <answer>
-        <p>
-          <md>
-            <mrow>\vr_s (0,0) \amp = \langle 1,0,0 \rangle </mrow>
-            <mrow>\vr_t (0,0) \amp = \langle 0,0 ,2 \rangle </mrow>
-            <mrow>\vr_s \times \vr_t (0,0) \amp = \langle 0,-2 , 0 \rangle </mrow>
-            <mrow>\vr_s (1,0) \amp = \langle 1,0,0 \rangle </mrow>
-            <mrow>\vr_t (1,0) \amp = \langle 0,0,2 \rangle </mrow>
-            <mrow>\vr_s \times \vr_t (1,0) \amp = \langle 0,-2  , 0 \rangle </mrow>
-            <mrow>\vr_s (0,1) \amp = \langle 1,0,0 \rangle </mrow>
-            <mrow>\vr_t (0,1) \amp = \langle 0,-2\sin(1) ,2\cos(1) \rangle </mrow>
-            <mrow>\vr_s \times \vr_t (0,1) \amp = \langle 0,-2\cos(1),-2\sin(1) \rangle </mrow>
-            <mrow>\vr_s (2,3) \amp = \langle 1,0,0 \rangle </mrow>
-            <mrow>\vr_t (2,3) \amp = \langle 0,-2\sin(3),2\cos(3) \rangle </mrow>
-            <mrow>\vr_s \times \vr_t (2,3) \amp = \langle 0,-2 \cos(3), -2\sin(3) \rangle </mrow>
-          </md> 
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <md>
-            <mrow>\vr_s (0,0) \amp = \langle 1,0,0 \rangle </mrow>
-            <mrow>\vr_t (0,0) \amp = \langle 0,0 ,2 \rangle </mrow>
-            <mrow>\vr_s \times \vr_t (0,0) \amp = \langle 0,-2 , 0 \rangle </mrow>
-            <mrow>\vr_s (1,0) \amp = \langle 1,0,0 \rangle </mrow>
-            <mrow>\vr_t (1,0) \amp = \langle 0,0,2 \rangle </mrow>
-            <mrow>\vr_s \times \vr_t (1,0) \amp = \langle 0,-2  , 0 \rangle </mrow>
-            <mrow>\vr_s (0,1) \amp = \langle 1,0,0 \rangle </mrow>
-            <mrow>\vr_t (0,1) \amp = \langle 0,-2\sin(1) ,2\cos(1) \rangle </mrow>
-            <mrow>\vr_s \times \vr_t (0,1) \amp = \langle 0,-2\cos(1),-2\sin(1) \rangle </mrow>
-            <mrow>\vr_s (2,3) \amp = \langle 1,0,0 \rangle </mrow>
-            <mrow>\vr_t (2,3) \amp = \langle 0,-2\sin(3),2\cos(3) \rangle </mrow>
-            <mrow>\vr_s \times \vr_t (2,3) \amp = \langle 0,-2 \cos(3), -2\sin(3) \rangle </mrow>
-          </md> 
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-        <p>
-          Draw your vector results from <xref ref="task_PA_Vector_FluxInt_partd" text="local"/> on your graph and confirm the geometric properties described in the introduction to this section. Namely, <m>\vr_s</m> and <m>\vr_t</m> should be tangent to the surface, while <m>\vr_s \times \vr_t</m> should be orthogonal to the surface (in addition to <m>\vr_s</m> and <m>\vr_t</m>).
-        </p>
-      </statement>
-      <solution>
-        <image width="60%">
-          <description><p>ADD ALT TEXT TO THIS IMAGE </p></description>
-          <sageplot variant="3d" label="exercise-testing10">
-<xi:include href="./interacts/demo.sage10.txt" parse="text"/>          
-          </sageplot>
-        </image>
-        <p>
-<program>
-<code>
-<xi:include href="./interacts/demo.sage10.txt" parse="text"/>
-</code>
-</program>
-
-        </p>
-      </solution>
-    </task>
-    <task>
+    <title>Introduction</title>
+    <p>
+      <xref ref="S_Parametric_Surfaces_Surface_Area"/> showed how we can use vector-valued functions of two variables to give a parameterization of a surface in space. For instance, the function <m>\vr(s,t)=\langle 2\cos(t)\sin(s), 2\sin(t)\sin(s),2\cos(s)\rangle</m> with domain <m>0\leq t\leq 2 \pi</m> and <m>0\leq s\leq \pi</m> parameterizes a sphere of radius <m>2</m> centered at the origin. <xref ref="S_Parametric_Surfaces_Surface_Area"/> also gives examples of how to write parameterizations based on other geometric relationships like when one coordinate can be written as a function of the other two. In <xref ref="SS-11-6-2-Surface-Area-Parametrically-Defined-Surfaces"/>, we set up a Riemann sum based on a parameterization that would measure the surface area of our curved surfaces in space.
+    </p>
+    <p>
+      In <xref ref="fig_Vector_FluxInt_ParaPic"/>, we plot a surface using a parametrization <m>\vr(s,t)=\langle{f(s,t),g(s,t),h(s,t)}\rangle</m>. The magenta curves represent curves where <m>s</m> varies and <m>t</m> is held constant, while the yellow curves represent curves where <m>t</m> varies and <m>s</m> is held constant. The vector in magenta is <m>\vr_s=\frac{\partial \vr}{\partial s}=\langle{f_s,g_s,h_s}\rangle</m> which measures the direction and magnitude of change in the coordinates of the surface when only <m>s</m> is varied. Similarly, the vector in yellow is <m>\vr_t=\frac{\partial \vr}{\partial t}=\langle{f_t,g_t,h_t}\rangle</m> which measures the direction and magnitude of change in the coordinates of the surface when only <m>t</m> is varied. We also plot the parallelogram that is formed by <m>\vr_s</m> and <m>\vr_t</m>, which is tangent to the surface. The area of this parallelogram offers an approximation for the surface area of a patch of the surface.
+    </p>
+    <figure xml:id="fig_Vector_FluxInt_ParaPic">
+      <caption>A three-dimensional plot showing how a parallelogram can be used to approximate a section of a curved surface</caption>
+      <image width="60%">
+        <description><p>An interactive three-dimensional plot of a curved surface that is parabolic in one coordinate direction and cubic in the other. A grid of magenta and yellow traces along the surface are drawn. Two sliders at the top of the figure allow the user to change the location of a highlighted point on the surface. At the highlighted point, a vector is shown in magenta that is tilted to be tangent to the magenta trace through the highlighted point. A yellow vector is also drawn tangent to the yellow trace through the highlighted point. A yellow parallelogram is drawn with sides given by the magenta and yellow vectors. </p></description>
+        <sageplot variant="3d" label="int_Vector_FluxInt_ParaPic">
+          var('t,s,u,v,z,y,z')
+          f=-x^2/2-3*y^3/3
+          def maketanplane(a,b):
+            plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.4,color="lightblue")+sphere((a,b,f(x=a,y=b)),size=.05,color="black")
+            for i in range(0,5):
+              plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="#D81B60",opacity=0.7)
+              plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="#FFC107",opacity=0.7)
+            f_val=f(x=a,y=b)
+            pos=(a,b,f_val)
+            fx=diff(f,x)(x=a,y=b)
+            fy=diff(f,y)(x=a,y=b)
+            vt=(1/2+a,b,1/2*fx+f_val)
+            vs=(a,b+1/2,1/2*fy+f_val)
+            cr=(a-fx/2,b-fy/2,1/2+f_val)
+            vectt=arrow3d(pos,vt,color="#D81B60")
+            vects=arrow3d(pos,vs,color="#FFC107")
+            plot1+=vectt+vects
+            plot1+=parametric_plot3d((a+t/2,b+s/2,f_val+t/2*fx+s/2*fy),(t,0,1),(s,0,1),color="orange",opacity=.6,plot_points=2,mesh=True)
+            plot1+=arrow3d(pos,cr,color="#004D40")
+            return plot1
+          frames1=[]
+          for i in range(-2,2):
+            for j in range(-2,2):
+              frames1.append(maketanplane(i/2,j/2))
+          plot123=animate(frames1).interactive(delay=50,auto_play=False)
+          plot123
+        </sageplot>
+      </image>
+    </figure>
+    <p>
+      From <xref ref="S-Precalc-CrossProduct"/>, we also know that <m>\vr_s\times \vr_t</m> (plotted in green) will be orthogonal to both <m>\vr_s</m> and <m>\vr_t</m> and its magnitude will be given by the area of the parallelogram.
+    </p>
+    <exploration workspace="1.5in" xml:id="PA_Vector_FluxInt">
       <introduction>
         <p>
-          Repeat steps (a) through (e) for the following two surfaces:
+          In this preview activity, we will explore the parameterizations of a few familiar surfaces and confirm some of the geometric properties described in the introduction above.
         </p>
       </introduction>
-      <task>
+      <task xml:id="task_PA_Vector_FluxInt_Param">
         <statement>
-	        <p><m>S_2</m>: the sphere centered at the origin of radius 3</p>
-	      </statement>
+          <p>
+            Use the ideas from <xref ref="S_Parametric_Surfaces_Surface_Area"/> to give a parameterization <m>\vr(s,t)</m> of the following surface. Be sure to specify the bounds on each of your parameters.
+          </p>
+          <p>
+            <m>S_1</m>: the right circular cylinder centered on the <m>x</m>-axis of radius 2 when <m>0\leq x\leq 5</m>
+          </p>
+        </statement>
         <answer>
           <p>
-            <m>\vr(s,t)=\langle 3 \cos(t) \sin(s), 3 \sin(t) \sin(s), 3 \cos(s) \rangle</m> for <m> t \in [0,2\pi], s \in [0,\pi]</m>
+            <m>\vr(s,t)=\langle s, 2\cos(t),2\sin(t) \rangle</m> for <m> t \in [0,2\pi], s \in [0,5]</m>
           </p>
         </answer>
         <solution>
           <p>
-            <m>\vr(s,t)=\langle 3 \cos(t) \sin(s), 3 \sin(t) \sin(s), 3 \cos(s) \rangle</m> for <m> t \in [0,2\pi], s \in [0,\pi]</m>
+            <m>\vr(s,t)=\langle s, 2\cos(t),2\sin(t) \rangle</m> for <m> t \in [0,2\pi], s \in [0,5]</m>
           </p>
         </solution>
       </task>
       <task>
         <statement>
-	        <p><m>S_3</m>: the first octant portion of the plane <m>x+2y+3z=6</m></p>
-	      </statement>
+          <p>
+            Draw a graph of <m>S_1</m> from the previous part. Label the points that correspond to <m>(s,t)</m> points of <m>(0,0)</m>, <m>(0,1)</m>, <m>(1,0)</m>, and <m>(2,3)</m>.
+          </p>
+        </statement>
+        <solution>
+          <p>
+            The four points correspond to <m>(0,2,0)</m>, <m>(1,2,0)</m>, <m>(0,2\cos(1),0)</m>, and <m>(2,2\cos(3),2\sin(3))</m>.
+          </p>
+          <image width="60%">
+            <description>
+              <p>
+                ADD ALT TEXT TO THIS IMAGE
+              </p>
+            </description>
+            <sageplot variant="3d" label="exercise-testing9"><xi:include href="./interacts/demo.sage9.txt" parse="text"/></sageplot>
+          </image>
+          <program>
+            <code><xi:include href="./interacts/demo.sage9.txt" parse="text"/></code>
+          </program>
+        </solution>
+      </task>
+      <task xml:id="task_PA_Vector_FluxInt_Tangents">
+        <statement>
+          <p>
+            For the parameterization from <xref ref="task_PA_Vector_FluxInt_Param" text="local">part</xref>, calculate <m>\vr_s</m>, <m>\vr_t</m>, and <m>\vr_s \times \vr_t</m>.
+          </p>
+        </statement>
         <answer>
           <p>
-            <m>\vr(s,t)=\langle s, t, (6-s-2t)/3 \rangle</m> for <m> s \in [0,6], t \in [0,-1/2s+3]</m>
+            <md>
+              <mrow>\vr_s \amp = \langle 1,0,0 \rangle </mrow>
+              <mrow>\vr_t \amp = \langle 0,-2 \sin(t) , 2 \cos(t) \rangle </mrow>
+              <mrow>\vr_s \times \vr_t \amp = \langle 0,-2 \cos(t) , -2 \sin(t) \rangle </mrow>
+            </md>
           </p>
         </answer>
         <solution>
           <p>
-            <m>\vr(s,t)=\langle s, t, (6-s-2t)/3 \rangle</m> for <m> s \in [0,6], t \in [0,-1/2s+3]</m>
+            <md>
+              <mrow>\vr_s \amp = \langle 1,0,0 \rangle </mrow>
+              <mrow>\vr_t \amp = \langle 0,-2 \sin(t) , 2 \cos(t) \rangle </mrow>
+              <mrow>\vr_s \times \vr_t \amp = \langle 0,-2 \cos(t) , -2 \sin(t) \rangle </mrow>
+            </md>
           </p>
         </solution>
       </task>
-    </task>
-  </exploration>
- 
-  <p>
-    As we saw in <xref ref="S_Parametric_Surfaces_Surface_Area"/>, we can set up a Riemann sum of the areas for the parallelograms in <xref ref="fig_Vector_FluxInt_ParaPic"/> to approximate the surface area of the region plotted by our parametrization. <xref ref="E_surface_area" text="global">Equation</xref> shows that we can compute the exact surface area by taking a limit of a Riemann sum which will correspond to integrating the magnitude of <m>\vr_s \times \vr_t</m> over the appropriate parameter bounds. What if we wanted to measure a quantity other than the surface area? Our focus in this section we will be the exploration of a specific case of this question: How can we measure the amount of a three dimensional vector field that flows through a particular section of a surface? The geometric tools we have reviewed in this section, especially the vector <m>\vr_s \times \vr_t</m>, will be valuable.
-  </p>
-</subsection>
-<subsection xml:id="SS_Vector_FluxInt_Idea">
-  <title>The Idea of the Flux of a Vector Field through a Surface</title>
-  <p>
-    In this section we will look at how to measure the amount of a vector field that flows through a surface in space.  <xref ref="fig_Vector_FluxInt_FieldSurface1"/> illustrates a plot that demonstrates this idea. Our definition of divergence in <xref ref="S_Vector_Div"/> looked at measuring the amount of vector field flowing out of a small region on a 2D plane. In this subsection, we will set up a precise measurement of this same measurement but over a region of a curved surface in 3D.
-  </p>
-  <figure xml:id="fig_Vector_FluxInt_FieldSurface1">
-    <caption>A three-dimensional vector field and a surface</caption>
-    <image width="60%">
-        <description><p>A plot of a curved surface in blue with an array of vectors point up and in various directions. </p></description>
+      <task xml:id="task_PA_Vector_FluxInt_partd">
+        <statement>
+          <p>
+            For the parameterization from <xref ref="task_PA_Vector_FluxInt_Param" text="local">part</xref>, find the value for <m>\vr_s</m>,<m>\vr_t</m>, and <m>\vr_s \times \vr_t</m> at the <m>(s,t)</m> points of <m>(0,0)</m>, <m>(0,1)</m>, <m>(1,0)</m>, and <m>(2,3)</m>.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            <md>
+              <mrow>\vr_s (0,0) \amp = \langle 1,0,0 \rangle </mrow>
+              <mrow>\vr_t (0,0) \amp = \langle 0,0 ,2 \rangle </mrow>
+              <mrow>\vr_s \times \vr_t (0,0) \amp = \langle 0,-2 , 0 \rangle </mrow>
+              <mrow>\vr_s (1,0) \amp = \langle 1,0,0 \rangle </mrow>
+              <mrow>\vr_t (1,0) \amp = \langle 0,0,2 \rangle </mrow>
+              <mrow>\vr_s \times \vr_t (1,0) \amp = \langle 0,-2  , 0 \rangle </mrow>
+              <mrow>\vr_s (0,1) \amp = \langle 1,0,0 \rangle </mrow>
+              <mrow>\vr_t (0,1) \amp = \langle 0,-2\sin(1) ,2\cos(1) \rangle </mrow>
+              <mrow>\vr_s \times \vr_t (0,1) \amp = \langle 0,-2\cos(1),-2\sin(1) \rangle </mrow>
+              <mrow>\vr_s (2,3) \amp = \langle 1,0,0 \rangle </mrow>
+              <mrow>\vr_t (2,3) \amp = \langle 0,-2\sin(3),2\cos(3) \rangle </mrow>
+              <mrow>\vr_s \times \vr_t (2,3) \amp = \langle 0,-2 \cos(3), -2\sin(3) \rangle </mrow>
+            </md>
+          </p>
+        </answer>
+        <solution>
+          <p>
+            <md>
+              <mrow>\vr_s (0,0) \amp = \langle 1,0,0 \rangle </mrow>
+              <mrow>\vr_t (0,0) \amp = \langle 0,0 ,2 \rangle </mrow>
+              <mrow>\vr_s \times \vr_t (0,0) \amp = \langle 0,-2 , 0 \rangle </mrow>
+              <mrow>\vr_s (1,0) \amp = \langle 1,0,0 \rangle </mrow>
+              <mrow>\vr_t (1,0) \amp = \langle 0,0,2 \rangle </mrow>
+              <mrow>\vr_s \times \vr_t (1,0) \amp = \langle 0,-2  , 0 \rangle </mrow>
+              <mrow>\vr_s (0,1) \amp = \langle 1,0,0 \rangle </mrow>
+              <mrow>\vr_t (0,1) \amp = \langle 0,-2\sin(1) ,2\cos(1) \rangle </mrow>
+              <mrow>\vr_s \times \vr_t (0,1) \amp = \langle 0,-2\cos(1),-2\sin(1) \rangle </mrow>
+              <mrow>\vr_s (2,3) \amp = \langle 1,0,0 \rangle </mrow>
+              <mrow>\vr_t (2,3) \amp = \langle 0,-2\sin(3),2\cos(3) \rangle </mrow>
+              <mrow>\vr_s \times \vr_t (2,3) \amp = \langle 0,-2 \cos(3), -2\sin(3) \rangle </mrow>
+            </md>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <statement>
+          <p>
+            Draw your vector results from <xref ref="task_PA_Vector_FluxInt_partd" text="local"/> on your graph and confirm the geometric properties described in the introduction to this section. Namely, <m>\vr_s</m> and <m>\vr_t</m> should be tangent to the surface, while <m>\vr_s \times \vr_t</m> should be orthogonal to the surface (in addition to <m>\vr_s</m> and <m>\vr_t</m>).
+          </p>
+        </statement>
+        <solution>
+          <image width="60%">
+            <description>
+              <p>
+                ADD ALT TEXT TO THIS IMAGE
+              </p>
+            </description>
+            <sageplot variant="3d" label="exercise-testing10"><xi:include href="./interacts/demo.sage10.txt" parse="text"/></sageplot>
+          </image>
+          <p>
+            <program>
+              <code><xi:include href="./interacts/demo.sage10.txt" parse="text"/></code>
+            </program>
+          </p>
+        </solution>
+      </task>
+      <task>
+        <introduction>
+          <p>
+            Repeat steps (a) through (e) for the following two surfaces:
+          </p>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              <m>S_2</m>: the sphere centered at the origin of radius 3
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>\vr(s,t)=\langle 3 \cos(t) \sin(s), 3 \sin(t) \sin(s), 3 \cos(s) \rangle</m> for <m> t \in [0,2\pi], s \in [0,\pi]</m>
+            </p>
+          </answer>
+          <solution>
+            <p>
+              <m>\vr(s,t)=\langle 3 \cos(t) \sin(s), 3 \sin(t) \sin(s), 3 \cos(s) \rangle</m> for <m> t \in [0,2\pi], s \in [0,\pi]</m>
+            </p>
+          </solution>
+        </task>
+        <task>
+          <statement>
+            <p>
+              <m>S_3</m>: the first octant portion of the plane <m>x+2y+3z=6</m>
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>\vr(s,t)=\langle s, t, (6-s-2t)/3 \rangle</m> for <m> s \in [0,6], t \in [0,-1/2s+3]</m>
+            </p>
+          </answer>
+          <solution>
+            <p>
+              <m>\vr(s,t)=\langle s, t, (6-s-2t)/3 \rangle</m> for <m> s \in [0,6], t \in [0,-1/2s+3]</m>
+            </p>
+          </solution>
+        </task>
+      </task>
+    </exploration>
+    <p>
+      As we saw in <xref ref="S_Parametric_Surfaces_Surface_Area"/>, we can set up a Riemann sum of the areas for the parallelograms in <xref ref="fig_Vector_FluxInt_ParaPic"/> to approximate the surface area of the region plotted by our parametrization. <xref ref="E_surface_area" text="global">Equation</xref> shows that we can compute the exact surface area by taking a limit of a Riemann sum which will correspond to integrating the magnitude of <m>\vr_s \times \vr_t</m> over the appropriate parameter bounds. What if we wanted to measure a quantity other than the surface area? Our focus in this section we will be the exploration of a specific case of this question: How can we measure the amount of a three dimensional vector field that flows through a particular section of a surface? The geometric tools we have reviewed in this section, especially the vector <m>\vr_s \times \vr_t</m>, will be valuable.
+    </p>
+  </subsection>
+  <subsection xml:id="SS_Vector_FluxInt_Idea">
+    <title>The Idea of the Flux of a Vector Field through a Surface</title>
+    <p>
+      In this section we will look at how to measure the amount of a vector field that flows through a surface in space. <xref ref="fig_Vector_FluxInt_FieldSurface1"/> illustrates a plot that demonstrates this idea. Our definition of divergence in <xref ref="S_Vector_Div"/> looked at measuring the amount of vector field flowing out of a small region on a 2D plane. In this subsection, we will set up a precise measurement of this same measurement but over a region of a curved surface in 3D.
+    </p>
+    <figure xml:id="fig_Vector_FluxInt_FieldSurface1">
+      <caption>A three-dimensional vector field and a surface</caption>
+      <image width="60%">
+        <description>
+          <p>
+            A plot of a curved surface in blue with an array of vectors point up and in various directions.
+          </p>
+        </description>
         <sageplot variant="3d" label="int_Vector_FluxInt_FieldSurface1">
           var('t,s,u,v,z,y,z')
           f=-x^2/5-3*y^3/8
@@ -287,14 +293,18 @@
           plot1
         </sageplot>
       </image>
-  </figure>
-  <p>
-    As with understanding line integrals of vector-valued functions in <xref ref="S_Vector_IdeaLineIntegral"/>, we don't care about the output of the vector field at points away from the surface. We would really would like to examine the output vectors for the points on our surface. To do this, we will look at <xref ref="fig_Vector_FluxInt_FieldSurface2"/>, which plots the output of our vector field at an array of points on our surface.
-  </p>
-  <figure xml:id="fig_Vector_FluxInt_FieldSurface2">
-    <caption>A three-dimensional vector field evaluated along a surface</caption>
-    <image width="60%">
-        <description><p>A three-dimensional vector field represented with arrows at points along a curved surface. These arrows are more in a direction perpendicular to the surface than along the surface, regardless of the location. </p></description>
+    </figure>
+    <p>
+      As with understanding line integrals of vector-valued functions in <xref ref="S_Vector_IdeaLineIntegral"/>, we don't care about the output of the vector field at points away from the surface. We would really would like to examine the output vectors for the points on our surface. To do this, we will look at <xref ref="fig_Vector_FluxInt_FieldSurface2"/>, which plots the output of our vector field at an array of points on our surface.
+    </p>
+    <figure xml:id="fig_Vector_FluxInt_FieldSurface2">
+      <caption>A three-dimensional vector field evaluated along a surface</caption>
+      <image width="60%">
+        <description>
+          <p>
+            A three-dimensional vector field represented with arrows at points along a curved surface. These arrows are more in a direction perpendicular to the surface than along the surface, regardless of the location.
+          </p>
+        </description>
         <sageplot variant="3d" label="Vector_FluxInt_FieldSurface2">
           var('t,s,u,v,z,y,z')
           a=1
@@ -320,260 +330,526 @@
           plot1
         </sageplot>
       </image>
-  </figure>
-  <p>
-    The central question we would like to consider is <q>How can we measure the amount of a three dimensional vector field that flows through a particular section of a curved surface?</q>, so we only need to consider the amount of the vector field that flows <em>through</em> the surface. Any portion of our vector field that flows along (or tangent) to the surface will not contribute to the amount that goes through the surface. In <xref ref="fig_Vector_FluxInt_FieldSurface3"/>, we have split the vector field for points on our surface into two components. One component, plotted in green, is orthogonal to the surface. The component that is tangent to the surface is plotted in magenta.
-  </p>
-  <figure xml:id="fig_Vector_FluxInt_FieldSurface3">
-    <caption>The decomposition of three-dimensional vector field evaluated along a surface into normal and tangent components</caption>
-    <image width="60%">
-        <description><p>A three-dimensional vector field represented with arrows at points along a curved surface. These arrows are plotted in blue and are more in a direction perpendicular to the surface than along the surface, regardless of the location. Each blue vector is split into a magenta vector that shows how much along the surface the blue vector travels and a green vector that measures how much the blue vector moves in a direction perpendicular to the surface. A yellow vector is shown in the middle of the region pointing perpendicular through the surface. </p></description>
+    </figure>
+    <p>
+      The central question we would like to consider is <q>How can we measure the amount of a three dimensional vector field that flows through a particular section of a curved surface?</q>, so we only need to consider the amount of the vector field that flows <em>through</em> the surface. Any portion of our vector field that flows along (or tangent) to the surface will not contribute to the amount that goes through the surface. In <xref ref="fig_Vector_FluxInt_FieldSurface3"/>, we have split the vector field for points on our surface into two components. One component, plotted in green, is orthogonal to the surface. The component that is tangent to the surface is plotted in magenta. You can use the slider at the top to change the opacity of the parts of the vector field that are not orthogonal to the surface. If you move the slider all the way to the right, you can see just the normal component of the vector field.
+    </p>
+    <figure xml:id="fig_Vector_FluxInt_FieldSurface3">
+      <caption>The decomposition of three-dimensional vector field evaluated along a surface into normal and tangent components</caption>
+      <image width="60%">
+        <description>
+          <p>
+            A three-dimensional vector field represented with arrows at points along a curved surface. These arrows are plotted in blue and are more in a direction perpendicular to the surface than along the surface, regardless of the location. Each blue vector is split into a magenta vector that shows how much along the surface the blue vector travels and a green vector that measures how much the blue vector moves in a direction perpendicular to the surface. A yellow vector is shown in the middle of the region pointing perpendicular through the surface.
+          </p>
+        </description>
         <sageplot variant="3d" label="int_Vector_FluxInt_FieldSurface3">
-          var('t,s,u,v,z,y,z')
-          f=-x^2/5-3*y^3/8
-          Fx=x^2
-          Fy=y
-          Fz=(x+y+z)/3+1
-          plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
-          for i in range(0,5):
-            plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
-            plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
-          for i in range(0,5):
-            for j in range (0,5):
-              posx=-1+i/2
-              posy=-1+j/2
-              posz=f(x=posx,y=posy)
-              F1=Fx(x=posx,y=posy)
-              F2=Fy(x=posx,y=posy)
-              F3=Fz(x=posx,y=posy,z=posz)
-              plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=0.3)
-              N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
-              Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
-              FNx=Nfrac*N[0]
-              FNy=Nfrac*N[1]
-              FNz=Nfrac*N[2]
-              plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
-              plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60")
-              plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
-          plot1
-        </sageplot>
-      </image>
-  </figure>
-  <p>
-    In order to measure the amount of the vector field that moves through the plotted section of the surface, we must find the accumulation of the lengths of the green vectors in <xref ref="fig_Vector_FluxInt_FieldSurface3"/>. Notice that some of the green vectors are moving through the surface in a direction opposite of others. In other words, we will need to pay attention to the direction in which these vectors move through our surface and not just the magnitude of the green vectors.
-  </p>
-  <p>
-    If we have a parameterization of the surface, then the vector <m>\vr_s \times \vr_t</m> varies smoothly across our surface and gives a consistent way to describe which direction we choose as <q>through</q> the surface. If we define a positive flow through our surface as being consistent with the yellow vector in <xref ref="fig_Vector_FluxInt_FieldSurface3"/>, then there is more positive flow (in terms of both magnitude and area) than negative flow through the surface. Thus, the <em>net</em> flow of the vector field through this surface is positive.
-  </p>
-   
-  <activity workspace="1.5in">
-    <title>Visualizing flux through a surface</title>
-    <statement>
-      <p>
-        In this activity, you will compare the net flow of different vector fields through our sample surface. In <xref ref="fig_Vector_FluxInt_FieldPicker"/> you can select between five different vector fields. Once you select a vector field, the vector field for a set of points on the surface will be plotted in blue. Each blue vector will also be split into its normal component (in green) and its tangential component (in magenta). The yellow vector defines the direction for positive flow through the surface.
-      </p>
-      <p>
-        Look at each vector field and order the vector fields from greatest net flow through the surface to least net flow through the surface. Remember that a negative net flow through the surface should be lower in your rankings than any positive net flow.
-      </p>
-      <figure xml:id="fig_Vector_FluxInt_FieldPicker">
-        <caption>Five vector fields flowing through a surface, with decomposition into normal and tangential components</caption>
-        <interactive label="int_Vector_FluxInt_FieldPicker" platform="sage">
-          <description><p>An interactive plot of a curved surface and a vector field. At the top of the figure, a dropdown box allows the user to select between five different options of vector fields. For each different option of the vector fields, an array of blue arrows is plotted along the surface. At each blue vector, magenta and yellow vectors are shown for the decomposition the amount along the surface and the amount perpendicular to the surface. </p></description>
-        <slate surface="sage">
+          def makevf(op):
             var('t,s,u,v,z,y,z')
             f=-x^2/5-3*y^3/8
-            @interact
-            def _(sb=selector(['Vector Field 1','Vector Field 2','Vector Field 3','Vector Field 4','Vector Field 5'],label="Vector Field:")):
-              plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
-              for i in range(0,5):
-                plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
-                plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
-              if sb=='Vector Field 1':
-                  Fx=x
-                  Fy=y
-                  Fz=z-x
-              if sb=='Vector Field 2':
-                  Fx=(y-z)*x
-                  Fy=sin(x*z)
-                  Fz=-abs(y)+x*z+.2
-              if sb=='Vector Field 3':
-                  Fx=x
-                  Fy=y+x*z
-                  Fz=-y-(x*z)/2
-              if sb=='Vector Field 4':
-                  Fx=cos(z)
-                  Fy=sin(x*y)
-                  Fz=-cos(y+x)
-              if sb=='Vector Field 5':
-                  Fx=abs(x)-x*y
-                  Fy=x-y
-                  Fz=1.5-x*z
-              for i in range(0,5):
-                for j in range (0,5):
-                  posx=-1+i/2
-                  posy=-1+j/2
-                  posz=f(x=posx,y=posy)
-                  F1=Fx(x=posx,y=posy,z=posz)
-                  F2=Fy(x=posx,y=posy,z=posz)
-                  F3=Fz(x=posx,y=posy,z=posz)
-                  plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5")
-                  N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
-                  Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
-                  FNx=Nfrac*N[0]
-                  FNy=Nfrac*N[1]
-                  FNz=Nfrac*N[2]
-                  plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
-                  plot1+=arrow3d((posx+FNx,posy+FNy,posz+FNz),(posx+F1,posy+F2,posz+F3),color="#D81B60")
-                  plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
-              show(plot1)
-          </slate>
-        </interactive>
-      </figure>
-    </statement>
-    <answer>
-      <p>
-        <m>VF4 \lt VF2 \lt VF1 \lt VF3 \lt VF5 </m>
-      </p>
-    </answer>
-    <solution>
-      <p>
-        You should look at the combined lengths of the green vectors. Remember to pay attention to the direction of the yellow vector which shows which direction is positive flow through the surface. So, <m>VF4 \lt VF2 \lt VF1 \lt VF3 \lt VF5 </m>. 
-      </p>
-    </solution>
-  </activity>
- 
-</subsection>
-<subsection>
-  <title>Computing the Flux of a Vector Field through a Surface</title>
-  <p>
-    Now that we have developed a conceptual understanding of what we are trying to measure, we can set up a corresponding Riemann sum to measure the flux of a vector field through a section of a surface. In the following theorem, we utilize a parameterization to calculate both the normal vector to the surface at a location as well an measure of how the surface area is chaninging at that point. You can look at the proof that follows this theorem to see precisely how the elements discussed give rise to this method of calculation.
-  </p>  
+            Fx=x^2
+            Fy=y
+            Fz=(x+y+z)/3+1
+            plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+            for i in range(0,5):
+              plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+              plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+            for i in range(0,5):
+              for j in range (0,5):
+                posx=-1+i/2
+                posy=-1+j/2
+                posz=f(x=posx,y=posy)
+                F1=Fx(x=posx,y=posy)
+                F2=Fy(x=posx,y=posy)
+                F3=Fz(x=posx,y=posy,z=posz)
+                plot1+=arrow3d((posx,posy,posz),(posx+Fx(x=posx,y=posy),posy+Fy(x=posx,y=posy), posz+Fz(x=posx,y=posy,z=posz)),color="#1E88E5",opacity=op)
+                N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                FNx=Nfrac*N[0]
+                FNy=Nfrac*N[1]
+                FNz=Nfrac*N[2]
+                plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+            return plot1
+          frames1=[makevf(1-op/5) for op in range(0,6)]
+          plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+          plot123
+        </sageplot>
+      </image>
+    </figure>
+    <p>
+      In order to measure the amount of the vector field that moves through the plotted section of the surface, we must find the accumulation of the lengths of the green vectors in <xref ref="fig_Vector_FluxInt_FieldSurface3"/>. Notice that some of the green vectors are moving through the surface in a direction opposite of others. In other words, we will need to pay attention to the direction in which these vectors move through our surface and not just the magnitude of the green vectors.
+    </p>
+    <p>
+      If we have a parameterization of the surface, then the vector <m>\vr_s \times \vr_t</m> varies smoothly across our surface and gives a consistent way to describe which direction we choose as <q>through</q> the surface. If we define a positive flow through our surface as being consistent with the yellow vector in <xref ref="fig_Vector_FluxInt_FieldSurface3"/>, then there is more positive flow (in terms of both magnitude and area) than negative flow through the surface. Thus, the <em>net</em> flow of the vector field through this surface is positive.
+    </p>
+    <activity workspace="1.5in">
+      <title>Visualizing flux through a surface</title>
+      <statement>
+        <p>
+          In this activity, you will compare the net flow of different vector fields through our sample surface. In <xref ref="fig_Vector_FluxInt_FieldPicker"/> you can select between five different vector fields. Once you select a vector field, the vector field for a set of points on the surface will be plotted in blue. Each blue vector will also be split into its normal component (in green) and its tangential component (in magenta). The yellow vector defines the direction for positive flow through the surface. Each plot is animated so that you can isolate just the component of the vector field that is normal to the surface at each point.
+        </p>
+        <p>
+          Look at each vector field and order the vector fields from greatest net flow through the surface to least net flow through the surface. Remember that a negative net flow through the surface should be lower in your rankings than any positive net flow.
+        </p>
+        <figure xml:id="fig_Vector_FluxInt_FieldPicker">
+          <caption>Six vector fields flowing through a surface, with decomposition into normal and tangential components</caption>
+          <sbsgroup widths="48% 48%">
+            <sidebyside>
+              <figure xml:id="Vector_FluxInt_FieldPicker1">
+                <caption>Vector Field 1</caption>
+                <image>
+                  <description><p/></description>
+                  <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker1">
+                    def makevf(op):
+                      var('t,s,u,v,z,y,z')
+                      f=-x^2/5-3*y^3/8
+                      Fx=x
+                      Fy=y
+                      Fz=z-x
+                      plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                      for i in range(0,5):
+                        plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                        plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                      for i in range(0,5):
+                        for j in range (0,5):
+                          posx=-1+i/2
+                          posy=-1+j/2
+                          posz=f(x=posx,y=posy)
+                          F1=Fx(x=posx,y=posy,z=posz)
+                          F2=Fy(x=posx,y=posy,z=posz)
+                          F3=Fz(x=posx,y=posy,z=posz)
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5",opacity=op)
+                          N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                          Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                          FNx=Nfrac*N[0]
+                          FNy=Nfrac*N[1]
+                          FNz=Nfrac*N[2]
+                          plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                          plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                      return plot1
+                    frames1=[makevf(1-op/5) for op in range(0,6)]
+                    plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                    plot123
+                  </sageplot>
+                </image>
+              </figure>
+              <figure xml:id="Vector_FluxInt_FieldPicker2">
+                <caption>Vector Field 2</caption>
+                <image>
+                  <description><p/></description>
+                  <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker2">
+                    def makevf(op):
+                      var('t,s,u,v,z,y,z')
+                      f=-x^2/5-3*y^3/8
+                      Fx=(y-z)*x/3
+                      Fy=sin(x*z)
+                      Fz=-abs(y)+x*z+.1
+                      plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                      for i in range(0,5):
+                        plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                        plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                      for i in range(0,5):
+                        for j in range (0,5):
+                          posx=-1+i/2
+                          posy=-1+j/2
+                          posz=f(x=posx,y=posy)
+                          F1=Fx(x=posx,y=posy,z=posz)
+                          F2=Fy(x=posx,y=posy,z=posz)
+                          F3=Fz(x=posx,y=posy,z=posz)
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5",opacity=op)
+                          N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                          Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                          FNx=Nfrac*N[0]
+                          FNy=Nfrac*N[1]
+                          FNz=Nfrac*N[2]
+                          plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                          plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                      return plot1
+                    frames1=[makevf(1-op/5) for op in range(0,6)]
+                    plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                    plot123
+                  </sageplot>
+                </image>
+              </figure>
+            </sidebyside>
+            <sidebyside>
+              <figure xml:id="Vector_FluxInt_FieldPicker3">
+                <caption>Vector Field 3</caption>
+                <image>
+                  <description><p/></description>
+                  <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker3">
+                    def makevf(op):
+                      var('t,s,u,v,z,y,z')
+                      f=-x^2/5-3*y^3/8
+                      Fx=x/4
+                      Fy=y/4+x*z/3
+                      Fz=-y-(x*z)
+                      plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                      for i in range(0,5):
+                        plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                        plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                      for i in range(0,5):
+                        for j in range (0,5):
+                          posx=-1+i/2
+                          posy=-1+j/2
+                          posz=f(x=posx,y=posy)
+                          F1=Fx(x=posx,y=posy,z=posz)
+                          F2=Fy(x=posx,y=posy,z=posz)
+                          F3=Fz(x=posx,y=posy,z=posz)
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5",opacity=op)
+                          N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                          Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                          FNx=Nfrac*N[0]
+                          FNy=Nfrac*N[1]
+                          FNz=Nfrac*N[2]
+                          plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                          plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                      return plot1
+                    frames1=[makevf(1-op/5) for op in range(0,6)]
+                    plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                    plot123
+                  </sageplot>
+                </image>
+              </figure>
+              <figure xml:id="Vector_FluxInt_FieldPicker4">
+                <caption>Vector Field 4</caption>
+                <image>
+                  <description><p/></description>
+                  <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker4">
+                    def makevf(op):
+                      var('t,s,u,v,z,y,z')
+                      f=-x^2/5-3*y^3/8
+                      Fx=cos(z)/2
+                      Fy=sin(x*y)/2
+                      Fz=-cos(y+x)+0.3
+                      plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                      for i in range(0,5):
+                        plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                        plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                      for i in range(0,5):
+                        for j in range (0,5):
+                          posx=-1+i/2
+                          posy=-1+j/2
+                          posz=f(x=posx,y=posy)
+                          F1=Fx(x=posx,y=posy,z=posz)
+                          F2=Fy(x=posx,y=posy,z=posz)
+                          F3=Fz(x=posx,y=posy,z=posz)
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5",opacity=op)
+                          N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                          Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                          FNx=Nfrac*N[0]
+                          FNy=Nfrac*N[1]
+                          FNz=Nfrac*N[2]
+                          plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                          plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                      return plot1
+                    frames1=[makevf(1-op/5) for op in range(0,6)]
+                    plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                    plot123
+                  </sageplot>
+                </image>
+              </figure>
+            </sidebyside>
+            <sidebyside>
+              <figure xml:id="Vector_FluxInt_FieldPicker5">
+                <caption>Vector Field 5</caption>
+                <image>
+                  <description><p/></description>
+                  <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker5">
+                    def makevf(op):
+                      var('t,s,u,v,z,y,z')
+                      f=-x^2/5-3*y^3/8
+                      Fx=abs(x)-x*y/2
+                      Fy=x-y-1
+                      Fz=1-x*z/2
+                      plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                      for i in range(0,5):
+                        plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                        plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                      for i in range(0,5):
+                        for j in range (0,5):
+                          posx=-1+i/2
+                          posy=-1+j/2
+                          posz=f(x=posx,y=posy)
+                          F1=Fx(x=posx,y=posy,z=posz)
+                          F2=Fy(x=posx,y=posy,z=posz)
+                          F3=Fz(x=posx,y=posy,z=posz)
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5",opacity=op)
+                          N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                          Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                          FNx=Nfrac*N[0]
+                          FNy=Nfrac*N[1]
+                          FNz=Nfrac*N[2]
+                          plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                          plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                      return plot1
+                    frames1=[makevf(1-op/5) for op in range(0,6)]
+                    plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                    plot123
+                  </sageplot>
+                </image>
+              </figure>
+              <figure xml:id="Vector_FluxInt_FieldPicker6">
+                <caption>Vector Field 6</caption>
+                <image>
+                  <description><p/></description>
+                  <sageplot variant="3d" label="int_Vector_FluxInt_FieldPicker6">
+                    def makevf(op):
+                      var('t,s,u,v,z,y,z')
+                      f=-x^2/5-3*y^3/8
+                      Fx=y/3
+                      Fy=-x/4
+                      Fz=x-y
+                      plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3,aspect_ratio=1)
+                      for i in range(0,5):
+                        plot1+=parametric_plot3d((s,-1+i/2,f(x=s,y=-1+i/2)),(s,-1,1),color="gray")
+                        plot1+=parametric_plot3d((-1+i/2,s,f(y=s,x=-1+i/2)),(s,-1,1),color="gray")
+                      for i in range(0,5):
+                        for j in range (0,5):
+                          posx=-1+i/2
+                          posy=-1+j/2
+                          posz=f(x=posx,y=posy)
+                          F1=Fx(x=posx,y=posy,z=posz)
+                          F2=Fy(x=posx,y=posy,z=posz)
+                          F3=Fz(x=posx,y=posy,z=posz)
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5",opacity=op)
+                          N=(-diff(f,x)(x=posx,y=posy)/2,-diff(f,y)(x=posx,y=posy)/2,1/2)
+                          Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                          FNx=Nfrac*N[0]
+                          FNy=Nfrac*N[1]
+                          FNz=Nfrac*N[2]
+                          plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                          plot1+=arrow3d((posx,posy,posz),(posx+F1-FNx,posy+F2-FNy,posz+F3-FNz),color="#D81B60",opacity=op)
+                          plot1+=arrow3d((.25,.25,-.2),(.3,.2,.3),color="#FFC107")
+                      return plot1
+                    frames1=[makevf(1-op/5) for op in range(0,6)]
+                    plot123=animate(frames1).interactive(delay=30,auto_play=False,loop=False)
+                    plot123
+                  </sageplot>
+                </image>
+              </figure>
+            </sidebyside>
+          </sbsgroup>
+        </figure>
+      </statement>
+      <answer>
+        <p>
+          <m>VF4 \lt VF2 \lt VF1 \lt VF3 \lt VF5 </m>
+        </p>
+      </answer>
+      <solution>
+        <p>
+          You should look at the combined lengths of the green vectors. Remember to pay attention to the direction of the yellow vector which shows which direction is positive flow through the surface. So, <m>VF4 \lt VF2 \lt VF1 \lt VF3 \lt VF5 </m>.
+        </p>
+      </solution>
+    </activity>
+  </subsection>
+  <subsection>
+    <title>Computing the Flux of a Vector Field through a Surface</title>
+    <p>
+      Now that we have developed a conceptual understanding of what we are trying to measure, we can set up a corresponding Riemann sum to measure the flux of a vector field through a section of a surface. In the following theorem, we utilize a parameterization to calculate both the normal vector to the surface at a location as well an measure of how the surface area is chaninging at that point. You can look at the proof that follows this theorem to see precisely how the elements discussed give rise to this method of calculation.
+    </p>
     <theorem xml:id="thm_flux_int_calc">
-    <statement>
-      <p>
-        Let a smooth surface <m>Q</m> be parametrized by <m>\vr(s,t)</m> over a domain <m>D</m>. The total flux of a smooth vector field <m>\vF</m> through <m>Q</m> is given by
-        <md>
-          \iint_D \vF \cdot (\vr_s \times \vr_t)\, dA
-        </md>.
-      </p>
-    </statement>
-    <proof>
-      <p>  
-        Let <m>Q</m> be the section of our surface and suppose that <m>Q</m> is parameterized by <m>\vr(s,t)</m> with <m>a\leq s\leq b</m> and <m>c \leq t \leq d</m>. The domain of <m>\vr</m> is a region of the <m>st</m>-plane, which we call <m>D</m>, and the range of <m>\vr</m> is <m>Q</m>.
-      </p>
-      <p>
-        As with most problems in integral calculus, we slice our region of interest into smaller pieces. Specifically, we slice <m>a\leq s\leq b</m> into <m>n</m> equally-sized subintervals with endpoints <m>s_0,s_1,\ldots,s_n</m> and <m>c \leq t \leq d</m> into <m>m</m> equally-sized subintervals with endpoints <m>t_0,t_1,\ldots,t_n</m>. This divides <m>D</m> into <m>nm</m> rectangles of size <m>\Delta{s}=\frac{b-a}{n}</m> by <m>\Delta{t}=\frac{d-c}{m}</m>. We index these rectangles as <m>D_{i,j}</m>. Every <m>D_{i,j}</m> has area (in the <m>st</m>-plane) <m>\Delta{s}\Delta{t}</m>. The partition of <m>D</m> into the rectangles <m>D_{i,j}</m> also partitions <m>Q</m> into <m>nm</m> corresponding pieces which we call <m>Q_{i,j}=\vr(D_{i,j})</m>. From <xref ref="S_Parametric_Surfaces_Surface_Area"/> (specifically <xref ref="eq_11_6_parallelogram_area"/>) the surface area of <m>Q_{i,j}</m> is approximated by <m>S_{i,j}=\Vert{(\vr_s \times \vr_t)(s_i,t_j)\Vert}\Delta{s}\Delta{t}</m>.
-      </p>
-      <figure xml:id="fig_Vector_FluxInt_SurfaceSections">
-        <caption>Pieces of the tangent planes that approximate a surface</caption>
-        <interactive label="int_Vector_FluxInt_SurfaceSections" platform="sage" width="100%" aspect="1:1.12">
-          <description><p>An interactive plot of a curved surface shown in blue. A slider at the top of the figure allows the user to change the number of sections for the grid shown on the surface. At the top right of each grid piece along the surface a green vector is drawn in the direction perpendicular to the surface at that location. A yellow parallelogram is drawn over each grid piece such that the parallelogram is tangent to the surface on the grid piece. The more curved the surface is on a grid piece, the larger the parallelogram and the longer the green vector is drawn.</p></description>
-        <slate surface="sage">
-            var('t,s,u,v,z,y,z')
-            f=-x^2/2-3*y^3/3
-            def asdf3(n):
-              plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3)
-              stepsize=2/(n)
-              for i in range(0,n):
-                a=-1+i*stepsize
-                plot1+=parametric_plot3d((s,a,f(x=s,y=a)),(s,-1,1),color="gray")
-                plot1+=parametric_plot3d((a,s,f(y=s,x=a)),(s,-1,1),color="gray")
-                for j in range(0,n):
-                  b=-1+j*stepsize
-                  f_val=f(x=a,y=b)
-                  pos=(a,b,f_val)
-                  fx=diff(f,x)(x=a,y=b)
-                  fy=diff(f,y)(x=a,y=b)
-                  vt=(stepsize+a,b,stepsize*fx+f_val)
-                  vs=(a,b+stepsize,stepsize*fy+f_val)
-                  cr=(a-fx*stepsize,b-fy*stepsize,stepsize+f_val)
-                  plot1+=parametric_plot3d((a+t*stepsize,b+s*stepsize,f_val+t*stepsize*fx+s*stepsize*fy),(t,0,1),(s,0,1),color="orange",opacity=.6)
-                  plot1+=arrow3d(pos,cr,color="#004D40")
-              return plot1
-            frames=[asdf3(n) for n in range(3,12)]
-            plot123=animate(frames).interactive(delay=100,auto_play=False)
-            plot123
-          </slate>
-        </interactive>
-      </figure>
-      <p>
-        We want to measure the total flow of the vector field <m>\vF</m> through <m>Q</m>, which we will approximate on each <m>Q_{i,j}</m> and then sum to obtain the total flow. In other words, the flux of <m>\vF</m> through <m>Q</m> is
-        <md>
-          \text{Flux}=\sum_{i=1}^n\sum_{j=1}^m\vecmag{\vF_{\perp Q_{i,j}}}\cdot S_{i,j}
-        </md>,
-        where <m>\vecmag{\vF_{\perp Q_{i,j}}}</m> is the length of the component of <m>\vF</m> orthogonal to <m>Q_{i,j}</m>.
-      </p>
-      <p>
-        For each <m>Q_{i,j}</m>, we approximate the surface <m>Q</m> by the tangent plane to <m>Q</m> at a corner of that partition element. This corresponds to using the planar elements in <xref ref="fig_Vector_FluxInt_SurfaceSections"/>, which have surface area <m>S_{i,j}</m>. The vector <m>\vw_{i,j}=(\vr_s \times \vr_t)(s_i,t_j)</m> can be used to measure the orthogonal direction (and thus define which direction we mean by positive flow through <m>Q</m>) on the <m>i,j</m> partition element. This means that
-        <md>
-          \vF_{\perp Q_{i,j}} =\vecmag{\proj_{\vw_{i,j}}\vF(s_i,t_j)}
+      <statement>
+        <p>
+          Let a smooth surface <m>Q</m> be parametrized by <m>\vr(s,t)</m> over a domain <m>D</m>. The total flux of a smooth vector field <m>\vF</m> through <m>Q</m> is given by
+          <md>
+            \iint_D \vF \cdot (\vr_s \times \vr_t)\, dA
+          </md>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Let <m>Q</m> be the section of our surface and suppose that <m>Q</m> is parameterized by <m>\vr(s,t)</m> with <m>a\leq s\leq b</m> and <m>c \leq t \leq d</m>. The domain of <m>\vr</m> is a region of the <m>st</m>-plane, which we call <m>D</m>, and the range of <m>\vr</m> is <m>Q</m>.
+        </p>
+        <p>
+          As with most problems in integral calculus, we slice our region of interest into smaller pieces. Specifically, we slice <m>a\leq s\leq b</m> into <m>n</m> equally-sized subintervals with endpoints <m>s_0,s_1,\ldots,s_n</m> and <m>c \leq t \leq d</m> into <m>m</m> equally-sized subintervals with endpoints <m>t_0,t_1,\ldots,t_n</m>. This divides <m>D</m> into <m>nm</m> rectangles of size <m>\Delta{s}=\frac{b-a}{n}</m> by <m>\Delta{t}=\frac{d-c}{m}</m>. We index these rectangles as <m>D_{i,j}</m>. Every <m>D_{i,j}</m> has area (in the <m>st</m>-plane) <m>\Delta{s}\Delta{t}</m>. The partition of <m>D</m> into the rectangles <m>D_{i,j}</m> also partitions <m>Q</m> into <m>nm</m> corresponding pieces which we call <m>Q_{i,j}=\vr(D_{i,j})</m>. From <xref ref="S_Parametric_Surfaces_Surface_Area"/> (specifically <xref ref="eq_11_6_parallelogram_area"/>) the surface area of <m>Q_{i,j}</m> is approximated by <m>S_{i,j}=\Vert{(\vr_s \times \vr_t)(s_i,t_j)\Vert}\Delta{s}\Delta{t}</m>.
+        </p>
+        <figure xml:id="fig_Vector_FluxInt_SurfaceSections">
+          <caption>Pieces of the tangent planes that approximate a surface</caption>
+          <image width="60%">
+            <description>
+              <p>
+                An interactive plot of a curved surface shown in blue. A slider at the top of the figure allows the user to change the number of sections for the grid shown on the surface. At the top right of each grid piece along the surface a green vector is drawn in the direction perpendicular to the surface at that location. A yellow parallelogram is drawn over each grid piece such that the parallelogram is tangent to the surface on the grid piece. The more curved the surface is on a grid piece, the larger the parallelogram and the longer the green vector is drawn.
+              </p>
+            </description>
+            <sageplot variant="3d" label="int_Vector_FluxInt_SurfaceSections">
+              var('t,s,u,v,z,y,z')
+              f=-x^2/2-3*y^3/3
+              def asdf3(n):
+                plot1=plot3d(f,(x,-1,1),(y,-1,1),frame=False,opacity=.3)
+                stepsize=2/(n)
+                for i in range(0,n):
+                  a=-1+i*stepsize
+                  plot1+=parametric_plot3d((s,a,f(x=s,y=a)),(s,-1,1),color="gray")
+                  plot1+=parametric_plot3d((a,s,f(y=s,x=a)),(s,-1,1),color="gray")
+                  for j in range(0,n):
+                    b=-1+j*stepsize
+                    f_val=f(x=a,y=b)
+                    pos=(a,b,f_val)
+                    fx=diff(f,x)(x=a,y=b)
+                    fy=diff(f,y)(x=a,y=b)
+                    vt=(stepsize+a,b,stepsize*fx+f_val)
+                    vs=(a,b+stepsize,stepsize*fy+f_val)
+                    cr=(a-fx*stepsize,b-fy*stepsize,stepsize+f_val)
+                    plot1+=parametric_plot3d((a+t*stepsize,b+s*stepsize,f_val+t*stepsize*fx+s*stepsize*fy),(t,0,1),(s,0,1),color="orange",opacity=.6,plot_points=2,mesh=True)
+                    plot1+=arrow3d(pos,cr,color="#004D40")
+                return plot1
+              frames=[asdf3(n) for n in range(3,12)]
+              plot123=animate(frames).interactive(delay=100,auto_play=False)
+              plot123
+            </sageplot>
+          </image>
+        </figure>
+        <p>
+          We want to measure the total flow of the vector field <m>\vF</m> through <m>Q</m>, which we will approximate on each <m>Q_{i,j}</m> and then sum to obtain the total flow. In other words, the flux of <m>\vF</m> through <m>Q</m> is
+          <md>
+            \text{Flux}=\sum_{i=1}^n\sum_{j=1}^m\vecmag{\vF_{\perp Q_{i,j}}}\cdot S_{i,j}
+          </md>,
+          where <m>\vecmag{\vF_{\perp Q_{i,j}}}</m> is the length of the component of <m>\vF</m> orthogonal to <m>Q_{i,j}</m>.
+        </p>
+        <p>
+          For each <m>Q_{i,j}</m>, we approximate the surface <m>Q</m> by the tangent plane to <m>Q</m> at a corner of that partition element. This corresponds to using the planar elements in <xref ref="fig_Vector_FluxInt_SurfaceSections"/>, which have surface area <m>S_{i,j}</m>. The vector <m>\vw_{i,j}=(\vr_s \times \vr_t)(s_i,t_j)</m> can be used to measure the orthogonal direction (and thus define which direction we mean by positive flow through <m>Q</m>) on the <m>i,j</m> partition element. This means that
+          <md>
+            \vF_{\perp Q_{i,j}} =\vecmag{\proj_{\vw_{i,j}}\vF(s_i,t_j)}
           = \frac{\vF(s_i,t_j)\cdot \vw_{i,j}}{\vecmag{\vw_{i,j}}}
-        </md>
-      </p>
-      <p>
-        Combining these pieces, we find that the flux through <m>Q_{i,j}</m> is approximated by
-        <md>
-          <mrow>\text{Flux through&#160;} Q_{i,j} \amp= \vecmag{\vF_{\perp
+          </md>
+        </p>
+        <p>
+          Combining these pieces, we find that the flux through <m>Q_{i,j}</m> is approximated by
+          <md>
+            <mrow>\text{Flux through } Q_{i,j} \amp= \vecmag{\vF_{\perp
           Q_{i,j}}}\cdot S_{i,j} 
           = \left(\frac{\vF_{i,j}\cdot \vw_{i,j}}{\vecmag{\vw_{i,j}}} \right)
           \left(\vecmag{\vw_{i,j}}\Delta{s}\Delta{t}\right)
           </mrow>
-          <mrow>
+            <mrow>
           \amp = \left(\vF_{i,j} \cdot (\vr_s \times \vr_t)\right)
           \left(\Delta{s}\Delta{t}\right)
           </mrow>
-        </md>, where <m>\vF_{i,j} = \vF(s_i,t_j)</m>.
-        Therefore we may approximate the total flux by
+          </md>,
+          where <m>\vF_{i,j} = \vF(s_i,t_j)</m>. Therefore we may approximate the total flux by
+          <md>
+            \text{Total Flux}=\sum_{i=1}^n\sum_{j=1}^m \left(\vF_{i,j}\cdot \vw_{i,j}\right) \left(\Delta{s}\Delta{t}\right)
+          </md>.
+          In <xref ref="fig_Vector_FluxInt_SurfaceSections"/>, you can change the number of sections in the partition and see the geometric result of refining the partition. Taking the limit as <m>n,m\rightarrow\infty</m> gives the following double integral.
+          <md>
+            \iint_D \vF \cdot (\vr_s \times \vr_t)\, dA
+          </md>
+        </p>
+        <p>
+          Conceptually, the above limit shows how the argument in <xref ref="SS-11-6-2-Surface-Area-Parametrically-Defined-Surfaces"/> generalizes when measuring the flux of a vector field through a surface rather than just the surface area. The key difference between the Riemann sum above and Riemann sum used to set up <xref ref="keyidea-Surface-area" text="title"/> is that we are using the dot product of the vector field with the normal vector to the surface (given by <m>\vw_{i,j}=(\vr_s \times \vr_t)(s_i,t_j)</m>) as the scalar value in our sum. This realization gives the following theorem, which states that the flux through a curved surface in space can be computed using a parameterization of the surface and a double integral over a flat region in the plane of parameter values.
+        </p>
+      </proof>
+    </theorem>
+    <p>
+      In the next example, we will look at how <xref ref="thm_flux_int_calc"/> is used on a part of a cone and make sense of the vector <m>\vw(t,s)=\vr_s \times \vr_t</m> and the scalar <m>\vF \cdot (\vr_s \times \vr_t)</m>.
+    </p>
+    <remark>
+      <p>
+        In some Webwork exercises and other sources, you will see flux integrals specified with the following notations:
         <md>
-          \text{Total Flux}=\sum_{i=1}^n\sum_{j=1}^m \left(\vF_{i,j}\cdot \vw_{i,j}\right) \left(\Delta{s}\Delta{t}\right)
-        </md>.
-        In <xref ref="fig_Vector_FluxInt_SurfaceSections"/>, you can change the number of sections in the partition and see the geometric result of refining the partition. Taking the limit as <m>n,m\rightarrow\infty</m> gives the following double integral.
-        <md>
-          \iint_D \vF \cdot (\vr_s \times \vr_t)\, dA
+          \iint_{S_1} \vF \cdot (\vr_s \times \vr_t)\, dA = \iint_{S_1} \vF \cdot  d\vec{A} = \iint_{S_1} \vF \cdot  d\vec{S}
         </md>
+        While we will use the notation specified in <xref ref="thm_flux_int_calc"/> primarily, the other notations come from combining the normal vector (calculated from the parameterization of the surface) and the area element into a single vector-valued area element. In other words, <m>(\vr_s \times \vr_t)\, dA =  d\vec{A} =  d\vec{S}</m>.
+      </p>
+    </remark>
+    <example xml:id="flux_int_example1">
+      <p>
+        In this example we will compute the flux of the vector field <m>\vF= \langle xz-2, y+x, 1 \rangle </m> through the surface of the cone given by <m>x^2+y^2=z^2</m> with <m>1\leq z \leq 3</m>. So that we can use <xref ref="thm_flux_int_calc"/>, we first parameterize our surface and calculate <m>\vw(t,s)=\vr_s \times \vr_t</m> based on that parameterization.
       </p>
       <p>
-        Conceptually, the above limit shows how the argument in <xref ref="SS-11-6-2-Surface-Area-Parametrically-Defined-Surfaces"/> generalizes when measuring the flux of a vector field through a surface rather than just the surface area. The key difference between the Riemann sum above and Riemann sum used to set up <xref ref="keyidea-Surface-area" text="title"/> is that we are using the dot product of the vector field with the normal vector to the surface (given by <m>\vw_{i,j}=(\vr_s \times \vr_t)(s_i,t_j)</m>) as the scalar value in our sum. This realization gives the following theorem, which states that the flux through a curved surface in space can be computed using a parameterization of the surface and a double integral over a flat region in the plane of parameter values. 
+        In cylindrical coordinates, our cone is described by <m>r=z</m> which suggests that we can use <m>r</m> and <m>\theta</m> as <m>s</m> and <m>t</m>, respectively. Consider the parameterization <m>\vr(s,t)=\langle s \cos(t), s \sin(t), s \rangle </m> with bounds <m>1\leq s \leq 3</m> and <m>0 \leq t \lt 2 \pi</m>. Notice that <m>s</m> is acting as both <m>r</m> and <m>z</m>. Calculating the partial derivatives of <m>\vr</m> gives the following:
+        <md>
+          <mrow>\vr_s \amp = \langle \cos(t), \sin(t), 1 \rangle </mrow>
+          <mrow>\vr_t \amp = \langle -s \sin(t), s \cos(t), 0 \rangle </mrow>
+        </md>
+        Taking the cross product of <m>\vr_s</m> and <m>\vr_t</m>, we obtain the vector-valued function <m>\vw</m>:
+        <md>
+          \vw= \vr_s \times \vr_t = \langle -s \cos(t), -s \sin(t), s (\cos(t)^2 +\sin(t)^2) \rangle
+        </md>.
+        We may simplify this to
+        <md>
+          \vw=\langle-s \cos(t), -s \sin(t), s \rangle
+        </md>.
+        Notice that <m>\vw</m> is very close to <m>\vr</m>. If we think of <m>\vr</m> as giving <m>\langle x,y,z\rangle </m>, then <m>\vw = \langle -x, -y, z \rangle </m>. The figure below shows the relationship between vectors <m>\vr</m> and <m>\vw</m> for a point on the surface.
       </p>
-    </proof>
-  </theorem>
-  <p>
-     In the next example, we will look at how <xref ref="thm_flux_int_calc"/> is used on a part of a cone and make sense of the vector <m>\vw(t,s)=\vr_s \times \vr_t</m> and the scalar <m>\vF \cdot (\vr_s \times \vr_t)</m>.
-  </p>
-  <remark>
-    <p>
-      In some Webwork exercises and other sources, you will see flux integrals specified with the following notations:
-      <md>
-        \iint_{S_1} \vF \cdot (\vr_s \times \vr_t)\, dA = \iint_{S_1} \vF \cdot  d\vec{A} = \iint_{S_1} \vF \cdot  d\vec{S}
-      </md>
-      While we will use the notation specified in <xref ref="thm_flux_int_calc"/> primarily, the other notations come from combining the normal vector (calculated from the parameterization of the surface) and the area element into a single vector-valued area element. In other words, <m>(\vr_s \times \vr_t)\, dA =  d\vec{A} =  d\vec{S}</m>.
-    </p>
-  </remark>
-  <example xml:id="flux_int_example1">
-    <p>
-      In this example we will compute the flux of the vector field <m>\vF= \langle xz-2, y+x, 1 \rangle </m> through the surface of the cone given by <m>x^2+y^2=z^2</m> with <m>1\leq z \leq 3</m>. So that we can use <xref ref="thm_flux_int_calc"/>, we first parameterize our surface and calculate <m>\vw(t,s)=\vr_s \times \vr_t</m> based on that parameterization. 
-    </p>
-    <p>
-      In cylindrical coordinates, our cone is described by <m>r=z</m> which suggests that we can use <m>r</m> and <m>\theta</m> as <m>s</m> and <m>t</m>, respectively. Consider the parameterization <m>\vr(s,t)=\langle s \cos(t), s \sin(t), s \rangle </m> with bounds <m>1\leq s \leq 3</m> and <m>0 \leq t \lt 2 \pi</m>. Notice that <m>s</m> is acting as both <m>r</m> and <m>z</m>. Calculating the partial derivatives of <m>\vr</m> gives the following:
-      <md>
-        <mrow>\vr_s \amp = \langle \cos(t), \sin(t), 1 \rangle </mrow>
-        <mrow>\vr_t \amp = \langle -s \sin(t), s \cos(t), 0 \rangle </mrow>
-      </md>
-      Taking the cross product of <m>\vr_s</m> and <m>\vr_t</m>, we obtain the vector-valued function <m>\vw</m>:
-      <md>\vw= \vr_s \times \vr_t = \langle -s \cos(t), -s \sin(t), s (\cos(t)^2 +\sin(t)^2) \rangle </md>.
-      We may simplify this to 
-      <md>\vw=\langle-s \cos(t), -s \sin(t), s \rangle </md>.
-      Notice that <m>\vw</m> is very close to <m>\vr</m>. If we think of <m>\vr</m> as giving <m>\langle x,y,z\rangle </m>, then <m>\vw = \langle -x, -y, z \rangle </m>. The figure below shows the relationship between vectors <m>\vr</m> and <m>\vw</m> for a point on the surface.
-    </p>
-    <figure xml:id="fig_Vector_FluxInt_Cone1">
-      <caption>A plot of our surface with the parameterization vector in green and the normal vector <m>\vw</m> in magenta</caption>
-      <interactive label="int_Vector_FluxInt_Cone1" platform="sage" width="100%" aspect="1:1.10">
-        <description><p>An interactive three dimensional plot of an annular section of a cone shown in gray a vector in green shown from the vertex of the cone to another location on the cone. A magenta vector is drawn from the end of the green vector in a direction that is perpendicular to the cone at that location. The sliders at the top of the figure allow the user to change the location of interest along the surface. </p></description>
-      <slate surface="sage">
-          var('x,y,z,s,t')
-          def conepiece(a=slider(1,3,1/2,2,label="s value"),b=slider(0,2*pi,pi/6,pi/2,label="t value")):
+      <figure xml:id="fig_Vector_FluxInt_Cone1">
+        <caption>A plot of a conical surface with the position vector in green and the normal vector <m>\vw</m> in magenta</caption>
+        <image width="60%">
+          <description>
+            <p>
+              An interactive three dimensional plot of an annular section of a cone shown in gray a vector in green shown from the vertex of the cone to another location on the cone. A magenta vector is drawn from the end of the green vector in a direction that is perpendicular to the cone at that location. The sliders at the top of the figure allow the user to change the location of interest along the surface.
+            </p>
+          </description>
+          <sageplot variant="3d" label="int_Vector_FluxInt_Cone1">
+            def conepiece(a,b):
+              var('x,y,z,s,t')
+              from sage.plot.plot3d.plot3d import axes
+              scale=3.5
+              plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+              param(s,t)=(s*cos(t),s*sin(t),s)
+              #set up grid      n is number of steps in s    m is number of steps in t  
+              #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+              n=6;m=9;a1=1;a2=3;b1=0;b2=2*pi; 
+              #c1 is surface color     o1 is surface opacity
+              #c2 and o2 are for constant t value traces
+              #c3 and o3 are for constant s value traces
+              c1="lightblue"; c2="gray"; c3="gray"; o1=0.8; o2=0.7; o3=0.7;
+              plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+              for i in range(n+1):
+                sv=a1+i/n*(a2-a1)
+                plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+              for i in range(m+1):
+                tv=b1+i/m*(b2-b1)
+                plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+              for i in range(-3,4):
+                plot1+=parametric_plot3d((t,i,0),(t,-3,3),color="gray")+parametric_plot3d((i,t,0),(t,-3,3),color="gray")
+              plot1+=arrow3d((a*cos(b),a*sin(b),a),(0,0,2*a),color='#D81B60',width=2)
+              plot1+=arrow3d((0,0,0),(a*cos(b),a*sin(b),a),color='#004D40',width=2)
+              return plot1
+            frames1=[conepiece(2+s/5,1) for s in range(0,6)]
+            frames2=[conepiece(3-s/5,1) for s in range(0,11)]
+            frames3=[conepiece(1+s/5,1) for s in range(0,6)]
+            frames4=[conepiece(2,1+s*2*pi/10) for s in range(0,11)]
+            frames=frames1+frames2+frames3+frames4
+            plot123=animate(frames).interactive(auto_play=False,delay=30)
+            plot123
+          </sageplot>
+        </image>
+      </figure>
+      <p>
+        In <xref ref="fig_Vector_FluxInt_Cone1"/>, the normal vector (as calculated from the parameterization) points inside the cone. This is the direction of positive flow when measuring the flux of the vector field. Our parameterization will also transform our vector field into a function of <m>s</m> and <m>t</m>. Specifically,
+        <md>
+          \vF(s,t)= \langle (s \cos(t))(s) -2, s \sin(t) + s \cos(t) , 1\rangle
+        </md>
+        Applying <xref ref="thm_flux_int_calc"/> to our parameterization and vector field allows us to compute <m>I = \iint_D \vF \cdot (\vr_s \times \vr_t)\, dA</m> as an interated integral
+        <md>
+          <mrow> I \amp = \int_0^{2\pi}\int_1^3 \langle (s \cos(t))(s) -2, s \sin(t) + s \cos(t) , 1\rangle \cdot \langle -s \cos(t), -s \sin(t), s \rangle \, ds \, dt </mrow>
+          <mrow> \amp =\int_0^{2\pi}\int_1^3 ((s \cos(t))(s) -2)  (-s \cos(t)) +(-s \sin(t)) (s \sin(t) + s \cos(t)) +s </mrow>
+          <mrow> \amp = -\frac{62}{3}\pi </mrow>
+        </md>.
+        Note that the result of this flux integral is negative, which means more of the vector field is going out of the cone than is coming into the cone.
+      </p>
+      <figure xml:id="fig_Vector_FluxInt_Cone2">
+        <caption>A plot of the surface with the vector field <m>\vF</m> for an array of points on the surface. The vector field has been scaled down by a factor of 5 in this plot.</caption>
+        <image width="60%">
+          <description>
+            <p>
+              A plot of an annular section of a cone is shown in gray. Blue vectors are shown for an array of points along the surface. The blue vector point in a circular pattern and away from the center of the cone.
+            </p>
+          </description>
+          <sageplot variant="3d" label="int_Vector_FluxInt_Cone2">
+            var('x,y,z,s,t')
+            from sage.plot.plot3d.plot3d import axes
             scale=3.5
-            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
+            plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
             param(s,t)=(s*cos(t),s*sin(t),s)
             #set up grid      n is number of steps in s    m is number of steps in t  
             #a1 is min s    a2 is max s   b1 is min t    b2 is max t
@@ -591,369 +867,348 @@
               plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
             for i in range(-3,4):
               plot1+=parametric_plot3d((t,i,0),(t,-3,3),color="gray")+parametric_plot3d((i,t,0),(t,-3,3),color="gray")
-            plot1+=arrow3d((a*cos(b),a*sin(b),a),(0,0,2*a),color='#D81B60',width=2)
-            plot1+=arrow3d((0,0,0),(a*cos(b),a*sin(b),a),color='#004D40',width=2)
-            return plot1
-          frames1=[conepiece(2+s/5,1) for s in range(0,6)]
-          frames2=[conepiece(3-s/5,1) for s in range(0,11)]
-          frames3=[conepiece(1+s/5,1) for s in range(0,6)]
-          frames4=[conepiece(2,1+s*2*pi/10) for s in range(0,11)]
-          frames=frames1+frames2+frames3+frames4
-          plot123=animate(frames).interactive(auto_play=False,delay=30)
-          plot123
-        </slate>
-      </interactive>
-    </figure>
-    <p>
-      In <xref ref="fig_Vector_FluxInt_Cone1"/>, the normal vector (as calculated from the parameterization) points inside the cone. This is the direction of positive flow when measuring the flux of the vector field. Our parameterization will also transform our vector field into a function of <m>s</m> and <m>t</m>. Specifically,
-      <md>\vF(s,t)= \langle (s \cos(t))(s) -2, s \sin(t) + s \cos(t) , 1\rangle</md>
-      Applying <xref ref="thm_flux_int_calc"/> to our parameterization and vector field allows us to compute <m>I = \iint_D \vF \cdot (\vr_s \times \vr_t)\, dA</m> as an interated integral
-      <md>
-        <mrow> I \amp = \int_0^{2\pi}\int_1^3 \langle (s \cos(t))(s) -2, s \sin(t) + s \cos(t) , 1\rangle \cdot \langle -s \cos(t), -s \sin(t), s \rangle \, ds \, dt </mrow>
-        <mrow> \amp =\int_0^{2\pi}\int_1^3 ((s \cos(t))(s) -2)  (-s \cos(t)) +(-s \sin(t)) (s \sin(t) + s \cos(t)) +s </mrow>
-        <mrow> \amp = -\frac{62}{3}\pi </mrow>
-      </md>.
-      Note that the result of this flux integral is negative, which means more of the vector field is going out of the cone than is coming into the cone. 
-    </p>
-    <figure xml:id="fig_Vector_FluxInt_Cone2">
-      <caption>A plot of the surface with the vector field <m>\vF</m> for an array of points on the surface. The vector field has been scaled down by a factor of 5 in this plot.</caption>
-      <interactive label="int_Vector_FluxInt_Cone2" platform="sage" width="87%" aspect="1:1.05">
-        <description><p>A plot of an annular section of a cone is shown in gray. Blue vectors are shown for an array of points along the surface. The blue vector point in a circular pattern and away from the center of the cone.</p></description>
-      <slate surface="sage">
-          var('x,y,z,s,t')
-          N=10
-          M=5
-          k=5
-          plot3=parametric_plot3d((s*cos(t),s*sin(t),s),(s,1,3),(t,0, 2*pi),color='gray', opacity=.50)
-          for i in range(0,N):
-            for j in range(0,M):
-              a=1+j/M*2
-              b=0+i/N*2*pi 
-              #(a,b)
-              plot3+=arrow3d((a*cos(b),a*sin(b),a),(a*cos(b)+1/k*((a*cos(b))*(a)-2), a*sin(b)+1/k*(a*sin(b) + a*cos(b)), 1/k+a),color='#1E88E5')
-          show(plot3,aspect_ratio=1)
-        </slate>
-      </interactive>
-    </figure>
-    <p>
-      In <xref ref="fig_Vector_FluxInt_Cone2"/> you can see much more of the vector field is flowing outside of the cone than inside, which matches with our result of calculating the flux as negative. 
-    </p>
-  </example>
-  <p>
-    The next activity asks you to carefully go through the process of calculating the flux of some vector fields through a cylindrical surface.
-  </p>
-   
-  <activity workspace="1.5in">
-    <title>Checking the Visualization for Flux</title>
-    <task>
-      <introduction>
-      <p>
-        <xref ref="fig_Vector_FluxInt_yzsine"/> shows a plot of the vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> and a	right circular cylinder of radius <m>2</m> and height <m>3</m> (with open top and bottom). Consider the vector field going into the cylinder (toward the <m>z</m>-axis) as corresponding to positive flux.
-      </p>
-      <figure xml:id="fig_Vector_FluxInt_yzsine">
-        <caption>The vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> and a right circular cylinder</caption>
-        <image width="60%">
-          <description><p>A plot of a right circular cylinder is drawn in gray with an array of vectors corresponding to the vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> shown for a region of points around the cylinder. </p></description>
-          <sageplot variant="3d" label="int_Vector_FluxInt_yzsine">
-            var('x,y,z,s,t')
-            scale=3.5
-            #plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=30)+text3d("y",(0,scale+0.5,0),fontsize=30)+text3d("z",(0,0,scale+0.5),fontsize=30)
-            param(s,t)=(2*cos(t),2*sin(t),s)
-            #set up grid      n is number of steps in s    m is number of steps in t  
-            #a1 is min s    a2 is max s   b1 is min t    b2 is max t
-            n=6;m=9;a1=0;a2=3;b1=0;b2=2*pi; 
-            #c1 is surface color     o1 is surface opacity
-            #c2 and o2 are for constant t value traces
-            #c3 and o3 are for constant s value traces
-            c1="lightblue"; c2="gray"; c3="gray"; o1=0.8; o2=0.7; o3=0.7;
-            plot1=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
-            for i in range(n+1):
-              sv=a1+i/n*(a2-a1)
-              plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
-            for i in range(m+1):
-              tv=b1+i/m*(b2-b1)
-              plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
-            #for i in range(-3,4):
-              #plot1+=parametric_plot3d((t,i,0),(t,-3,3),color="gray")+parametric_plot3d((i,t,0),(t,-3,3),color="gray")
-            plot1+=plot_vector_field3d((y,z,2+sin(z)),(x,-3,3),(y,-3,3),(z,-1,4),width=2,plot_points=7,frame=False,viewpoint=[[-0.1827,-0.3451,-0.9206],128.03])
+            N=14
+            M=5
+            k=5
+            for i in range(0,N):
+              for j in range(0,M):
+                a=1+j/M*2
+                b=0+i/N*2*pi 
+                plot1+=arrow3d((a*cos(b),a*sin(b),a),(a*cos(b)+1/k*((a*cos(b))*(a)-2), a*sin(b)+1/k*(a*sin(b) + a*cos(b)), 1/k+a),color='orange',width=2)
             plot1
           </sageplot>
         </image>
       </figure>
-      </introduction>
+      <p>
+        In <xref ref="fig_Vector_FluxInt_Cone2"/> you can see much more of the vector field is flowing outside of the cone than inside, which matches with our result of calculating the flux as negative.
+      </p>
+    </example>
+    <p>
+      The next activity asks you to carefully go through the process of calculating the flux of some vector fields through a cylindrical surface.
+    </p>
+    <activity workspace="1.5in">
+      <title>Checking the Visualization for Flux</title>
+      <task>
+        <introduction>
+          <p>
+            <xref ref="fig_Vector_FluxInt_yzsine"/> shows a plot of the vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> and a right circular cylinder of radius <m>2</m> and height <m>3</m> (with open top and bottom). Consider the vector field going into the cylinder (toward the <m>z</m>-axis) as corresponding to positive flux.
+          </p>
+          <figure xml:id="fig_Vector_FluxInt_yzsine">
+            <caption>The vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> and a right circular cylinder</caption>
+            <image width="60%">
+              <description>
+                <p>
+                  A plot of a right circular cylinder is drawn in gray with an array of vectors corresponding to the vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> shown for a region of points around the cylinder.
+                </p>
+              </description>
+              <sageplot variant="3d" label="int_Vector_FluxInt_yzsine">
+                from sage.plot.plot3d.plot3d import axes
+                var('x,y,z,s,t')
+                scale=3.5
+                plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+                param(s,t)=(2*cos(t),2*sin(t),s)
+                #set up grid      n is number of steps in s    m is number of steps in t  
+                #a1 is min s    a2 is max s   b1 is min t    b2 is max t
+                n=6;m=9;a1=0;a2=3;b1=0;b2=2*pi; 
+                #c1 is surface color     o1 is surface opacity
+                #c2 and o2 are for constant t value traces
+                #c3 and o3 are for constant s value traces
+                c1="lightblue"; c2="gray"; c3="gray"; o1=0.8; o2=0.7; o3=0.7;
+                plot1+=parametric_plot3d(param,(s,a1,a2),(t,b1,b2),color=c1,opacity=o1,viewpoint=[[-0.3357,-0.5577,-0.7591],130.87])
+                for i in range(n+1):
+                  sv=a1+i/n*(a2-a1)
+                  plot1+=parametric_plot3d(param(sv,t),(t,b1,b2),color=c2,opacity=o2)
+                for i in range(m+1):
+                  tv=b1+i/m*(b2-b1)
+                  plot1+=parametric_plot3d(param(s,tv),(s,a1,a2),color=c3,opacity=o3)
+                #for i in range(-3,4):
+                  #plot1+=parametric_plot3d((t,i,0),(t,-3,3),color="gray")+parametric_plot3d((i,t,0),(t,-3,3),color="gray")
+                plot1+=plot_vector_field3d((y,z,2+sin(z)),(x,-3,3),(y,-3,3),(z,-1,4),width=2,plot_points=7,frame=False,viewpoint=[[-0.1827,-0.3451,-0.9206],128.03])
+                plot1
+              </sageplot>
+            </image>
+          </figure>
+        </introduction>
+        <task>
+          <statement>
+            <p>
+              Reasoning graphically, do you think the flux of <m>\vF</m> throught the cylinder will be positive, negative, or zero? Write a few sentences jutifying your answer.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              Zero
+            </p>
+          </answer>
+          <solution>
+            <p>
+              This is difficult to visualize when the whole vector field is present. There is a lot of visual clutter. The flux should be near zero because on each horizontal slice, you can see about as much of the vector field flowing into the circular slice as is is flowing out of it on another side.
+            </p>
+          </solution>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Parameterize the right circular cylinder of radius <m>2</m>, centered on the <m>z</m>-axis, for <m>0\leq z \leq 3</m>. Be sure to give bounds on your parameters.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>\vr(t) = \langle 2 \cos(t),2\sin(t), s \rangle </m> with <m>t \in [0,2\pi)</m> and <m>s \in [0,3]</m>
+            </p>
+          </answer>
+          <solution>
+            <p>
+              <m>\vr(t) = \langle 2 \cos(t),2\sin(t), s \rangle </m> with <m>t \in [0,2\pi)</m> and <m>s \in [0,3]</m>
+            </p>
+          </solution>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Based on your parameterization, compute <m>\vr_s</m>, <m>\vr_t</m>, and <m>\vr_s \times \vr_t</m>. Confirm that these vectors are either orthogonal or tangent to the right circular cylinder. Is your orthogonal vector pointing in the direction of positive flux or negative flux?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <md>
+                <mrow>\vr_s \amp = \langle 0,0,1 \rangle </mrow>
+                <mrow>\vr_t \amp = \langle -2 \sin(t) , 2 \cos(t),0 \rangle </mrow>
+                <mrow>\vr_s \times \vr_t \amp = \langle -2 \cos(t) , -2 \sin(t),0 \rangle </mrow>
+              </md>
+            </p>
+          </answer>
+          <solution>
+            <p>
+              <md>
+                <mrow>\vr_s \amp = \langle 0,0,1 \rangle </mrow>
+                <mrow>\vr_t \amp = \langle -2 \sin(t) , 2 \cos(t),0 \rangle </mrow>
+                <mrow>\vr_s \times \vr_t \amp = \langle -2 \cos(t) , -2 \sin(t),0 \rangle </mrow>
+              </md>
+            </p>
+          </solution>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Use your parametrization to write <m>\vF</m> as a function of <m>s</m> and <m>t</m>.
+            </p>
+          </statement>
+          <hint>
+            <p>
+              The <m>x</m>-coordinate is given by the first component of <m>\vr</m>.
+            </p>
+          </hint>
+          <answer>
+            <p>
+              <m>\vF(s,t)=\langle 2 \sin(t), s, 2 + \sin(2 \cos(t)) \rangle </m>
+            </p>
+          </answer>
+          <solution>
+            <p>
+              Since <m>\vF=\langle y,z, 2+\sin(x)\rangle </m> and <m>\vr = \langle x(s,t),y(s,t),z(s,t) \rangle = \langle 2 \cos(t),2\sin(t), s \rangle </m>, <m>\vF(s,t)=\langle 2 \sin(t), s, 2 + \sin(2 \cos(t)) \rangle </m>.
+            </p>
+          </solution>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Compute the flux of <m>\vF</m> through the parameterized portion of the right circular cylinder.
+            </p>
+          </statement>
+          <answer>
+            <p>
+              <m>0</m>
+            </p>
+          </answer>
+          <solution>
+            <p>
+              <md>
+                <mrow>\iint_S \vF \cdot (\vr_s \times \vr_t) dA  \amp = \int_0^3 \int_0^{2\pi} \langle 2 \sin(t), s, 2 + \sin(2 \cos(t)) \rangle \cdot \langle -2 \cos(t) , -2 \sin(t),0 \rangle \, dt \, ds </mrow>
+                <mrow> \amp = \int_0^3 \int_0^{2\pi} 2\sin(t)\cos(t)+2s\sin(t) \, dt \, ds  =0 </mrow>
+              </md>
+            </p>
+          </solution>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Does your computed value for the flux match your prediction from earlier?
+            </p>
+          </statement>
+          <answer>
+            <p>
+              Yes, it does
+            </p>
+          </answer>
+          <solution>
+            <p>
+              Yes, this calculation matches the estimate from the first part.
+            </p>
+          </solution>
+        </task>
+        <task>
+          <statement>
+            <p>
+              Use <xref ref="fig_Vector_FluxInt_yzsine_sliders"/> to make an argument about why the flux of <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> through the right circular cylinder is zero.
+            </p>
+            <figure xml:id="fig_Vector_FluxInt_yzsine_sliders">
+              <caption>The vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> at points on the cylinder (left) and just the normal component plotted on a right circular cylinder (right)</caption>
+              <sidebyside>
+                <image>
+                  <description>
+                    <p>
+                      An interactive three dimensional plot of a right circular cylinder is drawn in gray. The vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> is shown at locations on the circular cylinder in blue.
+                    </p>
+                  </description>
+                  <sageplot variant="3d" label="int_Vector_FluxInt_yzsine1">
+                    var('t,s,u,v,z,y,z')
+                    Fx=y
+                    Fy=z
+                    Fz=2+sin(x)
+                    n=11;m=6;scale=3;
+                    from sage.plot.plot3d.plot3d import axes
+                    plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+                    plot1+=parametric_plot3d((2*cos(t),2*sin(t),s),(t,0,2*pi),(s,0,3),opacity=.3,color="lightblue",frame=False,aspect_ratio=1)
+                    for i in range(0,m+1):
+                      plot1+=parametric_plot3d((2*cos(t),2*sin(t),i*3/m),(t,0,2*pi),color="black",frame=False,aspect_ratio=1)
+                    for i in range(0,n):
+                      plot1+=parametric_plot3d((2*cos(2*pi*i/n),2*sin(2*pi*i/n),s),(s,0,3),color="black",frame=False,aspect_ratio=1)
+                    for i in range(0,n):
+                      posx=2 *cos(2*pi*i/n)
+                      posy=2*sin(2*pi*i/n)
+                      for j in range (0,m):
+                        posz=j*3/m
+                        F1=Fx(x=posx,y=posy,z=posz)
+                        F2=Fy(x=posx,y=posy,z=posz)
+                        F3=Fz(x=posx,y=posy,z=posz)
+                        plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5")
+                    plot1
+                  </sageplot>
+                </image>
+                <image>
+                  <description>
+                    <p>
+                      An interactive three dimensional plot of a right circular cylinder is drawn in gray. The part of the vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> that is normal to the cylinder is plotted in green.
+                    </p>
+                  </description>
+                  <sageplot variant="3d" label="int_Vector_FluxInt_yzsine2">
+                    var('t,s,u,v,z,y,z')
+                    Fx=y
+                    Fy=z
+                    Fz=2+sin(x)
+                    n=11;m=6;scale=3;
+                    from sage.plot.plot3d.plot3d import axes
+                    plot1=axes(scale,1,color="black",frame=False)+text3d("x",(scale+0.5,0,0),fontsize=20)+text3d("y",(0,scale+0.5,0),fontsize=20)+text3d("z",(0,0,scale+0.5),fontsize=20)
+                    plot1+=parametric_plot3d((2*cos(t),2*sin(t),s),(t,0,2*pi),(s,0,3),opacity=.3,color="lightblue",frame=False,aspect_ratio=1)
+                    for i in range(0,m+1):
+                      plot1+=parametric_plot3d((2*cos(t),2*sin(t),i*3/m),(t,0,2*pi),color="black",frame=False,aspect_ratio=1)
+                    for i in range(0,n):
+                      plot1+=parametric_plot3d((2*cos(2*pi*i/n),2*sin(2*pi*i/n),s),(s,0,3),color="black",frame=False,aspect_ratio=1)
+                    for i in range(0,n):
+                      posx=2*cos(2*pi*i/n)
+                      posy=2*sin(2*pi*i/n)
+                      for j in range (0,m):
+                        posz=j*3/m
+                        F1=Fx(x=posx,y=posy,z=posz)
+                        F2=Fy(x=posx,y=posy,z=posz)
+                        F3=Fz(x=posx,y=posy,z=posz)
+                        #plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5")
+                        N=(-posx,-posy,0)
+                        Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
+                        FNx=Nfrac*N[0]
+                        FNy=Nfrac*N[1]
+                        FNz=Nfrac*N[2]
+                        plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
+                        #plot1+=arrow3d((posx+FNx,posy+FNy,posz+FNz),(posx+F1,posy+F2,posz+F3),color="#D81B60")
+                    plot1
+                  </sageplot>
+                </image>
+              </sidebyside>
+            </figure>
+          </statement>
+          <answer>
+            <p>
+              The flux should be zero because on each horizontal slice, you can see as much of the vector field flowing into the circular slice as is is flowing out of it on another side.
+            </p>
+          </answer>
+          <solution>
+            <p>
+              The flux should be zero because on each horizontal slice, you can see as much of the vector field flowing into the circular slice as is is flowing out of it on another side.
+            </p>
+          </solution>
+        </task>
+      </task>
       <task>
         <statement>
-          <p>Reasoning graphically, do you think the flux of <m>\vF</m> throught the cylinder will be positive, negative, or zero? Write a few sentences jutifying your answer.</p>
+          <p>
+            Write a couple of sentences to explain how the results of the flux calculations would be different if we used the vector field <m>\vF=\left\langle{y,z,\cos(xy)+\frac{9}{z^2+6.2}}\right\rangle</m> and the same right circular cylinder.
+          </p>
         </statement>
         <answer>
           <p>
-            Zero
+            The flux of this new vector field will still be zero because the only change to the components of the vector field are in the last component.
           </p>
         </answer>
         <solution>
           <p>
-            This is difficult to visualize when the whole vector field is present. There is a lot of visual clutter. The flux should be near zero because on each horizontal slice, you can see about as much of the vector field flowing into the circular slice as is is flowing out of it on another side. 
+            The flux of this new vector field will still be zero because the only change to the components of the vector field are in the last component. With the right circular cylinder surface, the last component of the vector field will NOT contribute anything to the flux. In other words, changing the z-component of the vector field does not change the flux because the z-component will correspond to flow <em>along</em> this surface (and not through this surface).
           </p>
         </solution>
       </task>
-    <task>
-      <statement>
-      <p>
-        Parameterize the right circular cylinder of radius <m>2</m>, centered on the <m>z</m>-axis, for <m>0\leq z \leq 3</m>. Be sure to give bounds on your parameters.
-      </p>
-      </statement>
-      <answer>
-        <p>
-          <m>\vr(t) = \langle 2 \cos(t),2\sin(t), s \rangle </m> with <m>t \in [0,2\pi)</m> and <m>s \in [0,3]</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <m>\vr(t) = \langle 2 \cos(t),2\sin(t), s \rangle </m> with <m>t \in [0,2\pi)</m> and <m>s \in [0,3]</m>
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-      <p>
-        Based on your parameterization, compute <m>\vr_s</m>, <m>\vr_t</m>, and <m>\vr_s \times \vr_t</m>. Confirm that these vectors are either orthogonal or tangent to the right circular cylinder. Is your orthogonal vector pointing in the direction of positive flux or negative flux?
-      </p>
-      </statement>
-      <answer>
-        <p>
-          <md>
-            <mrow>\vr_s \amp = \langle 0,0,1 \rangle </mrow>
-            <mrow>\vr_t \amp = \langle -2 \sin(t) , 2 \cos(t),0 \rangle </mrow>
-            <mrow>\vr_s \times \vr_t \amp = \langle -2 \cos(t) , -2 \sin(t),0 \rangle </mrow>
-          </md> 
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <md>
-            <mrow>\vr_s \amp = \langle 0,0,1 \rangle </mrow>
-            <mrow>\vr_t \amp = \langle -2 \sin(t) , 2 \cos(t),0 \rangle </mrow>
-            <mrow>\vr_s \times \vr_t \amp = \langle -2 \cos(t) , -2 \sin(t),0 \rangle </mrow>
-          </md> 
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-      <p>
-        Use your parametrization to write <m>\vF</m> as a function of <m>s</m> and <m>t</m>.
-      </p>
-      </statement>
-      <hint>
-	      <p>The <m>x</m>-coordinate is given by the first component of <m>\vr</m>.</p>
-      </hint>
-      <answer>
-        <p>
-          <m>\vF(s,t)=\langle 2 \sin(t), s, 2 + \sin(2 \cos(t)) \rangle </m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          Since <m>\vF=\langle y,z, 2+\sin(x)\rangle </m> and <m>\vr = \langle x(s,t),y(s,t),z(s,t) \rangle = \langle 2 \cos(t),2\sin(t), s \rangle </m>, <m>\vF(s,t)=\langle 2 \sin(t), s, 2 + \sin(2 \cos(t)) \rangle </m>.
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-      <p>
-        Compute the flux of <m>\vF</m> through the parameterized portion of the right circular cylinder. 
-      </p>
-      </statement>
-      <answer>
-        <p>
-          <m>0</m>
-        </p>
-      </answer>
-      <solution>
-        <p>
-          <md> 
-            <mrow>\iint_S \vF \cdot (\vr_s \times \vr_t) dA  \amp = \int_0^3 \int_0^{2\pi} \langle 2 \sin(t), s, 2 + \sin(2 \cos(t)) \rangle \cdot \langle -2 \cos(t) , -2 \sin(t),0 \rangle \, dt \, ds </mrow>
-            <mrow> \amp = \int_0^3 \int_0^{2\pi} 2\sin(t)\cos(t)+2s\sin(t) \, dt \, ds  =0 </mrow>
-          </md>
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-      <p>
-        Does your computed value for the flux match your prediction	from earlier?
-      </p>
-      </statement>
-      <answer>
-        <p>
-          Yes, it does
-        </p>
-      </answer>
-      <solution>
-        <p>
-          Yes, this calculation matches the estimate from the first part. 
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-      <p>
-        Use <xref ref="fig_Vector_FluxInt_yzsine_sliders"/> to make an argument about why the flux of <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> through the right circular cylinder is zero.
-      </p>
-      <figure xml:id="fig_Vector_FluxInt_yzsine_sliders">
-        <caption>The vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> at points on the cylinder (left) and just the normal component plotted on a right circular cylinder (right)</caption>
-        <sidebyside>
-          <image>
-            <description><p>An interactive three dimensional plot of a right circular cylinder is drawn in gray. The vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> is shown at locations on the circular cylinder in blue. </p></description>
-            <sageplot variant="3d" label="int_Vector_FluxInt_yzsine1">
-              var('t,s,u,v,z,y,z')
-              Fx=y
-              Fy=z
-              Fz=2+sin(x)
-              n=11;m=6;
-              plot1=parametric_plot3d((2*cos(t),2*sin(t),s),(t,0,2*pi),(s,0,3),opacity=.3,color="lightblue",frame=False,aspect_ratio=1)
-              for i in range(0,m+1):
-                plot1+=parametric_plot3d((2*cos(t),2*sin(t),i*3/m),(t,0,2*pi),color="black",frame=False,aspect_ratio=1)
-              for i in range(0,n):
-                plot1+=parametric_plot3d((2*cos(2*pi*i/n),2*sin(2*pi*i/n),s),(s,0,3),color="black",frame=False,aspect_ratio=1)
-              for i in range(0,n):
-                posx=2 *cos(2*pi*i/n)
-                posy=2*sin(2*pi*i/n)
-                for j in range (0,m):
-                  posz=j*3/m
-                  F1=Fx(x=posx,y=posy,z=posz)
-                  F2=Fy(x=posx,y=posy,z=posz)
-                  F3=Fz(x=posx,y=posy,z=posz)
-                  plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5")
-              plot1
-            </sageplot>
-          </image>
-          <image>
-            <description><p>An interactive three dimensional plot of a right circular cylinder is drawn in gray. The part of the vector field <m>\vF=\langle{y,z,2+\sin(x)}\rangle</m> that is normal to the cylinder is plotted in green.</p></description>
-            <sageplot variant="3d" label="int_Vector_FluxInt_yzsine2">
-              var('t,s,u,v,z,y,z')
-              Fx=y
-              Fy=z
-              Fz=2+sin(x)
-              n=11;m=6;
-              plot1=parametric_plot3d((2*cos(t),2*sin(t),s),(t,0,2*pi),(s,0,3),opacity=.3,color="lightblue",frame=False,aspect_ratio=1)
-              for i in range(0,m+1):
-                plot1+=parametric_plot3d((2*cos(t),2*sin(t),i*3/m),(t,0,2*pi),color="black",frame=False,aspect_ratio=1)
-              for i in range(0,n):
-                plot1+=parametric_plot3d((2*cos(2*pi*i/n),2*sin(2*pi*i/n),s),(s,0,3),color="black",frame=False,aspect_ratio=1)
-              for i in range(0,n):
-                posx=2*cos(2*pi*i/n)
-                posy=2*sin(2*pi*i/n)
-                for j in range (0,m):
-                  posz=j*3/m
-                  F1=Fx(x=posx,y=posy,z=posz)
-                  F2=Fy(x=posx,y=posy,z=posz)
-                  F3=Fz(x=posx,y=posy,z=posz)
-                  #plot1+=arrow3d((posx,posy,posz),(posx+F1,posy+F2, posz+F3),color="#1E88E5")
-                  N=(-posx,-posy,0)
-                  Nfrac=(F1*N[0]+F2*N[1]+F3*N[2])/(N[0]^2+N[1]^2+N[2]^2)
-                  FNx=Nfrac*N[0]
-                  FNy=Nfrac*N[1]
-                  FNz=Nfrac*N[2]
-                  plot1+=arrow3d((posx,posy,posz),(posx+FNx,posy+FNy,posz+FNz),color="#004D40")
-                  #plot1+=arrow3d((posx+FNx,posy+FNy,posz+FNz),(posx+F1,posy+F2,posz+F3),color="#D81B60")
-              plot1
-            </sageplot>
-          </image>
-        </sidebyside>
-      </figure>
-      </statement>
-      <answer>
-        <p>
-          The flux should be zero because on each horizontal slice, you can see as much of the vector field flowing into the circular slice as is is flowing out of it on another side.
-        </p>
-      </answer>
-      <solution>
-        <p>
-          The flux should be zero because on each horizontal slice, you can see as much of the vector field flowing into the circular slice as is is flowing out of it on another side. 
-        </p>
-      </solution>
-    </task>
-    </task>
-    <task>
-      <statement>
-      <p>
-        Write a couple of sentences to explain how the results of the flux calculations would be different if we used the vector field <m>\vF=\left\langle{y,z,\cos(xy)+\frac{9}{z^2+6.2}}\right\rangle</m> and the same right circular cylinder.
-      </p>
-      </statement>
-      <answer>
-        <p>
-          The flux of this new vector field will still be zero because the only change to the components of the vector field are in the last component.
-        </p>
-      </answer>
-      <solution>
-        <p>
-          The flux of this new vector field will still be zero because the only change to the components of the vector field are in the last component. With the right circular cylinder surface, the last component of the vector field will NOT contribute anything to the flux. In other words, changing the z-component of the vector field does not change the flux because the z-component will correspond to flow <em>along</em> this surface (and not through this surface).
-        </p>
-      </solution>
-    </task>
-    <task>
-      <statement>
-      <p>
-        Write a couple of sentences to explain how the results of the flux calculations would be different if we used the vector field <m>\vF=\langle{y,-x,3}\rangle</m> and the same right circular cylinder.
-      </p>
-      </statement>
-      <answer>
-        <p>
-          The result would still be zero.
-        </p>
-      </answer>
-      <solution>
-        <p>
-          The result of the flux integral would be zero, but this is because the flow of the vector field would only be along the surface. The vector field <m>\vF=\langle{y,-x,3}\rangle</m> would not change with respect to height (z-coordinate) and would correspond to only rotation around the z-axis, which would be tangent to the surface. When setting up the flux integral, the dot product of <m>\vF</m> and <m>\vr_s \times \vr_t</m> would be zero. 
-        </p>
-      </solution>
-    </task>
-  </activity>
- 
-<!-- <subsection xml:id="SS_Vector_FluxInt_Calculate">
-  <title>Efficiently Calculating Flux Integrals</title> -->
-  <p>
-    In the exercises for this section, we will look at some computational ideas to help us more efficiently compute the value of a flux integral. In many
-    cases, the surface we are looking at the flux through can be written with one coordinate as a function of the others. For simplicity, we consider <m>z=f(x,y)</m>. Additionally, there will be exercises that guide you through common surfaces like spheres and cylinder surfaces. 
-  </p>
-  
-  <remark>
+      <task>
+        <statement>
+          <p>
+            Write a couple of sentences to explain how the results of the flux calculations would be different if we used the vector field <m>\vF=\langle{y,-x,3}\rangle</m> and the same right circular cylinder.
+          </p>
+        </statement>
+        <answer>
+          <p>
+            The result would still be zero.
+          </p>
+        </answer>
+        <solution>
+          <p>
+            The result of the flux integral would be zero, but this is because the flow of the vector field would only be along the surface. The vector field <m>\vF=\langle{y,-x,3}\rangle</m> would not change with respect to height (z-coordinate) and would correspond to only rotation around the z-axis, which would be tangent to the surface. When setting up the flux integral, the dot product of <m>\vF</m> and <m>\vr_s \times \vr_t</m> would be zero.
+          </p>
+        </solution>
+      </task>
+    </activity>
     <p>
-      Note that throughout this section, we have implicitly assumed that we can parametrize the surface <m>S</m> in such a way that <m>\vr_s\times \vr_t</m> gives a well-defined normal vector. Technically, this means that the surface be <term>orientable</term>. Most <q>reasonable</q> surfaces are orientable. However, there are surfaces that are not orientable. Perhaps the most famous is formed by taking a long, narrow piece of paper, giving one end a half twist, and then gluing the ends together. Try doing this yourself, but before you twist and glue (or tape), poke a tiny hole through the paper on the line halfway between the long edges of your strip of paper and circle your hole. After gluing, place a pencil with its eraser end on your dot and the tip pointing away. Think of this as a potential normal vector. Keep the eraser on the paper, and follow the middle of your surface around until the first time the eraser is again on the dot. Is your pencil still pointing the same direction relative to the surface that it was before?
+      In the exercises for this section, we will look at some computational ideas to help us more efficiently compute the value of a flux integral. In many cases, the surface we are looking at the flux through can be written with one coordinate as a function of the others. For simplicity, we consider <m>z=f(x,y)</m>. Additionally, there will be exercises that guide you through common surfaces like spheres and cylinder surfaces.
     </p>
-  </remark>
-</subsection>
-<outcomes>
+    <remark>
+      <p>
+        Note that throughout this section, we have implicitly assumed that we can parametrize the surface <m>S</m> in such a way that <m>\vr_s\times \vr_t</m> gives a well-defined normal vector. Technically, this means that the surface be <term>orientable</term>. Most <q>reasonable</q> surfaces are orientable. However, there are surfaces that are not orientable. Perhaps the most famous is formed by taking a long, narrow piece of paper, giving one end a half twist, and then gluing the ends together. Try doing this yourself, but before you twist and glue (or tape), poke a tiny hole through the paper on the line halfway between the long edges of your strip of paper and circle your hole. After gluing, place a pencil with its eraser end on your dot and the tip pointing away. Think of this as a potential normal vector. Keep the eraser on the paper, and follow the middle of your surface around until the first time the eraser is again on the dot. Is your pencil still pointing the same direction relative to the surface that it was before?
+      </p>
+    </remark>
+  </subsection>
+  <outcomes>
     <ul>
       <li>
         <p>
-          A flux integral of a vector field, <m>\vF</m>, on a surface in space, <m>S</m>, measures how much of <m>\vF</m> goes through <m>S_1</m>. 
+          A flux integral of a vector field, <m>\vF</m>, on a surface in space, <m>S</m>, measures how much of <m>\vF</m> goes through <m>S_1</m>.
         </p>
       </li>
-
       <li>
         <p>
           Let the smooth surface, <m>S</m>, be parametrized by <m>\vr(s,t)</m> over a domain <m>D</m>. The total flux of a smooth vector field <m>\vF</m> through <m>S</m> is given by
-        <md>
-          \iint_D \vF \cdot (\vr_s \times \vr_t)\, dA
-        </md>.
+          <md>
+            \iint_D \vF \cdot (\vr_s \times \vr_t)\, dA
+          </md>.
         </p>
       </li>
-
       <li>
         <p>
           If <m>S_1</m> is of the form <m>z=f(x,y)</m> over a domain <m>D</m>, then the total flux of a smooth vector field <m>\vF</m> through <m>S_1</m> is given by
-        <md>
-          \iint_D \vF(x,y,f(x,y)) \cdot \left\langle
+          <md>
+            \iint_D \vF(x,y,f(x,y)) \cdot \left\langle
 	  -\frac{\partial{f}}{\partial{x}},-\frac{\partial{f}}{\partial{y}},1
 	  \right\rangle\,  dA
-        </md>.
+          </md>.
         </p>
       </li>
-
     </ul>
-</outcomes>
-<xi:include href="exercises/ez-S_Vector_FluxIntegrals.ptx"/>
-
+  </outcomes>
+  <xi:include href="exercises/ez-S_Vector_FluxIntegrals.ptx"/>
 </section>
